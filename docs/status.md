@@ -251,7 +251,25 @@ Settings › Tools › Remote control.
   `digit1`, `a`…), with `ctrl+`, `shift+` or `alt+` in front as needed.
 - **read**: where the transcript keeps the agent's replies: lines whose
   `match` paths have those values; the text at `text`. Paths are dotted;
-  `name[]` walks an array.
+  `name[]` walks an array. Without `read` (a tool whose conversations
+  aren't text Noaam can read), `noaam read` and `--wait` take the latest
+  reply from Noaam's terminal: the screen's text (no escape codes) after
+  the echo of the message Noaam sent, up to the input box (the first rule
+  line of `─` among the last lines), and say it came from there.
+
+## Variables: values each item carries
+
+```json
+"variables": { "model": { "argument": "--model={model}" } }
+```
+
+A value an item of the tool can be started with (`noaam start --set
+model=opus`) and keeps for every resume. `argument` is put before the
+tool's own arguments when the item has a value; nothing when it has none,
+or when the tool's arguments name `{model}` themselves. `values` (the ones
+allowed) and `default` can be given too; a tool's own `variables` in
+`config.json` override these field by field. The shipped Claude Code and
+Codex presets declare `model`.
 
 ## Teaching Noaam a new tool, step by step
 

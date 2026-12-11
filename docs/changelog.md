@@ -2,6 +2,64 @@
 
 What changed in each release of Noaam, newest first.
 
+## 0.0.17 — 2026-12-11 {#v0.0.17}
+
+- **Agents can run other agents and wait for their answers.** For an agent
+  that drives other sessions from a Noaam terminal (an orchestrator sending a
+  plan to one and a review to another). Each command still needs Remote
+  control allowed for that tool (Settings › Tools › the tool › Remote
+  control; sending is off until you turn it on). `noaam --help` has the
+  details:
+  - `--wait` on `noaam send`, `start` and `answer`, and `noaam wait <id>`,
+    return once the turn is over, with the whole reply (no 6000-character
+    cut), or the question it stopped on. The exit status says which: 0
+    done, 2 needs you, 3 timed out (`--timeout S`; `noaam wait` picks up the
+    same turn), 4 closed. `--json` gives it all as one object.
+  - `noaam start --beside <id>` puts the new item in that item's Space (a
+    tiled one is made when it has none), tiled beside it (`--split
+    right|below|left|above`). `--title` names it.
+  - `noaam start` no longer changes what you're looking at: the item starts
+    out of sight, and a new tile in the Space you're viewing appears
+    without taking the keyboard. `--select` shows it as before.
+  - A message sent to an item whose terminal isn't running (unloaded while
+    out of sight, or not opened since Noaam started) starts it out of sight
+    and is sent once it's ready, instead of being refused.
+  - `-` as the message reads it from stdin: `noaam send <id> - < plan.md`.
+  - `noaam settle <id>` settles an item (`--undo` brings it back).
+  - `noaam read --full` gives replies whole.
+  - Agents with no transcript Noaam can read (such as Agy, whose
+    conversations aren't stored as text) can be read too: `noaam read` and
+    `--wait` take the reply from Noaam's own terminal, the text after your
+    message up to the agent's input box, and say it came from there
+    (`source: terminal`; in plain output, "read from its terminal's
+    screen"). Only the latest reply, after a message Noaam sent since the
+    item opened. Nothing to turn on: it's used for any agent that keeps no
+    transcript Noaam can read.
+- **Pick the model per item.** `noaam start --set model=opus claude …`
+  starts Claude Code (or Codex) on that model, and the item keeps it every
+  time it resumes; without `--set` the tool's own default applies. Nothing to
+  set up, also for the Claude Code and Codex tools you already have: Noaam
+  passes it as `--model=…` before the tool's own arguments. Noaam keeps no list of models, so new ones work the day they
+  come out and the tool itself rejects a wrong name. To allow only some, add
+  `"variables": {"model": {"values": ["opus", "sonnet"]}}` to the tool in
+  `config.json`. Any tool can have variables of its own (README,
+  "Variables").
+- **Noaam keeps its agent skill up to date.** Settings › Journal › Install
+  Skill puts the skill that teaches agents to use `noaam` in
+  `~/.claude/skills`, `~/.codex/skills` and `~/.agents/skills`. Noaam replaces
+  copies there that are older than its own when it starts, so agents learn
+  new commands without asking (the skill is at version 6 now). A copy that a
+  session put somewhere else with Teach an Agent isn't updated.
+- **Fixed: a session started out of sight never started.** The voice's
+  assistant (and now `noaam start`) could start a session that had never been
+  shown; its terminal had no size, so the program didn't run until you
+  opened it, and its empty pane could lie over the tiles you were looking
+  at.
+- **`noaam items --settled` marks the settled ones.** The flag lists settled
+  items along with the rest; each settled one now ends in `settled` (after
+  its status), so you and your agents can tell them apart. `--json` already
+  had a `settled` field.
+
 ## 0.0.16 — 2026-11-14 {#v0.0.16}
 
 - **Settling a tile closes up its Space.** Settle a tile (its Settle
