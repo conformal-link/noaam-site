@@ -2,6 +2,41 @@
 
 What changed in each release of Noaam, newest first.
 
+## 0.1.1 — 2026-12-13 {#v0.1.1}
+
+- Noaam on iPhone: a terminal's live Screen view starts clean (no "Ghostty
+  failed to launch" line at the top) and follows the Mac's cursor, so what you
+  type or run from the phone lands on the prompt line, also on Retina Macs and
+  after zsh's "%" marks. Open an item, then Screen.
+- Agy has a preset: Settings › Tools › + › Agy (Antigravity CLI). Its
+  items show working, idle and to-read as Agy works (from Agy's transcript), learn their
+  conversation within seconds of starting, resume where they left off,
+  and take `noaam send`, `answer`, `interrupt`, `read` and
+  `conversation` (Noaam on iPhone shows both sides of the conversation).
+  It finds Agy conversations started elsewhere too, open while an Agy
+  holds them and closed otherwise. Already have an Agy tool? Its own
+  settings stay as they are. To get the new status, delete your own copy
+  of its status preset, `~/.config/noaam/status-presets/agy.json` (it
+  replaces the shipped one; Settings › Tools › Agy › Status › More › Open
+  the presets folder), and copy the discovery command from a freshly
+  added Agy tool into yours.
+- An item made in Noaam for a tool whose session ids it learns (Agy,
+  opencode) in a folder outside your roots now learns its id; it never
+  did when Settings › Overview › Which found items to keep wasn't
+  Everywhere, so it had no status and couldn't resume.
+- Reopening a session right after closing it no longer says it is open
+  in another terminal (pid 0): the terminal Noaam had just closed counted
+  as another one until the next scan.
+- An item made in Noaam for such a tool resumes even when discovery
+  can't list it at the moment; it started a new conversation instead.
+- An item keeps the title it was given while its session has none yet;
+  it showed "(no title)".
+- Claude Code, Codex and Agy added from Settings › Tools › + get their
+  own icons (Claude's and Antigravity's ship with Noaam, Codex uses
+  OpenAI's); Claude Code borrowed the Claude desktop app's icon. Tools
+  you already have keep theirs: change one with Settings › Tools › Icon ›
+  Change.
+
 ## 0.1.0 — 2026-12-13 {#v0.1.0}
 
 - **A calmer window that matches the iPhone app.** Navy in dark mode and

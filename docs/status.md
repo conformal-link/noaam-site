@@ -278,8 +278,11 @@ switched off.
   a pattern its whole value matches, any value for a path through an
   array) leaves out lines the tool writes in your name that you didn't
   type: meta lines, injected context, slash command output. `time` is
-  where the line's ISO 8601 time is. A line no turn finds text in (a
-  tool's result) is left out. Without `conversation` the phone shows the
+  where the line's ISO 8601 time is. `extract` (a pattern) keeps only
+  part of each value found: its first group where it matches, so a
+  wrapper the tool adds around what you typed is left out (Agy's
+  `<USER_REQUEST>…</USER_REQUEST>`); values it doesn't match are kept
+  whole. A line no turn finds text in (a tool's result) is left out. Without `conversation` the phone shows the
   replies alone (`read`), or the terminal's latest one.
 
   ```json
