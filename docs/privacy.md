@@ -29,7 +29,7 @@ content anywhere.
 The iPhone app talks only to Noaam on your own Mac, over an end-to-end
 encrypted link set up when you pair them. It goes over your local network or
 your Tailscale network, never through a server of ours. The app keeps its
-pairing in the iPhone's keychain and nothing else.
+pairing in the iPhone's keychain and its settings on the phone, nothing more.
 
 It asks for:
 
