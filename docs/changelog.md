@@ -2,6 +2,11 @@
 
 What changed in each release of Noaam, newest first.
 
+## 0.1.4 — 2026-12-13 {#v0.1.4}
+
+- **Noaam is signed and notarized by Apple.** It opens like any other app: no more "Noaam can't be verified" and System Settings › Open Anyway. Updating from an earlier version, macOS asks once more for what Noaam had before (Accessibility, the microphone for the voice assistant, controlling Terminal or Ghostty, the Keychain); allow it again.
+- **The iPhone app's version is the Mac's.** Each release ships both under the same number: Noaam 0.1.4 on the Mac is Noaam 0.1.4 on the iPhone.
+
 ## 0.1.3 — 2026-12-13 {#v0.1.3}
 
 - **The iPhone keeps its link to the Mac while VS Code loads.** The phone dropped the link when a big transfer (VS Code, a long terminal) held up its check that the Mac was still there, which showed as "the editor failed to load" and as a terminal that jumped back to the bottom while you scrolled up. The link now closes only after 25 seconds with nothing at all from the Mac.
