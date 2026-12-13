@@ -254,7 +254,20 @@ switched off.
 - **answer**: each choice name and the keys that pick it. `question`
   says where the transcript names what is being asked: the newest line
   matching `match` (searching back no further than a `stopAt` line), its
-  values at `texts` joined.
+  values at `texts` joined. `options` describes a multiple-choice
+  question (Claude Code's AskUserQuestion) as the tool draws it, so a
+  phone shows the options themselves. It is read off the screen, where it
+  is the moment it's asked: the block above the line containing `end`
+  (the key hints, the screen's last line), back to a rule of `─`. In it,
+  `option` matches each option (group 1 its number, group 2 its label;
+  the lines under it are its detail), `header` the line naming what it
+  asks about (group 1; with several questions their tabs, the first
+  without a ✔ asked now), and the rest is the question (`strip` taken
+  off each line's start). An option matching `other` ("Type something
+  else") is offered as No, say what to do instead. `pick` are the keys
+  for option `{n}`. `noaam questions <id>` shows it; `noaam answer <id>
+  pick:1` picks the second option. With several questions each is
+  picked in turn, then the review's Submit answers.
 - **progress**: the agent's steps on the way to a reply, read the same
   way from each new transcript line. The voice keeps up with them.
 - **interrupt**: the keys that stop a turn.

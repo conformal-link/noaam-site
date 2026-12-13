@@ -2,6 +2,21 @@
 
 What changed in each release of Noaam, newest first.
 
+## 0.1.2 — 2026-12-13 {#v0.1.2}
+
+- **The iPhone app no longer crashes on Screen.** Opening a terminal's Screen ended the app on a real iPhone (TestFlight 0.1 (1)); it now shows the terminal live.
+- **VS Code on the iPhone.** A VS Code item on the phone now has Open VS Code Here: VS Code itself, full screen, with the files, the editor, the iPhone keyboard and the terminal. It runs on the Mac and travels through the phone's encrypted link to Noaam, so nothing new is opened to the network. It is off until you allow it, because VS Code reaches everything on the Mac: Settings › Tools › VS Code › Remote control › Open on a paired phone. On the phone, VS Code opens with its side bars closed; the Explorer icon shows the files. Going back to it returns where you left it.
+- **Folders on the iPhone** lists the folders in the order of the Mac's sidebar, in one list. A folder that holds other repositories no longer gets a section of its own above the rest.
+- **The iPhone says how it reaches the Mac.** Macs shows "Connected over the local network" or "Connected over Tailscale". On the Mac, Settings › Phone says when Tailscale isn't connected, which means the phone can't reach the Mac away from home.
+- **Pairing the iPhone again** with the same Mac and profile replaces the old pairing instead of listing the Mac twice.
+- **More room for the session on the iPhone.** An open item has one bar at the top: its name, its status and folder, the button that switches between Conversation and Screen, and the ⋯ menu. The tabs at the bottom are hidden while an item is open, and the terminal runs edge to edge. In landscape the whole screen is the conversation or the terminal. Over a terminal the bar keeps its light background, so the name stays readable.
+- **Answering Claude Code's questions from the iPhone.** When Claude Code asks with its question tool, the item shows the question with Claude's own options and their explanations; tap one to answer. "None of these" is there when Claude offers to take your own words. With several questions, it goes one at a time, then shows the review to submit. Answering has to be allowed for Claude Code: Settings › Tools › Claude Code › Remote control. On the Mac, `noaam questions <id>` prints the same question and options, and `noaam answer <id> pick:<n>` picks one. In the conversation, the step shows as "Asked" with the question, not as the tool's name. If you keep your own copy of the Claude Code status preset (`~/.config/noaam/status-presets/claude.json`), it replaces the shipped one; delete it to get this.
+- **Settling an item on the iPhone** (⋯ › Settle) takes you back to the list it was in.
+- **VS Code started from the iPhone opens right away.** New › VS Code › Start opens VS Code on the phone, without stopping at the item's details first. The details page names the item once, in the bar.
+- **The iPhone's Inbox** says "Nothing needs you" under its title when nothing does. The counts it used to show there already sit on each section's heading.
+- **A folder on the iPhone** lists what is going on first: what needs you, then what's to read, what's working and what's open, then what's closed, newest first in each group. Its name is in the bar only, so the items start higher on the screen.
+- **Updating with two profiles open** no longer asks to quit the other profile when you close one. When an update is ready and more than one profile is open, Noaam waits for you: the notice's Restart installs it and reopens every profile that was open.
+
 ## 0.1.1 — 2026-12-13 {#v0.1.1}
 
 - Noaam on iPhone: a terminal's live Screen view starts clean (no "Ghostty
