@@ -231,10 +231,21 @@ Settings › Tools › Remote control.
 }
 ```
 
+The shell preset has one too: a command typed at the prompt (`send` while
+no command runs, refused while something half typed waits there), and ⌃C
+while a command runs (`interrupt`). Like every tool's, both start
+switched off.
+
 - **presentations**: where Noaam can reach the tool's input. Only
   `terminal` (Noaam's own) works today.
 - **when**: the statuses a command is allowed in: `idle`, `working`,
   `needs-you`, `to-read`, `open`. Any one is enough.
+- **afterPrompt** (send): wait until the shell has shown its first prompt,
+  which Noaam sees as its line editor taking the terminal out of line mode.
+  A shell still reading its startup files garbles what's typed into it.
+- **unless**: statuses that rule it out anyway. A shell is `open` both at
+  its prompt and while a command runs, so its `send` has `"when": ["open"]`
+  with `"unless": ["working"]`.
 - **send**: the text is pasted, then `submit`'s keys are pressed.
   `stash`'s keys are pressed first: they set aside whatever you have
   typed in the prompt, and the tool puts it back once the message is sent
@@ -251,11 +262,35 @@ Settings › Tools › Remote control.
   `digit1`, `a`…), with `ctrl+`, `shift+` or `alt+` in front as needed.
 - **read**: where the transcript keeps the agent's replies: lines whose
   `match` paths have those values; the text at `text`. Paths are dotted;
-  `name[]` walks an array. Without `read` (a tool whose conversations
+  `name[]` walks an array, `name{}` takes a dictionary's keys. Without `read` (a tool whose conversations
   aren't text Noaam can read), `noaam read` and `--wait` take the latest
   reply from Noaam's terminal: the screen's text (no escape codes) after
   the echo of the message Noaam sent, up to the input box (the first rule
   line of `─` among the last lines), and say it came from there.
+- **conversation**: both sides of the conversation, for Noaam on the
+  phone (and `noaam conversation`). A list of turns; each transcript line
+  is taken by the first whose `match` it has and that finds text at its
+  `texts`, as its `role`, with those string values joined: `user`,
+  `agent`, or `step` for something the agent did on the way (a command,
+  an edit), which the phone folds between the replies. A step's first
+  text is what it is (`Bash`) and the rest its detail, unless the turn
+  gives a `label` (`Ran`), when all of them are the detail. `skip` (a field →
+  a pattern its whole value matches, any value for a path through an
+  array) leaves out lines the tool writes in your name that you didn't
+  type: meta lines, injected context, slash command output. `time` is
+  where the line's ISO 8601 time is. A line no turn finds text in (a
+  tool's result) is left out. Without `conversation` the phone shows the
+  replies alone (`read`), or the terminal's latest one.
+
+  ```json
+  "conversation": [
+    {"role": "user", "match": {"type": "user"}, "texts": ["message.content", "message.content[].text"],
+     "skip": {"isMeta": "true"}, "time": "timestamp"},
+    {"role": "agent", "match": {"type": "assistant"}, "texts": ["message.content[].text"], "time": "timestamp"},
+    {"role": "step", "match": {"type": "assistant"},
+     "texts": ["message.content[].name", "message.content[].input.command", "message.content[].input.file_path"]}
+  ]
+  ```
 
 ## Variables: values each item carries
 

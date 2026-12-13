@@ -2,6 +2,114 @@
 
 What changed in each release of Noaam, newest first.
 
+## 0.1.0 — 2026-12-13 {#v0.1.0}
+
+- **A calmer window that matches the iPhone app.** Navy in dark mode and
+  ivory in light, with the phone's status colours: coral for what needs
+  you, cobalt for working, amber for to read. Nothing to turn on. Light
+  or dark follows Settings › Terminal › Theme, as before: a dark terminal
+  theme keeps the window dark, a light one follows macOS (System Settings
+  › Appearance). It changes at Noaam's next launch.
+  - The header above an item is one slim bar: icon, title, status and
+    place. Hover over the title for the full path, where it runs and the
+    session id.
+  - The header buttons are icons: Terminal, Native app, Docked, + and
+    Settle. Hover over one to see its name and shortcut.
+  - Every sidebar row says its status in words ("Needs your permission",
+    "Working", "Idle"), and what needs you has a coral tint and bar.
+  - Under PROJECTS, a line counts what needs you, what is working and
+    what is to read. Click "needs you" to jump to that item.
+  - A selected Space has its own bar with its tile count and Settle Space.
+  - The sidebar's bottom bar keeps +, Scan and Search. Collapse, Hide
+    Settled, Show Tools and Order moved into its View menu, with the same
+    shortcuts.
+  - Settings, the place picker and the question cards use the same
+    colours and fields.
+- **No more dialogs.** Every question Noaam asked in a dialog now appears
+  as a card at the bottom of the window, and the rest of the window keeps
+  working while it is open. That covers quitting with busy terminals,
+  Remove, Rename…, New Space, New Worktree, Unload anyway, Why This Status?
+  and a web page's alert or confirm. Return answers with the main button
+  and Escape cancels. In Settings › Profiles, naming, renaming and deleting
+  a profile happen in the list itself.
+- **Noaam on your iPhone (in progress).** Settings › Phone › Let paired
+  phones in, then Pair a Phone… shows a code to scan with Noaam on the
+  iPhone (`noaam phone pair` prints it in the terminal). The phone shows
+  the same items, folders and Spaces, what needs you first, each
+  conversation (both sides) or its terminal's screen, and can reply,
+  answer yes or no, stop a turn and start new items, as far as Settings ›
+  Tools › Remote control allows. Each phone has its own key; Unpair in
+  Settings › Phone cuts it off. On the local network it finds the Mac by
+  name; away from home, use Tailscale on both. Viewing an item on the
+  phone reads it, as looking at it on the Mac does. When an agent needs
+  you, the phone shows what it asks as its terminal shows it (the file it
+  wants to write, the command it wants to run) above No and Yes.
+  - The phone's Screen view is in colour, the way the Mac's terminal
+    draws it: the same theme, background and diff colours, bold and
+    underline. Nothing to turn on; a phone paired with an older Noaam
+    still gets plain text. Moving from one item to another on the phone
+    no longer shows the previous item's screen, and an item with nothing
+    to send or answer has no empty bar under its screen.
+  - The phone's Screen view is live: what the terminal prints shows
+    on the phone as it happens, wrapped to the phone's width, for
+    agents too (the phone runs its own copy of the Mac's terminal, so
+    an agent redrawing its last lines leaves nothing behind). Scrolled
+    up, it stays where you are and shows an arrow to go back down.
+    Nothing to turn on: open an item's Screen on the phone. A phone
+    paired with an older Noaam still sees the screen every few
+    seconds, now wrapped too.
+  - The phone's Folders tab and New Session list your projects even
+    when the Mac's sidebar is set to Recent (they were a flat list of
+    items then).
+- `noaam conversation <id>` (both sides of a conversation), `noaam screen
+  <id>` (its terminal as text; `--ansi` for its last 600 lines in colour,
+  as escape codes) and `noaam tools`. The Claude Code and
+  Codex presets gained a `conversation` block, with the agent's steps
+  (commands, edits) as `step` turns the phone folds between replies;
+  tools set up before this
+  release pick it up from the preset unless they have a control block of
+  their own.
+- **Terminals take commands from outside.** The shell preset gained a
+  control block: `noaam send <id> <command>` (and the phone's "Run a
+  command" box) types a command at the prompt and presses Return, but not
+  while a command runs or something half typed waits there; `noaam
+  interrupt <id>` (the phone's stop button) sends ⌃C while one runs. A
+  command sent to a terminal that is starting, or not running, waits for
+  its first prompt (up to a minute) instead of being typed into a shell
+  still reading its startup files. Both
+  are off until you allow them in Settings › Tools › Terminal › Remote
+  control. Presets can now rule a status out with `unless` (a shell is
+  `open` at its prompt and while it runs a command).
+- `noaam start <tool> <folder> <text>` gives a terminal its name and a
+  page its address, as the composer does, instead of refusing the text.
+- On the phone, a Space has Show on the Mac (in its ⋯ menu) and New,
+  which starts the item beside the Space's first one so it joins it.
+- **The phone link, made safer.** Each phone now makes its own key and
+  keeps it on the phone; this Mac's key is in its keychain, and
+  `phone.json` holds only public keys, so nothing on the Mac lets anyone
+  drive it. A pairing code works once, within ten minutes (Settings ›
+  Phone › Pair a Phone, or `noaam phone pair`); New Code beside a paired
+  phone pairs it again. Every connection uses fresh keys (a recording stays
+  unreadable even if a key leaks later), nothing about the Mac is said to a
+  phone before it proves its key, the local network sees only an opaque
+  name, and an address that keeps failing is turned away for a minute.
+  Phones paired before this release must pair again. On the iPhone, Noaam
+  asks for Face ID when it opens or comes back after two minutes and before
+  it sends a command to a terminal (Macs › Require Face ID turns it off).
+- **VS Code's server now needs a secret.** It ran with
+  `--without-connection-token`, and it accepts connections from any web
+  origin, so any web page open in a browser on this Mac could connect to it
+  and run code through it. It now runs with a secret per port
+  (`--connection-token-file {tokenFile}`, and `tkn={token}` in its page's
+  address); tools set up before this release are changed on first launch.
+  A VS Code server already running keeps working until Noaam restarts it.
+- A preset whose control block left out `presentations` was skipped as
+  unreadable; it now means Noaam's own terminal, as documented.
+- Agy sessions started in Noaam resume when you open them again. They
+  started a new conversation every time, because Agy's discovery names no
+  transcript and Noaam took that as "nothing said yet". Nothing to change
+  in your Agy tool.
+
 ## 0.0.17 — 2026-12-11 {#v0.0.17}
 
 - **Agents can run other agents and wait for their answers.** For an agent
