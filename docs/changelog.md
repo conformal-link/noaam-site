@@ -2,6 +2,17 @@
 
 What changed in each release of Noaam, newest first.
 
+## 0.1.3 — 2026-12-13 {#v0.1.3}
+
+- **The iPhone keeps its link to the Mac while VS Code loads.** The phone dropped the link when a big transfer (VS Code, a long terminal) held up its check that the Mac was still there, which showed as "the editor failed to load" and as a terminal that jumped back to the bottom while you scrolled up. The link now closes only after 25 seconds with nothing at all from the Mac.
+- **VS Code loads faster on the iPhone, and says it's loading.** The Mac compresses what it sends the phone's VS Code (about 16 MB instead of 38 MB the first time). While it loads, the phone shows how much has come instead of a blank page; after the first time it's kept on the phone.
+- **Opening a session on the iPhone** shows its latest message in place, without scrolling down from the top.
+- **Long messages on the iPhone** you sent (a pasted log, say) show their first lines with Show all. On the Mac side, a very long message is cut at its end, not its start, so its formatting stays intact.
+- **Tables on the iPhone** with long cells show as one block per row, each value under its column's name. Tables of short cells stay a grid.
+- **Closed items on the iPhone** keep their full colour; Closed shows in the hollow dot and the word.
+- **A brighter Claude Code icon** on the Mac and the iPhone. If you set your own icon for Claude Code (Settings › Tools › Claude Code › Icon), yours stays.
+- **The iPhone** no longer shows "HEAD" as the branch of a worktree checked out without one, says once why it can't reach the Mac ("nothing answers there: is Noaam running…"), and shows a closed terminal as "Closed on the Mac" rather than an empty screen.
+
 ## 0.1.2 — 2026-12-13 {#v0.1.2}
 
 - **The iPhone app no longer crashes on Screen.** Opening a terminal's Screen ended the app on a real iPhone (TestFlight 0.1 (1)); it now shows the terminal live.
