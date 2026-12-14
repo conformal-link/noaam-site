@@ -2,6 +2,10 @@
 
 What changed in each release of Noaam, newest first.
 
+## 0.1.9 — 2026-12-14 {#v0.1.9}
+
+- **The auto-hide sidebar leaves in one piece.** Since 0.1.8 its folder rows vanished the moment it started sliding away, while the bottom bar's buttons and the chevrons slid out on their own. Now the whole panel slides in and out together.
+
 ## 0.1.8 — 2026-12-14 {#v0.1.8}
 
 - **Sidebar headings read again.** A root folder holding several repositories (a worktrees folder, say) showed its name one letter per line. Names now stay on one line and truncate; folder paths keep their last part ("~/Git/plat…monorepo.wiki"), and a heading's location on the right shows only when it fits.
