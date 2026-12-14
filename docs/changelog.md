@@ -2,6 +2,10 @@
 
 What changed in each release of Noaam, newest first.
 
+## 0.1.12 — 2026-12-14 {#v0.1.12}
+
+- **⌃⌘ and an arrow key move between the items of a group**: in a tiled Space, to the tile on that side (←, →, and ↑ ↓ for tiles stacked one above another); in a list (a Space's, or a folder's own items), to the item above or below. A small map of the group appears in the middle of the panel for a moment, the highlight gliding from where you were to where you went, with that item's name under it. At an edge nothing moves and the map just shows where you are. They're also in the View menu.
+
 ## 0.1.11 — 2026-12-14 {#v0.1.11}
 
 - **The Find bar (⌘F in a terminal or web page) is drawn properly**: the magnifying glass no longer sits on top of "Find" and what you type, and the blue outline goes all the way round the field instead of showing only at its sides.
