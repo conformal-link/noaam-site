@@ -2,6 +2,10 @@
 
 What changed in each release of Noaam, newest first.
 
+## 0.1.11 — 2026-12-14 {#v0.1.11}
+
+- **The Find bar (⌘F in a terminal or web page) is drawn properly**: the magnifying glass no longer sits on top of "Find" and what you type, and the blue outline goes all the way round the field instead of showing only at its sides.
+
 ## 0.1.10 — 2026-12-14 {#v0.1.10}
 
 - **⌃⌘T starts another session right beside the one you're on**, like a new tab in a browser: same tool, same folder, same Space (a new tile to its right when the Space is tiled). With a folder or nothing selected it opens the composer. The composer (File › New…) moved to **⌃⌘⇧T**; the + at the bottom of the sidebar still opens it.
