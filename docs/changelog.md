@@ -2,6 +2,11 @@
 
 What changed in each release of Noaam, newest first.
 
+## 0.1.10 — 2026-12-14 {#v0.1.10}
+
+- **⌃⌘T starts another session right beside the one you're on**, like a new tab in a browser: same tool, same folder, same Space (a new tile to its right when the Space is tiled). With a folder or nothing selected it opens the composer. The composer (File › New…) moved to **⌃⌘⇧T**; the + at the bottom of the sidebar still opens it.
+- **Settings › Phone tells you when a phone can't find the Mac away from home.** "Away from home" turns orange with "<phone> doesn't know Tailscale yet" when the phone last connected before Tailscale was on; click **New Code** there and scan it with the phone. Phones that connect after updating are tracked from then on, so it may show once for phones that already work.
+
 ## 0.1.9 — 2026-12-14 {#v0.1.9}
 
 - **The auto-hide sidebar leaves in one piece.** Since 0.1.8 its folder rows vanished the moment it started sliding away, while the bottom bar's buttons and the chevrons slid out on their own. Now the whole panel slides in and out together.
