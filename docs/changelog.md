@@ -2,6 +2,16 @@
 
 What changed in each release of Noaam, newest first.
 
+## 0.1.5 — 2026-12-14 {#v0.1.5}
+
+- **The sidebar shows only sessions from your folders again.** Since 0.1.1, if Noaam had ever started one item in a folder outside your profile's folders (your home folder, say), every session ever run in that folder showed up in the sidebar. Now only the items Noaam started there are listed. Sessions a scan added that way leave on their own after updating; anything you started, named, opened in Noaam or put in a Space stays. The folders are in Settings › Folders.
+- **Agents running in Noaam's terminals use their own profile's Noaam.** `noaam` commands run inside a Noaam terminal (an agent sending to another session, say) talked to the profile you had opened last, which showed as "no item" for a session open in the other profile. They now talk to the Noaam that runs them. Sessions started before updating get this when they're next opened.
+- **Sending to an Agy session works after it's been idle a while.** Noaam took Agy's "idle since its last reply" as out of date after ten minutes and refused to send ("send needs idle or to-read"). It now counts from when Agy last said so.
+- **On the iPhone, a conversation follows what comes in.** A message you type on the Mac, and the reply as it's written, come into view while you're at the end; scrolled up, you stay where you are. It no longer goes blank at the bottom. Earlier messages are a tap away at the top (Earlier messages).
+- **On the iPhone, your message for what you're reading stays at the top**, one line. Tap it to go back to it, so you can move through your own messages without scrolling through every reply.
+- **VS Code on the iPhone opens its links.** A sign-in ("continue in your browser") or any link VS Code opens shows in a sheet over it, with Done and a Safari button. The sign-in comes back to VS Code by itself.
+- **The iPhone app has a theme setting**: Macs › Appearance, System, Light or Dark. System follows the iPhone (Settings › Display & Brightness).
+
 ## 0.1.4 — 2026-12-13 {#v0.1.4}
 
 - **Noaam is signed and notarized by Apple.** It opens like any other app: no more "Noaam can't be verified" and System Settings › Open Anyway. Updating from an earlier version, macOS asks once more for what Noaam had before (Accessibility, the microphone for the voice assistant, controlling Terminal or Ghostty, the Keychain); allow it again.
