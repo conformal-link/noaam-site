@@ -2,6 +2,10 @@
 
 What changed in each release of Noaam, newest first.
 
+## 0.1.7 — 2026-12-14 {#v0.1.7}
+
+- **Noaam opens again.** 0.1.5 and 0.1.6 crashed at launch on every Mac but the one that built them, and were pulled from updates within hours. 0.1.7 has everything from both (below). If you installed either, download Noaam again from noaam.dev or wait for this update.
+
 ## 0.1.6 — 2026-12-14 {#v0.1.6}
 
 - **Settings › Phone shows a light for each way the phone reaches the Mac.** "At home" is green when phones can reach it over Wi‑Fi; "Away from home" is green when Tailscale is connected on this Mac, and red with a **Set up Tailscale** link (to noaam.dev/docs/phone) when it isn't. The long explanations moved to that page.
