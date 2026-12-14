@@ -2,6 +2,11 @@
 
 What changed in each release of Noaam, newest first.
 
+## 0.1.6 — 2026-12-14 {#v0.1.6}
+
+- **Settings › Phone shows a light for each way the phone reaches the Mac.** "At home" is green when phones can reach it over Wi‑Fi; "Away from home" is green when Tailscale is connected on this Mac, and red with a **Set up Tailscale** link (to noaam.dev/docs/phone) when it isn't. The long explanations moved to that page.
+- **No pairing again after turning on Tailscale.** The Mac tells a paired phone its current addresses each time it connects, so a phone paired before Tailscale was on (or before the Mac's address changed) finds it away from home after one connection at home. Needs Noaam 0.1.6 on the iPhone too.
+
 ## 0.1.5 — 2026-12-14 {#v0.1.5}
 
 - **The sidebar shows only sessions from your folders again.** Since 0.1.1, if Noaam had ever started one item in a folder outside your profile's folders (your home folder, say), every session ever run in that folder showed up in the sidebar. Now only the items Noaam started there are listed. Sessions a scan added that way leave on their own after updating; anything you started, named, opened in Noaam or put in a Space stays. The folders are in Settings › Folders.
