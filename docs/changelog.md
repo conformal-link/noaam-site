@@ -2,6 +2,13 @@
 
 What changed in each release of Noaam, newest first.
 
+## 0.1.8 — 2026-12-14 {#v0.1.8}
+
+- **Sidebar headings read again.** A root folder holding several repositories (a worktrees folder, say) showed its name one letter per line. Names now stay on one line and truncate; folder paths keep their last part ("~/Git/plat…monorepo.wiki"), and a heading's location on the right shows only when it fits.
+- **Auto-hide sidebar slides in more cheaply.** The panel no longer blurs the terminal or page behind it on every frame (the sidebar's own background covered the blur anyway), and nothing that updates the sidebar mid-slide can move it.
+- **Tiled Spaces named in the top bar like in the sidebar:** the first tile's title and "+1", not "Apache Pulsar… + Second tile…". Same in the New… composer's places.
+- Settings: "1 worktree" and "1 shown repository" (not "1 worktrees"); Tools no longer shows an internal icon id; Web's Search URL label in the normal font; Journal shows its folder once; Updates without the design notes.
+
 ## 0.1.7 — 2026-12-14 {#v0.1.7}
 
 - **Noaam opens again.** 0.1.5 and 0.1.6 crashed at launch on every Mac but the one that built them, and were pulled from updates within hours. 0.1.7 has everything from both (below). If you installed either, download Noaam again from noaam.dev or wait for this update.
