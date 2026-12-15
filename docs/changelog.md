@@ -2,6 +2,10 @@
 
 What changed in each release of Noaam, newest first.
 
+## 0.1.17 — 2026-12-15 {#v0.1.17}
+
+- **Overview: View › Overview (⌃⌘O)** lays out every item of the Space you're in (or of the folder, for items outside Spaces) as cards over the panel. Each card shows the item's terminal screen as it runs, its web page, or an agent's last reply, with its status. Type to narrow the cards, use the arrows and Return (or click) to go to one, Escape or ⌃⌘O to leave.
+
 ## 0.1.16 — 2026-12-15 {#v0.1.16}
 
 - **New… (the composer) is ⌃⌘N** instead of ⌃⌘⇧T. ⌃⌘T still starts another session beside the one you're on. New Claude Code, New VS Code and New Browser stay in the File menu without shortcuts (they were ⌃⌘N, ⌃⌘⇧N and ⌃⌘⌥N); pick them in the composer with ⌃⌘N.
