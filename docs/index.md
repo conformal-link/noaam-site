@@ -2,23 +2,34 @@
 
 Noaam keeps track of the coding agents, editors, terminals and pages you
 already use, filed under the repository, worktree or folder they belong to.
-It never replaces them: a Claude Code session is still Claude Code, VS Code
-is still VS Code. Noaam keeps a pointer and brings the right one up. Its
+A Claude Code session stays a Claude Code session and VS Code stays VS
+Code. Noaam keeps a pointer and brings the right one up. Its
 journal remembers what you worked on, for you and your agents to ask later.
+[Noaam on iPhone](#noaam-on-iphone) takes what needs you along when you
+leave the desk, and [your agents can run other agents](#agents-running-agents).
 
-Free for macOS 14 or later (Apple silicon).
+Free for macOS 14 or later (Apple silicon). The iPhone app is in beta:
+[join it on TestFlight](https://testflight.apple.com/join/c5WV6Duc).
 [Download the latest release](/download).
 
-## Installing
 
-Noaam is not notarized by Apple yet, so macOS asks once:
+1. [Get started](#get-started)
+2. [See what needs you](#see-what-needs-you)
+3. [Answer from your phone](#noaam-on-iphone)
+4. [Let agents run agents](#agents-running-agents)
+5. [Organize your work](#organize-your-work)
+6. [Know what you did](#the-journal)
+7. [Talk to it](#voice)
+8. [Reference](#reference)
 
-1. Open `Noaam.dmg` and drag Noaam into Applications.
-2. Open Noaam. macOS says it cannot verify the app; click **Done**.
-3. System Settings › Privacy & Security › Security › **Open Anyway** next to
-   Noaam, and confirm.
+## Get started
 
-After that it opens like any other app.
+Install it, and the few words the rest of the Guide uses.
+
+### Installing
+
+Open `Noaam.dmg` and drag Noaam into Applications. Noaam is signed and
+notarized by Apple, so it opens like any other app.
 
 On first launch a setup panel asks where your code is, which of the
 repositories found there to show, which sessions belong in Noaam (under
@@ -26,19 +37,23 @@ those folders, only in the chosen repositories, or everywhere), which
 tools you use and whether to keep a [journal](#the-journal). The tools found
 on your Mac start ticked. Nothing is scanned or started until you finish.
 
-## The primitives
+### The primitives
 
 | | |
 |---|---|
 | **Folder** | A real directory that matters, nested as on disk. Its kind is *Repository* (main checkout of a repository you show), *Worktree* (one of its linked worktrees) or *Directory* (anything else holding items). |
 | **Item** | One thing you work on inside a Folder: a Claude Code or Codex session, a VS Code workspace, a shell, a page. The real thing stays where its tool keeps it; Noaam keeps a pointer. |
-| **Tool** | A kind of Item: Claude Code, Codex, opencode, Pi, VS Code, Neovim, Ghostty, TextEdit, your browsers. Each says what its Items point to, how they can be shown and how existing ones are found. |
+| **Tool** | A kind of Item: Claude Code, Codex, Agy, opencode, Pi, VS Code, Neovim, Ghostty, TextEdit, your browsers. Each says what its Items point to, how they can be shown and how existing ones are found. |
 | **Presentation** | How an Item is shown: an embedded terminal, an embedded web view, the tool's own app, or docked beside Noaam. |
 | **Discovery** | How a tool's existing Items are found, so the sidebar is complete without importing anything. |
 | **Space** | A named group of related Items in a Folder, like a tab group: a session, its browser page, its editor. Shown as a list or as tiles side by side. |
-| **Settled** | Out of sight, never deleted. |
+| **Settled** | Hidden from the sidebar. Nothing is deleted. |
 
-## The sidebar
+## See what needs you
+
+What the sidebar shows, how Noaam knows a tool's status, and how it asks you things.
+
+### The sidebar
 
 The sidebar is the folders you pointed Noaam at, laid out as on disk. Each
 root is a row holding everything below it: your repositories and their
@@ -50,8 +65,9 @@ folder to create a worktree there.
   list of every Item, newest activity first, with its folder under the
   title: the view for following agent runs.
 - **Order.** Stable (folders by name, Items in the order you made them;
-  drag Items and Spaces to rearrange) or by recent activity. The ↑↓ button
-  at the bottom of the sidebar switches.
+  drag Items and Spaces to rearrange) or by recent activity, in the View
+  menu at the bottom of the sidebar. That menu also holds Collapse, Hide
+  Settled and Show Tools; the bar itself keeps **+**, Scan and Search.
 - **Search** (⌃⌘F, or the search icon at the bottom). Filters what the
   sidebar shows, fzf-style: titles count most, then the folder path and
   Space, then status, URL, branch and a session's first prompt. ↑↓ move
@@ -66,33 +82,160 @@ folder to create a worktree there.
 - **Auto-hide** (⌃⌘S) gives the content the full width; touch the window's
   left edge and the sidebar slides in over it.
 
-## Status
+### Status
 
-The dot on each Item says what its tool is doing:
+Every row says what its tool is doing, in words and in colour:
 
-| Dot | Meaning |
+| Mark | Meaning |
 |---|---|
-| orange with ? | needs you: a permission prompt or a question |
-| orange | to read: it finished while you were looking elsewhere; looking at it clears the dot |
-| orange ring | finished, maybe unread: Noaam couldn't tell whether you were looking |
-| blue | working (dashed: probably, by a guess; faded: an old report) |
-| green | open and idle (dashed: open, nothing reports its activity) |
+| coral, on a coral row | needs you: "Needs your permission", or a question |
+| amber | to read: it finished while you were looking elsewhere; looking at it clears it |
+| blue ring | working ("Probably working" when Noaam is guessing) |
+| grey | open and idle |
+| hollow | closed |
 | red | crashed |
 
-Claude Code, Codex, shells and editors come set up. For any other tool,
-one JSON file teaches Noaam where to listen: a window title, a status
-file, a hook, or a script in any language. **Why this status?** in an
-Item's menu shows which source decided, and **Mark as Read** clears a dot.
+Under each root folder's heading (PROJECTS, say), a line counts what needs you,
+what is working and what is to read. Click "needs you" to jump to that
+item. A selected Space has its own bar with its tile count and Settle Space.
+
+Claude Code, Codex, Agy, shells and editors come set up. For any other
+tool, one JSON file teaches Noaam where to listen: a window title, a
+status file, a hook, or a script in any language. **Why This Status?** in
+an Item's menu shows which source decided, and **Mark as Read** clears it.
 When you quit, Noaam asks only if a terminal is busy, and says why.
 [How status works, and how to add a tool →](status.md)
 
-## Items
+### Questions in the window
 
-- **Claude Code, Codex and opencode sessions** appear on their own, from
+Noaam has no dialogs. When it needs to ask something, a card appears at
+the bottom of the window and the rest of the window keeps working. Return
+answers with the main button, Escape cancels. That covers quitting with
+busy terminals, Remove, Rename…, New Space, New Worktree, Unload anyway,
+Why This Status? and a web page's alert or confirm. In Settings ›
+Profiles, naming, renaming and deleting a profile happen in the list itself.
+
+## Answer from your phone {#noaam-on-iphone}
+
+
+Noaam on iPhone shows the items, folders and Spaces of a Noaam on your
+Mac, what needs you first, and lets you answer from wherever you are. It's
+in beta: [join it on TestFlight](https://testflight.apple.com/join/c5WV6Duc).
+
+**Pairing.** On the Mac, Settings › Phone › **Let paired phones in**, then
+**Pair a Phone…** shows a code; scan it with Noaam on the iPhone (`noaam
+phone pair` prints the same code in a terminal). A code works once, within
+ten minutes. **New Code** beside a paired phone pairs it again, and pairing
+again with the same Mac and profile replaces the old pairing. **Unpair**
+cuts a phone off.
+
+**Reaching the Mac.** On the same network the phone finds the Mac by
+name. Away from home, use [Tailscale](https://tailscale.com) on both; the
+phone's Macs tab says whether it's connected over the local network or
+over Tailscale, and Settings › Phone on the Mac says when Tailscale isn't
+connected.
+
+What the phone shows:
+
+- **Inbox**: what needs you, then what's working, what's to read and the
+  rest of today. "Nothing needs you" under its title when nothing does.
+- **Folders**: your folders in the order of the Mac's sidebar, each with
+  what needs you first, then the rest, newest first.
+- **An item**: its **Conversation** (both sides, with the agent's steps
+  folded between replies) or its terminal's **Screen**, live and in the
+  same colours as on the Mac. Looking at an item on the phone marks it
+  read, as looking at it on the Mac does.
+
+What it can do, as far as each tool's **Remote control** allows (Settings
+› Tools › *the tool* › Remote control on the Mac, each switch off until
+you turn it on):
+
+- **Reply** to a session, **stop** a turn, and answer **yes or no** to a
+  permission prompt. The phone shows what the agent asks the way its
+  terminal shows it: the file it wants to write, the command it wants to run.
+- **Answer Claude Code's questions.** When Claude Code asks with its
+  question tool, the phone shows the question with Claude's own options and
+  their explanations; tap one. **None of these** lets you answer in your own
+  words when Claude offers it. Several questions go one at a time, then a
+  review to submit.
+- **Start** a new session, terminal or VS Code in any folder, or beside a
+  Space's first item with **New** in that Space. **Show on the Mac** (⋯)
+  brings a Space up on the Mac.
+- **Run a command** in a terminal (Remote control for the Terminal tool).
+- **Open VS Code Here** on a VS Code item: the VS Code running on your Mac,
+  full screen, with the files, the editor, the iPhone keyboard and the
+  terminal. It's off until you turn on Settings › Tools › VS Code › Remote
+  control › **Open on a paired phone**, because VS Code reaches everything on
+  the Mac. It opens with its side bars closed; the Explorer icon shows the
+  files.
+- **Settle** an item (⋯ › Settle).
+
+**Security.** Each phone makes its own key and keeps it on the phone; the
+Mac's key is in its keychain, and `phone.json` holds only public keys.
+Every connection uses fresh keys, so a recording stays unreadable even if a
+key leaks later, and nothing about the Mac is said to a phone before it
+proves its key. The phone asks for Face ID when it opens or comes back after
+two minutes, and before it sends a command to a terminal (Macs › Require
+Face ID turns it off).
+
+## Let agents run agents {#agents-running-agents}
+
+
+An agent in a Noaam terminal can start other sessions, send them work and
+wait for their replies, through the `noaam` command. Inside a terminal
+Noaam started, `$NOAAM_ITEM` is that item's own id. Each command needs
+Remote control allowed for the tool it acts on (Settings › Tools › *the
+tool* › Remote control).
+
+```
+noaam start --beside "$NOAAM_ITEM" --title "Builder" --set model=sonnet --wait claude . - < plan.md
+noaam start --beside <builder id> --split below --set model=opus --wait claude . "Review the uncommitted diff"
+noaam send --wait <builder id> - < review.md
+```
+
+- `--wait` on `start`, `send` and `answer`, and `noaam wait <id>`, return
+  once the turn is over, with the whole reply on stdout. The exit status
+  says how it ended: 0 done, 2 needs you (it prints the question), 3 timed
+  out (`--timeout S`; `noaam wait` picks up the same turn), 4 closed. `--json` gives everything as one object.
+- `--beside <id>` puts the new item in that item's Space, tiled beside it
+  (`--split right|below|left|above`); a tiled Space is made when it has
+  none. `--title` names it.
+- `noaam start` doesn't change what you're looking at: the item starts out
+  of sight, and a tile added to the Space you're viewing doesn't take the
+  keyboard. `--select` shows it.
+- A message sent to an item whose terminal isn't running starts it out of
+  sight and is sent once it's ready.
+- `-` as the message reads it from stdin. `noaam read --full` gives
+  replies whole, `noaam settle <id>` settles an item.
+- Agents that keep no transcript Noaam can read (such as Agy) can be read
+  too: the reply comes from Noaam's own terminal.
+
+**A model per item.** `noaam start --set model=opus claude …` starts Claude
+Code (or Codex) on that model, and the item keeps it every time it resumes.
+Without `--set` the tool's own default applies. Noaam keeps no list of
+models, so a new one works the day it comes out. To allow only some, add
+`"variables": {"model": {"values": ["opus", "sonnet"]}}` to the tool in
+`config.json`.
+
+Settings › Journal › **Install Skill** puts the skill that teaches agents
+these commands in `~/.claude/skills`, `~/.codex/skills` and
+`~/.agents/skills`, and Noaam updates those copies when it updates.
+
+## Organize your work
+
+Items, Spaces and profiles.
+
+### Items
+
+- **The header** above an item is one slim bar: icon, title, status and
+  place. Hover over the title for the full path, where it runs and the
+  session id. Its buttons are icons (Terminal, Native app, Docked, + and
+  Settle); hover over one for its name and shortcut.
+- **Claude Code, Codex, Agy and opencode sessions** appear on their own, from
   each tool's own session index, filed under the folder they ran in (for
   Claude Code, the folder it last moved to with `/cd`). Selecting one
   resumes it in an embedded terminal.
-- **New items.** ⌃⌘T (or **+** at the bottom of the sidebar) opens the
+- **New items.** ⌃⌘⇧T (or **+** at the bottom of the sidebar) opens the
   composer: type, pick the tool and where it lives, ⌘↵. An agent starts in
   its own terminal with your text as its first message; a terminal takes it
   as its name, a browser as its address. Where browses the disk, so any
@@ -110,6 +253,12 @@ When you quit, Noaam asks only if a terminal is busy, and says why.
   Docking and undocking keep it too. Claude Code, Codex and opencode start
   with it off, since resuming a session prints the conversation again; turn
   it on per tool with Settings › Tools › Keep terminal history.
+- **Terminals take commands.** `noaam send <id> <command>` (and the
+  phone's Run a command box) types a command at a shell's prompt and
+  presses Return, but not while a command runs or something half typed
+  waits there. A terminal that is still starting gets it at its first
+  prompt. `noaam interrupt <id>` sends ⌃C. Both are off until you allow them
+  in Settings › Tools › Terminal › Remote control.
 - **VS Code** opens embedded (VS Code's own local web server) or as your
   desktop VS Code. The embedded one starts bare: turn on Backup and Sync
   Settings once from its account menu to bring your extensions and settings
@@ -130,11 +279,11 @@ When you quit, Noaam asks only if a terminal is busy, and says why.
   it on for your own in Settings › Tools.
 - **Hidden items unload when quiet.** Terminals and pages you aren't looking
   at stop after a while, or past a number kept loaded, and come back when
-  shown: the session resumes with its history, the page reloads. Nothing
-  typed and unsent is ever dropped, and shells are kept. Set per tool in
+  shown: the session resumes with its history, the page reloads. Anything
+  typed and not yet sent is kept, and so are shells. Set per tool in
   Settings › Tools › When hidden.
 
-## Spaces and tiles
+### Spaces and tiles
 
 A Space groups the Items of one task under a named row.
 
@@ -152,7 +301,7 @@ A Space groups the Items of one task under a named row.
 - ⌃⌘⇧G makes a named Space around the selected Item. Items move between
   Spaces by drag and drop or Move to…
 
-## Profiles
+### Profiles
 
 A profile is a whole set of folders, repositories, tools and sidebar
 settings with its own tree, for keeping work and personal apart. Each
@@ -163,7 +312,8 @@ work login never shows in the personal one. A new profile starts with the
 setup panel; a duplicate starts with the original's settings. Manage them in
 Settings › Profiles or App menu › Profile.
 
-## The journal
+## Know what you did {#the-journal}
+
 
 Each profile keeps a journal: a file per day of what happened, so you and
 your agents can ask later what you worked on and for how long. It records:
@@ -186,7 +336,7 @@ The journal stays on your Mac, in the profile's folder. Finished days are
 compressed. Settings › Journal turns it off, sets how long it's kept
 (forever by default) and how finely input is sampled.
 
-### Asking it
+#### Asking it
 
 The `noaam` command reads the journal, even with Noaam closed, and asks the
 running Noaam about its Items. Settings › Journal › Install links it as
@@ -205,7 +355,8 @@ Journal) opens a session of your coding agent that installs Noaam's skill.
 From then on, ask it in plain words: *"make me a timesheet of my hours
 this week, by project"*, *"what did I do yesterday?"*, *"write my standup"*.
 
-## Voice
+## Talk to it {#voice}
+
 
 Talk to Noaam is a voice for one of your agent sessions. Press ⌃⌥Space,
 say what you want, and it goes to that session as an ordinary message; its
@@ -255,7 +406,9 @@ Limits: the session must run in Noaam's own terminal, not a docked
 window; only one profile gets ⌃⌥Space at a time; and Gemini Live is less
 tested than OpenAI Live.
 
-## Settings
+## Reference
+
+### Settings
 
 ⌘, opens Settings. It edits the profile's `config.json`, which stays
 readable and hand-editable.
@@ -266,13 +419,14 @@ readable and hand-editable.
 | Overview | how Noaam works, the scan interval, every source a scan uses and what it found last time, which found items to keep |
 | Repositories | where to look for repositories, and which ones show |
 | Sidebar | per folder kind its icon and when it stays visible, pinned folders, order, sidebar mode |
-| Tools | add ready-made tools from **+** (Claude Code, Codex, opencode, Pi, VS Code, Neovim, Terminal, TextEdit, browsers) or define your own: commands, how existing items are found, how they open, status, remote control, when hidden, keep terminal history, ask before quitting, whether items can move to another folder, icon |
-| Terminal | theme and font size of embedded terminals |
+| Tools | add ready-made tools from **+** (Claude Code, Codex, Agy, opencode, Pi, VS Code, Neovim, Terminal, TextEdit, browsers) or define your own: commands, how existing items are found, how they open, status, remote control, when hidden, keep terminal history, ask before quitting, whether items can move to another folder, icon |
+| Terminal | theme and font size of embedded terminals; a dark theme keeps the window navy, a light one follows macOS |
 | Web | default page zoom, search engine, URL bar history |
 | Shortcuts | every keyboard shortcut |
 | Storage | every path, what it holds and its size on disk, Check storage |
+| Phone | let paired phones in, Pair a Phone…, the paired phones with New Code and Unpair, whether Tailscale is connected |
 | Voice | Talk to Noaam, the provider, its voice and API key, which item to talk to, spoken alerts |
-| Journal | keep a journal, how long, window titles, input sampling, the `noaam` command and Teach an Agent |
+| Journal | keep a journal, how long, window titles, input sampling, the `noaam` command, Install Skill and Teach an Agent |
 | Updates | Automatic, Notify only or Off, and Check Now; the same for every profile |
 
 Noaam checks for updates once a day. With Automatic it downloads them in
@@ -285,7 +439,7 @@ New in Noaam, opens the [changelog](changelog.md).
 Everything Noaam knows is plain files under `~/.config/noaam`, one small
 JSON file per Folder and Item.
 
-## Keys
+### Keys
 
 Noaam's own commands are ⌃⌘ plus a key, the same wherever the focus is.
 Plain ⌘ keys belong to the focused pane, so a terminal or web page keeps its
@@ -293,7 +447,8 @@ own shortcuts.
 
 | Key | Action |
 |---|---|
-| ⌃⌘T | New…: the composer |
+| ⌃⌘T | New Session Here: another session of the shown item's tool in the same folder and Space, as a tile to its right when the Space is tiled; with a folder or nothing selected, the composer |
+| ⌃⌘⇧T | New…: the composer |
 | ⌃⌘N, ⌃⌘⇧N, ⌃⌘⌥N | new Item of the first, second, third tool in the selected Folder |
 | ⌃⌘⌥R | rename |
 | ⌃⌘⇧D | settle or unsettle |
@@ -303,6 +458,7 @@ own shortcuts.
 | ⌃⌘⇧- | collapse or expand all |
 | ⌃⌘⇧G | new Space around the selected Item |
 | ⌃⌘⇧] / ⌃⌘⇧[ | next / previous row |
+| ⌃⌘← → ↑ ↓ | the tile on that side in a tiled Space, or the item above or below in a list; a small map of the group shows where you went |
 | ⌃⌘1–9 | jump to an Item in view; hold ⌃⌘ to see their numbers |
 | ⌃⌘[ / ⌃⌘] | back / forward through the rows you visited |
 | ⌃⌘E | open the current pane in its own app |

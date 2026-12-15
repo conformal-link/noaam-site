@@ -43,7 +43,7 @@ started and stopped working, and every commit. She never starts or stops
 anything.
 
 <figure>
-  <a href="{{ '/assets/blog/marta-journal-settings.webp' | relative_url }}"><img src="{{ '/assets/blog/marta-journal-settings.webp' | relative_url }}" width="1800" height="581" alt="Noaam's Journal settings: Keep a journal on, kept forever, window titles of other apps on, input seen within 10 seconds." loading="lazy"></a>
+  <a href="{{ '/assets/blog/marta-journal-settings.webp' | relative_url }}"><img src="{{ '/assets/blog/marta-journal-settings.webp' | relative_url }}" width="1920" height="630" alt="Noaam's Journal settings: Keep a journal on, kept forever, window titles of other apps on, input seen within 10 seconds." loading="lazy"></a>
   <figcaption>Settings › Journal. Below this, Teach an Agent sets up a session that knows how to read it.</figcaption>
 </figure>
 
@@ -65,7 +65,7 @@ She typed one message into that session:
 About a minute later she had this:
 
 <figure>
-  <a href="{{ '/assets/blog/marta-timesheet.webp' | relative_url }}"><img src="{{ '/assets/blog/marta-timesheet.webp' | relative_url }}" width="1800" height="912" alt="A Claude Code session in Noaam answering with a timesheet: per client and per day, her time and the agents' time, then how it counted and the meetings it found outside Noaam." loading="lazy"></a>
+  <a href="{{ '/assets/blog/marta-timesheet.webp' | relative_url }}"><img src="{{ '/assets/blog/marta-timesheet.webp' | relative_url }}" width="2200" height="1140" alt="A Claude Code session in Noaam answering with a timesheet: per client and per day, her time and the agents' time, then how it counted and the meetings it found outside Noaam." loading="lazy"></a>
   <figcaption>Her time per client and day, the agents' time next to it, and a Zoom call it found outside Noaam.</figcaption>
 </figure>
 
@@ -88,7 +88,7 @@ been recorded that week, so the journal had no meeting name to go on.
 It was Quill's export call. She told it so:
 
 <figure>
-  <a href="{{ '/assets/blog/marta-harvest.webp' | relative_url }}"><img src="{{ '/assets/blog/marta-harvest.webp' | relative_url }}" width="1800" height="389" alt="Her correction, and the agent's reply: the same timesheet rounded to quarter hours with the Zoom call added to Quill." loading="lazy"></a>
+  <a href="{{ '/assets/blog/marta-harvest.webp' | relative_url }}"><img src="{{ '/assets/blog/marta-harvest.webp' | relative_url }}" width="1667" height="578" alt="Her correction, and the agent's reply: the same timesheet rounded to quarter hours with the Zoom call added to Quill." loading="lazy"></a>
   <figcaption>The version that goes into Harvest.</figcaption>
 </figure>
 
@@ -134,7 +134,7 @@ The whole thing took about ten minutes, and her Sunday evenings are free
 again.
 
 <figure>
-  <a href="{{ '/assets/shots/timesheet.webp' | relative_url }}"><img src="{{ '/assets/shots/timesheet.webp' | relative_url }}" width="1800" height="1523" alt="A month timesheet page Claude Code built from Noaam's journal, with hours per day colored by project and totals per client." loading="lazy"></a>
+  <a href="{{ '/assets/shots/timesheet.webp' | relative_url }}"><img src="{{ '/assets/shots/timesheet.webp' | relative_url }}" width="2640" height="2234" alt="A month timesheet page Claude Code built from Noaam's journal, with hours per day colored by project and totals per client." loading="lazy"></a>
   <figcaption>At the end of the month she asks for the whole month as a page: hours per day by client, what's logged and what isn't.</figcaption>
 </figure>
 

@@ -10,7 +10,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
 <style>
-:root { --bg:#141210; --panel:#1a1815; --ink:#eeebe3; --muted:#a8a49b; --faint:#6f6b63; --line:#2a2722; --accent:#ff7a59; --w:1120px; --mono:"Geist Mono", monospace; }
+:root { --bg:#0e1220; --panel:#171c2e; --ink:#eef0f8; --muted:#a9afc6; --faint:#8a90a8; --line:#252c43; --accent:#8fa6ff; --w:1120px; --mono:"Geist Mono", monospace; }
 * { box-sizing: border-box; }
 html { -webkit-font-smoothing: antialiased; text-rendering: optimizeLegibility; }
 body { margin: 0; background: var(--bg); color: var(--muted); font: 17px/1.75 Geist, system-ui, sans-serif; letter-spacing: -0.005em; }
@@ -52,6 +52,12 @@ nav.top { display: flex; justify-content: space-between; align-items: center; pa
 .post figcaption { max-width: 700px; margin-left: auto; margin-right: auto; }
 .post figure img, .post figure video { border: 1px solid var(--line); border-radius: 10px; }
 .post figcaption { font-size: 14px; color: var(--faint); margin-top: 10px; }
+.post figure.phones { width: auto; left: auto; transform: none; }
+.post figure.phones > div { display: flex; justify-content: center; gap: 28px; }
+.post figure.phones a { flex: 0 1 300px; }
+.post figure.phones img { width: 100%; height: auto; border: 0; border-radius: 34px; box-shadow: 0 0 0 7px #04060c, 0 0 0 8px rgba(255,255,255,.12), 0 30px 60px -24px rgba(0,0,0,.9); }
+.post figure.phones figcaption { text-align: center; margin-top: 22px; }
+@media (max-width: 600px) { .post figure.phones > div { gap: 16px; } .post figure.phones img { border-radius: 20px; box-shadow: 0 0 0 4px #04060c, 0 0 0 5px rgba(255,255,255,.12); } }
 .post table { width: 100%; border-collapse: collapse; font-size: 15px; margin: 0 0 22px; }
 .post th { text-align: left; font-weight: 400; font-family: var(--mono); font-size: 12px; color: var(--faint); padding: 8px 14px 8px 0; border-bottom: 1px solid var(--line); }
 .post td { padding: 8px 14px 8px 0; border-bottom: 1px solid var(--line); }

@@ -23,7 +23,7 @@ and ⌘-Tab entry. Each has its own repositories, and its own sign-ins for
 web pages, so the on-call dashboard's login only exists in *work*.
 
 <figure>
-  <a href="{{ '/assets/blog/lukas-profiles.webp' | relative_url }}"><img src="{{ '/assets/blog/lukas-profiles.webp' | relative_url }}" width="1800" height="488" alt="Noaam's Profiles settings: personal with two repositories, this window, and work with one repository, with an Open button." loading="lazy"></a>
+  <a href="{{ '/assets/blog/lukas-profiles.webp' | relative_url }}"><img src="{{ '/assets/blog/lukas-profiles.webp' | relative_url }}" width="1920" height="530" alt="Noaam's Profiles settings: personal with two repositories, this window, and work with one repository, with an Open button." loading="lazy"></a>
   <figcaption>Settings › Profiles. He opens <em>work</em> at 8:45 and quits it when the work day ends.</figcaption>
 </figure>
 
@@ -50,7 +50,7 @@ asked:
 ## The answer
 
 <figure>
-  <a href="{{ '/assets/blog/lukas-hours.webp' | relative_url }}"><img src="{{ '/assets/blog/lukas-hours.webp' | relative_url }}" width="1800" height="1035" alt="A Claude Code session answering: about 6 hours 32 minutes this week, 4h15 in Noaam and 2h17 in Xcode, with a table, the time by day, what it left out and the commands it ran." loading="lazy"></a>
+  <a href="{{ '/assets/blog/lukas-hours.webp' | relative_url }}"><img src="{{ '/assets/blog/lukas-hours.webp' | relative_url }}" width="2200" height="1720" alt="A Claude Code session answering: about 6 hours 32 minutes this week, 4h15 in Noaam and 2h17 in Xcode, with a table, the time by day, what it left out and the commands it ran." loading="lazy"></a>
   <figcaption>Six and a half hours, with what it counted, what it left out, and every command.</figcaption>
 </figure>
 

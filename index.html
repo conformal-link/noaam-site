@@ -4,9 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Noaam</title>
-<meta name="description" content="Noaam: Not Another Agent Manager. Your tools are fine. Noaam just keeps track of them: the sessions, editors, terminals and pages that belong to each repo and worktree, and what you worked on, for you or your agents to ask later. Now you can talk to them too. Free for macOS.">
+<meta name="description" content="Noaam: Not Another Agent Manager. Your tools are fine. Noaam just keeps track of them: the sessions, editors, terminals and pages that belong to each repo and worktree, and what you worked on, for you or your agents to ask later. Agents can run other agents, and an iPhone app is in beta. Free for macOS.">
 <meta property="og:title" content="Noaam: Not Another Agent Manager">
-<meta property="og:description" content="Tired of agent managers? Me too. Noaam keeps the agents, editors and pages you already use filed by repo and worktree, and remembers what you worked on. Now you can talk to them too. Free for macOS.">
+<meta property="og:description" content="Tired of agent managers? Me too. Noaam keeps the agents, editors and pages you already use filed by repo and worktree, and remembers what you worked on. iPhone app in beta. Free for macOS.">
 <meta property="og:image" content="https://noaam.dev/assets/og.png">
 <meta property="og:type" content="website">
 <meta name="twitter:card" content="summary_large_image">
@@ -34,7 +34,7 @@ h1, h2 { color: var(--ink); margin: 0; }
 b { color: var(--ink); font-weight: inherit; }
 .refrain { color: var(--accent); white-space: nowrap; }
 .cta { display: flex; flex-wrap: wrap; gap: 14px 20px; align-items: center; margin-top: 32px; }
-.button { background: var(--accent); color: var(--on-accent); text-decoration: none; font-weight: 600; padding: 12px 22px; border-radius: 10px; font-size: 15px; }
+.button { background: var(--cobalt); color: var(--on-accent); text-decoration: none; font-weight: 600; padding: 12px 22px; border-radius: 10px; font-size: 15px; }
 .note { font-size: 13px; color: var(--faint); }
 .frame { margin: 0; border: 1px solid var(--line); border-radius: 12px; overflow: hidden; background: var(--panel); box-shadow: 0 30px 80px -30px rgba(0,0,0,.7); }
 .chrome { display: flex; align-items: center; gap: 7px; padding: 11px 14px; border-bottom: 1px solid var(--line); font-size: 12px; color: var(--faint); }
@@ -51,7 +51,7 @@ footer a { text-decoration: none; }
 footer a:hover { color: var(--ink); }
 @media (max-width: 600px) { .links a:not(.pill) { display: none; } dl { grid-template-columns: 1fr; } dd { border-top: 0; padding-top: 0; } }
 
-:root { --bg:#141210; --panel:#1a1815; --ink:#eeebe3; --muted:#a8a49b; --faint:#6f6b63; --line:#2a2722; --accent:#ff7a59; --on-accent:#140c08; --w:920px; --mono:"Geist Mono", monospace; }
+:root { --bg:#0e1220; --panel:#171c2e; --well:#1b2136; --ink:#eef0f8; --muted:#a9afc6; --faint:#8a90a8; --line:#252c43; --accent:#8fa6ff; --cobalt:#4a6bea; --coral:#f06a4f; --coral-text:#ff8b72; --coral-tint:rgba(240,106,79,.13); --amber:#f2b544; --amber-text:#f2c064; --on-accent:#fff; --w:920px; --mono:"Geist Mono", monospace; }
 body { font: 16px/1.7 Geist, system-ui, sans-serif; letter-spacing: -0.005em; }
 body::after { content:""; position: fixed; inset: 0; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 .55 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"); opacity: .045; pointer-events: none; }
 .brand span, .links, .note, .kicker, .chrome, footer, dt, .button { font-family: var(--mono); }
@@ -68,7 +68,7 @@ h1 { font-weight: 500; font-size: 80px; line-height: 1; letter-spacing: -0.045em
 .button { border-radius: 6px; font-weight: 500; font-size: 14px; }
 .button::after { content: "  ↓"; }
 .frame { border-radius: 8px; }
-section { display: grid; grid-template-columns: 220px 1fr; column-gap: 40px; padding-top: 96px; }
+section { display: grid; grid-template-columns: 220px minmax(0, 1fr); column-gap: 40px; padding-top: 96px; }
 section > .kicker { grid-column: 1; grid-row: 1 / span 20; margin-top: 10px; }
 section > *:not(.kicker) { grid-column: 2; }
 h2 { font-weight: 500; font-size: 32px; letter-spacing: -0.03em; margin-bottom: 18px; }
@@ -107,6 +107,8 @@ h2 { font-weight: 500; font-size: 32px; letter-spacing: -0.03em; margin-bottom: 
 .tools { display: flex; flex-wrap: wrap; gap: 8px; margin: 4px 0 0; padding: 0; list-style: none; }
 .tools li { margin: 0; font-family: var(--mono); font-size: 13px; color: var(--ink); border: 1px solid var(--line); background: var(--panel); padding: 5px 11px; border-radius: 6px; }
 .tools li.yours { color: var(--faint); border-style: dashed; background: none; }
+.tools li.yours a { color: inherit; text-decoration: none; }
+.tools li.yours a:hover { color: var(--ink); }
 blockquote.pull { margin: 0; padding: 0; }
 blockquote.pull p { font-size: 34px; line-height: 1.2; letter-spacing: -0.03em; font-weight: 500; color: var(--ink); margin: 0 0 18px; }
 blockquote.pull p span { color: var(--accent); }
@@ -120,10 +122,10 @@ blockquote.pull cite { font-style: normal; font-family: var(--mono); font-size: 
 .frame.shot img { width: 100%; height: auto; border-radius: 12px; }
 figure.crop { margin: 0; border-radius: 10px; overflow: hidden; box-shadow: 0 0 0 1px var(--line), 0 24px 60px -30px rgba(0,0,0,.8); }
 figure.crop img { width: 100%; height: auto; }
-.feature.split { display: grid; grid-template-columns: 1fr 260px; grid-template-rows: auto auto 1fr; column-gap: 36px; align-items: start; }
-.feature.split .side-shot { grid-column: 2; grid-row: 1 / span 3; max-height: 560px; }
+.feature.split { display: grid; grid-template-columns: 1fr 256px; grid-template-rows: auto auto auto auto 1fr; column-gap: 36px; align-items: start; }
+.feature.split .side-shot { grid-column: 2; grid-row: 1 / span 5; max-height: 560px; }
 .feature.split .side-shot img { object-fit: cover; object-position: top; max-height: 560px; }
-@media (max-width: 760px) { .feature.split { display: block; } .feature.split .side-shot { max-height: 420px; } .feature.split .side-shot img { max-height: 420px; } }
+@media (max-width: 760px) { .feature.split { display: block; } .feature.split .side-shot { max-height: 420px; max-width: 256px; } .feature.split .side-shot img { max-height: 420px; } }
 
 .switcher { display: flex; justify-content: center; gap: 18px; padding: 26px 22px 20px; border-radius: 22px; background: rgba(255,255,255,.04); box-shadow: 0 0 0 1px var(--line), 0 24px 60px -30px rgba(0,0,0,.8); width: fit-content; max-width: 100%; margin: 4px 0 0; }
 .switcher .app { position: relative; display: grid; justify-items: center; gap: 8px; padding: 10px; border-radius: 16px; }
@@ -132,7 +134,7 @@ figure.crop img { width: 100%; height: auto; }
 .switcher i { background: linear-gradient(160deg, #2a2722, #1d1b18); box-shadow: inset 0 0 0 1px var(--line); }
 .switcher .ghost { opacity: .45; }
 .switcher small { font-family: var(--mono); font-size: 11px; color: var(--faint); }
-.switcher .badge { position: absolute; top: 52px; left: 50%; transform: translateX(-50%); font-family: var(--mono); font-size: 10px; color: var(--on-accent); background: var(--accent); padding: 1px 6px; border-radius: 5px; white-space: nowrap; }
+.switcher .badge { position: absolute; top: 52px; left: 50%; transform: translateX(-50%); font-family: var(--mono); font-size: 10px; color: var(--on-accent); background: var(--cobalt); padding: 1px 6px; border-radius: 5px; white-space: nowrap; }
 @media (max-width: 560px) { .switcher .ghost { display: none; } }
 
 .feature.first { border-top: 0; padding-top: 4px; }
@@ -155,12 +157,107 @@ section.questions { margin-top: 112px; padding-top: 72px; border-top: 1px solid 
 .story a { color: var(--accent); text-decoration: none; }
 .story a:hover { text-decoration: underline; text-underline-offset: 3px; }
 .voice video { width: 100%; height: auto; display: block; }
+
+/* 0.1: hero with the phone, the iPhone section, status words */
+.hero-shots { position: relative; padding-bottom: 36px; }
+.hero-shots .frame.shot { margin-right: 96px; }
+.hero-shots .phone { position: absolute; right: 0; bottom: 0; width: 200px; margin: 0; }
+.phone img { width: 100%; height: auto; border-radius: 28px; box-shadow: 0 0 0 6px #04060c, 0 0 0 7px rgba(255,255,255,.12), 0 40px 80px -20px rgba(0,0,0,.9); }
+@media (max-width: 760px) {
+  .hero-shots { padding-bottom: 28px; }
+  .hero-shots .frame.shot { margin-right: 44px; }
+  .hero-shots .phone { width: 112px; }
+  .hero-shots .phone img { border-radius: 16px; box-shadow: 0 0 0 4px #04060c, 0 0 0 5px rgba(255,255,255,.12), 0 20px 40px -10px rgba(0,0,0,.9); }
+}
+
+section.wide { display: block; }
+section.wide > .kicker { margin-top: 0; }
+section.wide h2 { font-size: 44px; line-height: 1.08; letter-spacing: -0.04em; max-width: 720px; margin-bottom: 20px; }
+section.wide .intro { font-size: 18px; max-width: 640px; }
+.soon a { color: inherit; text-decoration: none; }
+.soon a:hover { color: var(--accent); }
+.soon { display: inline-block; font-family: var(--mono); font-size: 12px; color: var(--ink); border: 1px solid var(--line); background: var(--panel); border-radius: 6px; padding: 3px 10px; margin: 0 0 22px; }
+.soon::before { content: ""; display: inline-block; width: 7px; height: 7px; border-radius: 50%; background: var(--amber); margin-right: 8px; vertical-align: 1px; }
+.phones { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 28px; margin: 36px 0 8px; padding: 0; list-style: none; }
+.phones figure { margin: 0; }
+.phones .phone img { border-radius: 22px; box-shadow: 0 0 0 5px #04060c, 0 0 0 6px rgba(255,255,255,.12), 0 30px 60px -24px rgba(0,0,0,.9); }
+.phones figcaption { font-size: 14px; line-height: 1.5; margin-top: 18px; color: var(--muted); }
+.phones figcaption b { display: block; font-weight: 500; margin-bottom: 2px; }
+section.wide .also { margin-top: 36px; grid-template-columns: 1fr 1fr 1fr; }
+@media (max-width: 760px) {
+  section.wide h2 { font-size: 34px; }
+  .phones { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; gap: 18px; margin-right: -16px; padding: 6px 16px 10px 6px; }
+  .phones li { flex: 0 0 58%; scroll-snap-align: start; }
+  section.wide .also { grid-template-columns: 1fr; }
+}
+
+.cmd { font-family: var(--mono); font-size: 13px; line-height: 1.6; color: var(--ink); background: var(--panel); border: 1px solid var(--line); border-radius: 8px; padding: 14px 16px; margin: 0 0 22px; overflow-x: auto; white-space: pre; }
+.cmd i { font-style: normal; color: var(--faint); }
+
+/* the sidebar, as 0.1 draws it */
+.side { padding: 8px 0; }
+.side .count { font-family: var(--mono); font-size: 11px; letter-spacing: .02em; color: var(--faint); padding: 4px 14px 10px; }
+.side .count b { color: var(--coral-text); }
+.row { grid-template-columns: 18px 1fr auto; padding: 6px 14px; align-items: start; }
+.row .t small { display: block; margin: 0; font-size: 12px; color: var(--faint); }
+.row .t small.need { color: var(--coral-text); }
+.row .t small.work { color: var(--accent); }
+.row .t small.read { color: var(--amber-text); }
+.row.need { background: var(--coral-tint); box-shadow: inset 3px 0 0 var(--coral); }
+.row .when { padding-top: 2px; }
+.mark { width: 9px; height: 9px; border-radius: 50%; display: inline-block; justify-self: center; margin-top: 7px; }
+.mark.work { border: 2px solid var(--cobalt); border-right-color: transparent; }
+.mark.need { background: var(--coral); }
+.mark.read { background: var(--amber); }
+.mark.idle { border: 1.5px solid #6c7390; }
+.row.folder { padding-top: 10px; }
+.row.folder .ico { margin-top: 5px; }
+.legend i.mark { margin-top: 0; }
+
+/* Agents that run agents: the shot stays put while the steps scroll, and zooms to the tile each step is about. */
+.loop { display: grid; grid-template-columns: 220px minmax(0, 1fr); column-gap: 36px; margin: 40px 0 0; }
+.loop-stage { grid-column: 2; grid-row: 1; }
+.loop-sticky { position: sticky; top: calc(50vh - 260px); }
+.loop-frame { position: relative; overflow: hidden; border-radius: 12px; box-shadow: 0 0 0 1px rgba(255,255,255,.06), 0 40px 100px -30px rgba(0,0,0,.85); aspect-ratio: 2480 / 1560; background: #1b2030; }
+.loop-frame img { position: absolute; inset: 0; display: block; width: 100%; height: auto; transform-origin: 0 0; opacity: 0; transition: opacity .5s ease, transform .9s cubic-bezier(.2,.7,.2,1); will-change: transform, opacity; }
+.loop-frame img.on { opacity: 1; }
+.loop-steps { grid-column: 1; grid-row: 1; list-style: none; margin: 0; padding: 0; counter-reset: step; }
+.loop-steps li { min-height: 55vh; display: flex; flex-direction: column; justify-content: center; color: var(--faint); font-size: 16px; line-height: 1.55; transition: color .4s; counter-increment: step; }
+.loop-steps li:first-child { min-height: 45vh; justify-content: flex-start; padding-top: 10vh; }
+.loop-steps li:last-child { min-height: 55vh; }
+.loop-steps li::before { content: "0" counter(step); font-family: var(--mono); font-size: 12px; color: var(--faint); margin-bottom: 8px; }
+.loop-steps li b { display: block; font-weight: 500; font-size: 20px; letter-spacing: -0.02em; color: var(--muted); margin-bottom: 6px; transition: color .4s; }
+.loop-steps li.on { color: var(--muted); }
+.loop-steps li.on b { color: var(--ink); }
+.loop-steps li.on::before { color: var(--accent); }
+.how { margin: 8px 0 0 256px; max-width: 600px; font-size: 15px; }
+.how summary { cursor: pointer; font-family: var(--mono); font-size: 13px; color: var(--accent); list-style: none; }
+.how summary::-webkit-details-marker { display: none; }
+.how summary::after { content: " →"; }
+.how[open] summary::after { content: " ↓"; }
+.how p { margin: 12px 0 0; }
+@media (max-width: 860px) {
+  .loop { display: block; }
+  /* The picture stays on top; the cards slide under it, so the one being read sits below it. */
+  .loop-stage { position: sticky; top: 0; z-index: 2; background: var(--bg); padding: 12px 0 14px; margin: 0 -2px; }
+  .loop-sticky { position: static; }
+  .loop-steps { position: relative; z-index: 1; margin-top: 8px; }
+  .loop-steps li, .loop-steps li:first-child, .loop-steps li:last-child { min-height: 0; margin: 0 0 38vh; justify-content: flex-start; background: var(--panel); border: 1px solid var(--line); border-radius: 12px; padding: 16px 18px; color: var(--muted); }
+  .loop-steps li:last-child { margin-bottom: 24px; }
+  .loop-steps li b { color: var(--ink); font-size: 18px; }
+  .how { margin-left: 0; }
+}
+@media (prefers-reduced-motion: reduce) { .loop-frame img { transition: opacity .2s; } }
+.settle { display: flex; gap: 20px; margin: 6px 0 0; }
+.settle figure { margin: 0; flex: 0 1 240px; }
+.settle img { width: 100%; height: auto; border-radius: 10px; box-shadow: 0 0 0 1px rgba(255,255,255,.06), 0 24px 60px -30px rgba(0,0,0,.85); }
+.settle figcaption { font-family: var(--mono); font-size: 12px; color: var(--faint); margin-top: 10px; }
 </style>
 </head>
 <body>
 <div class="wrap">
 <nav class="top">
-  <a class="brand" href="#"><img src="assets/icon-256.png" alt=""><span>Noaam</span></a>
+  <a class="brand" href="#"><img src="assets/icon-256.png" data-css-width="26" alt=""><span>Noaam</span></a>
   <div class="links">
     <a href="docs/">Guide</a>
     <a href="blog/">Blog</a>
@@ -173,51 +270,100 @@ section.questions { margin-top: 112px; padding-top: 72px; border-top: 1px solid 
 <header class="hero">
   <p class="kicker">Not Another Agent Manager</p>
   <h1>Tired of agent managers?<span class="metoo">Me too.</span></h1>
-  <p class="lede">Most of them are barking up the wrong layer. Don't reinvent my tools. No more chat wrappers. This is Noaam: it keeps track of what's running, and remembers what you worked on.</p>
+  <p class="lede">Most of them are barking up the wrong layer. Don't reinvent my tools. No more chat wrappers. This is Noaam: it keeps track of what's running, remembers what you worked on, and is now on your iPhone, in beta.</p>
   <div class="cta">
     <a class="button" href="/download">Download for macOS</a>
     <span class="note">Free · macOS 14+ · Apple silicon</span>
   </div>
-  <p class="new"><a href="#voice">New: talk to your agents →</a></p>
+  <p class="new"><a href="#iphone">New in 0.1: your agents on your iPhone →</a></p>
   <p class="new stories"><a href="blog/">Curious how other people use Noaam? Read their stories →</a></p>
 </header>
 
-<figure class="frame shot">
-  <img src="assets/shots/hero.webp" width="2400" height="1572" alt="Noaam with a Space tiled: Claude Code adding a light theme to Tidepool, the live app on localhost, and VS Code on the stylesheet. The sidebar shows agents working, finished and waiting across repos and worktrees.">
-</figure>
+<div class="hero-shots">
+  <figure class="frame shot"><img src="assets/shots/hero.webp" width="2400" height="1572" alt="Noaam on the Mac: a Space with Claude Code adding a tooltip to Tidepool's tide chart, the live page and VS Code. The sidebar counts 1 needs you, 1 working and 5 to read, and the RSS feed session in quill is tinted coral: needs your permission."></figure>
+  <figure class="phone"><img src="assets/shots/phone-question.webp" width="1206" height="2622" data-css-width="200" alt="The same RSS feed session on iPhone: Claude Code asks which RSS version to write, with its three options."></figure>
+</div>
+
+<section class="wide" id="iphone">
+  <p class="kicker">New in 0.1</p>
+  <h2>Your agents, on your iPhone.</h2>
+  <p class="intro">Walk away from the desk and keep your agents going. The phone shows what needs you first. Answer Claude Code's questions with the options it gave, read the whole conversation, watch a terminal live, or open VS Code full screen. It talks straight to Noaam on your Mac.</p>
+  <p class="soon"><a href="https://testflight.apple.com/join/c5WV6Duc">In beta on TestFlight: join the beta →</a></p>
+  <ul class="phones">
+    <li><figure class="phone"><img src="assets/shots/phone-inbox.webp" width="1206" height="2622" data-css-width="200" alt="The Inbox: two sessions need you, one is working, five are to read." loading="lazy"><figcaption><b>Inbox</b>What needs you on top, then what's working and what finished.</figcaption></figure></li>
+    <li><figure class="phone"><img src="assets/shots/phone-question.webp" width="1206" height="2622" data-css-width="200" alt="Claude Code asking which RSS version to write, with its three options and their explanations." loading="lazy"><figcaption><b>Questions</b>Claude's own options and explanations. Tap one to answer.</figcaption></figure></li>
+    <li><figure class="phone"><img src="assets/shots/phone-conversation.webp" width="1206" height="2622" data-css-width="200" alt="A conversation on the phone: the end of Claude's answer about currencies in the register, your follow-up question, and its reply." loading="lazy"><figcaption><b>Conversation</b>Both sides, as plain text you can read on a phone.</figcaption></figure></li>
+    <li><figure class="phone"><img src="assets/shots/phone-screen.webp" width="1206" height="2622" data-css-width="200" alt="A terminal's Screen on the phone: tidepool's tests passing in green, with npm run build typed in to run next." loading="lazy"><figcaption><b>Screen</b>The terminal live, in your theme's colours. Run a command from the phone.</figcaption></figure></li>
+  </ul>
+  <ul class="also">
+    <li><b>VS Code, full screen</b>The real VS Code from your Mac, with its files, editor and terminal, through the same encrypted link.</li>
+    <li><b>Reply, stop, start</b>Send a message, say yes or no, stop a turn, or start a new session in any folder or Space.</li>
+    <li><b>Encrypted, end to end</b>Each phone has its own key and pairs by scanning a code. Unpair in Settings › Phone cuts it off.</li>
+    <li><b>At home or away</b>On your Wi-Fi it finds the Mac by itself. Away from home, use Tailscale on both.</li>
+    <li><b>Face ID</b>Asked when the app opens and before a command goes to a terminal.</li>
+    <li><b>You decide what it can do</b>Answering, sending and starting are off per tool until you allow them on the Mac.</li>
+      </ul>
+  <p class="story"><a href="blog/agents-from-the-sideline/">Answering Claude from the side of a football pitch →</a></p>
+</section>
+
+<section class="wide agents" id="agents">
+  <p class="kicker">New in 0.1</p>
+  <h2>Agents that run agents.</h2>
+  <p class="intro">Ask one agent to run the job and it brings in the others, each in its own tile. Here Agy, Google's Antigravity CLI, runs a loop: Claude Code on Opus builds from a design doc, Codex reviews the diff, and Agy passes the review back until Codex has nothing left.</p>
+  <div class="loop" data-loop>
+    <div class="loop-stage"><div class="loop-sticky"><div class="loop-frame">
+      <img src="assets/shots/agents-1.webp" width="2480" height="1560" alt="Agy in tidepool-best-window with your prompt and its plan: build with Claude Code on Opus, verify, review the diff with Codex, up to three rounds, then a summary. A tile for Opus has just opened beside it.">
+      <img src="assets/shots/agents-2.webp" width="2480" height="1560" alt="Claude Code on Opus in its own tile, with the design Agy handed it: what to build and the checks to run before it's done." loading="lazy">
+      <img src="assets/shots/agents-3.webp" width="2480" height="1560" alt="Codex in a tile below Agy with its review: one blocking finding and two non-blocking ones. Above it, Agy says it sent all three to Opus for round 2." loading="lazy">
+      <img src="assets/shots/agents-4.webp" width="2480" height="1560" alt="Agy's report: in round 2 Codex approved with no remaining findings, the files that changed, and npm test, typecheck and build all passing." loading="lazy">
+    </div></div></div>
+    <ol class="loop-steps">
+      <li data-shot="0" data-focus="0.408,0.31,2"><b>You ask Agy for a loop.</b>“Read design/best-window.md and run a build-and-review loop for it: Claude Code on Opus builds it, Codex reviews the diff, three rounds at most.” Agy reads the design and plans the rounds.</li>
+      <li data-shot="1" data-focus="0.8,0.28,2"><b>Opus gets the design.</b>Agy opens a tile beside itself with Claude Code on Opus and hands it the design, with the checks to run before it's done.</li>
+      <li data-shot="2" data-focus="0.408,0.5,1.6"><b>Codex reviews the diff.</b>When Opus is done, Agy opens Codex in a tile below. Codex finds three things, one of them blocking, and Agy sends them back to Opus for a second round.</li>
+      <li data-shot="3" data-focus="0.408,0.22,2.2"><b>Codex approves, and Agy reports.</b>In round 2 Codex has nothing left. Agy tells you what changed and which checks passed.</li>
+    </ol>
+  </div>
+  <details class="how">
+    <summary>How it works</summary>
+    <p>Agy did all of this itself with Noaam's <code>noaam</code> command, which any agent in a Noaam terminal can use once you allow it for the tool it drives, in Settings › Tools › <i>the tool</i> › Remote control. It opened each tile with <code>noaam start --beside</code>, got each reply with <code>--wait</code>, and passed the review on with <code>noaam send</code>.</p>
+  </details>
+</section>
 
 <section>
   <p class="kicker">What it does</p>
   <div class="features">
 
-    <div class="feature first">
+    <div class="feature first journal voice" id="voice">
       <span class="num">01</span>
-      <h3>You never hunt for the session that needs you.</h3>
-      <p>Every tool gets one dot: working, waiting on you, finished while you were elsewhere, or crashed.</p>
-      <div class="panel side" aria-label="Sidebar with status dots">
-        <div class="row folder"><span class="ico"><svg viewBox="0 0 16 16" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M8 2 2 5l6 3 6-3-6-3Z"/><path d="m2 8 6 3 6-3"/><path d="m2 11 6 3 6-3"/></svg></span><span class="t">tidepool</span><span></span></div>
-        <div class="row l1"><span class='dot work'></span><span class="t">Offline cache for forecasts <small>Claude Code</small></span><span class="when">now</span></div>
-        <div class="row l1 sel"><span class='dot need'></span><span class="t">Fix tide curve on Safari <small>Codex · wants to run npm test</small></span><span class="when">1m</span></div>
-        <div class="row l1"><span class='dot read'></span><span class="t">Spot cards: add swell direction <small>Claude Code</small></span><span class="when">4m</span></div>
-        <div class="row folder"><span class="ico"><svg viewBox="0 0 16 16" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M8 2 2 5l6 3 6-3-6-3Z"/><path d="m2 8 6 3 6-3"/><path d="m2 11 6 3 6-3"/></svg></span><span class="t">ledgerline</span><span></span></div>
-        <div class="row l1"><span class='dot idle'></span><span class="t">Multi-currency balance report <small>Claude Code</small></span><span class="when">12m</span></div>
-        <div class="row l1"><span class='dot dead'></span><span class="t">Bench the journal parser <small>opencode · exited 137</small></span><span class="when">38m</span></div>
-        <div class="legend"><span><i class="dot work"></i>working</span><span><i class="dot need"></i>needs you</span><span><i class="dot read"></i>to read</span><span><i class="dot idle"></i>idle</span><span><i class="dot dead"></i>crashed</span></div>
-      </div>
+      <h3>Talk to all your agents.</h3>
+      <p>Press ⌃⌥Space and ask what your sessions are up to. The voice talks to one Claude Code or Codex session, and that session can check on the others, answer their permission prompts and send them work through the <code>noaam</code> command. Optional: it needs your own OpenAI or Gemini key.</p>
+      <figure class="crop"><video src="assets/shots/voice.mp4" poster="assets/shots/voice-poster.webp" width="1920" height="1280" controls playsinline preload="metadata" aria-label="Talking to Noaam, with captions: asking what the sessions are up to, hearing that ledgerline is waiting for permission, telling it yes, and hearing that all its tests passed."></video></figure>
+      <ul class="also">
+        <li><b>Check on everything</b>“What are my sessions up to?” gets you where each one stands and what it last said.</li>
+        <li><b>Answer from anywhere</b>“Tell ledgerline yes” answers the permission prompt in that session.</li>
+        <li><b>Send work over</b>“Ask quill to run its tests” goes to quill as a message.</li>
+        <li><b>Hear what needs you</b>When another session asks for permission or finishes, the voice tells you what it asked or said.</li>
+      </ul>
+      <p class="story"><a href="blog/answering-agents-while-cooking/">Answering two agents while cooking dinner →</a></p>
     </div>
 
-    <div class="feature split">
+    <div class="feature">
       <span class="num">02</span>
-      <h3>Everything filed where it belongs.</h3>
-      <p>Sessions from your coding agent, editor windows, websites and terminals land under the repo or worktree they belong to. Nothing to import. Right-click any folder to branch a new worktree there.</p>
-      <figure class="crop side-shot"><img src="assets/shots/sidebar.webp" width="512" height="1421" alt="The real sidebar: repos, worktrees and a Space, each holding its agent sessions, editor and page." loading="lazy"></figure>
+      <h3>Your real apps. Not another half-baked TUI.</h3>
+      <p>Any item opens in its own app with one click. Or dock that app's window next to the sidebar, or into a tile of a Space, and it moves with Noaam.</p>
     </div>
 
     <div class="feature">
       <span class="num">03</span>
-      <h3>One task, one Space.</h3>
-      <p>Drag an item onto the edge of a pane to split it. The agent, the page it's building and your editor sit side by side, and the layout is saved.</p>
-      <figure class="crop"><img src="assets/shots/tiles.webp" width="1800" height="1410" alt="A tiled Space: the agent, the page it is building and the editor, side by side." loading="lazy"></figure>
+      <h3>Everything filed where it belongs.</h3>
+      <p>Sessions from your coding agent, editor windows, websites and terminals land under the repo or worktree they belong to. Nothing to import. Right-click any folder to branch a new worktree there.</p>
+      <p>One task, one Space: drag an item onto the edge of a pane to split it, and the agent, the page it's building and your editor sit side by side. The layout is saved.</p>
+      <p>Done with something? Settle it (⌃⌘⇧D). It drops out of sight, nothing is deleted, and a folder goes quiet once its last session is settled. ⌃⌘⇧H shows everything again.</p>
+      <div class="settle">
+        <figure><img src="assets/shots/settle-before.webp" width="520" height="1280" data-css-width="240" alt="The sidebar counts 8 to read. Under tidepool: three finished Swell arrow sessions marked To read, and an idle terminal." loading="lazy"><figcaption>Three things done in tidepool</figcaption></figure>
+        <figure><img src="assets/shots/settle-after.webp" width="520" height="1280" data-css-width="240" alt="The same sidebar after settling them: it counts 5 to read, and tidepool has only its idle terminal left." loading="lazy"><figcaption>Settled: 8 to read becomes 5</figcaption></figure>
+      </div>
     </div>
 
     <div class="feature journal">
@@ -225,7 +371,7 @@ section.questions { margin-top: 112px; padding-top: 72px; border-top: 1px solid 
       <h3>It remembers what you worked on.</h3>
       <p>While you work, Noaam keeps a journal of which sessions, editors and pages you were in, for how long, and what you committed. There's nothing to start or stop. When you need a timesheet, ask your agent.</p>
       <p class="prompt">can you create a page with time track of my hours for the month, as a calendar? the clients and projects I book time on are in projects.json</p>
-      <figure class="crop"><img src="assets/shots/timesheet.webp" width="1800" height="1523" alt="An October timesheet Claude Code built from Noaam's journal: a month calendar with hours per day colored by project, days already logged and days still to log, today's suggested entries and totals per client and project." loading="lazy"></figure>
+      <figure class="crop"><img src="assets/shots/timesheet-month.webp" width="1800" height="1240" alt="An October timesheet Claude Code built from Noaam's journal: the first half of the month, with hours per day colored by project, the days already logged and the days still to log." loading="lazy"></figure>
       <ul class="also">
         <li><b>Any agent can ask</b>The <code>noaam</code> command reads the journal, even with Noaam closed. One click in Settings teaches your coding agent how.</li>
         <li><b>Ask for anything</b>Timesheets, a standup, a weekly summary, or where the heck you were yesterday.</li>
@@ -235,33 +381,13 @@ section.questions { margin-top: 112px; padding-top: 72px; border-top: 1px solid 
       <p class="story"><a href="blog/billing-three-clients/">How a freelancer bills three clients from the journal →</a></p>
     </div>
 
-    <div class="feature journal voice" id="voice">
+    <div class="feature">
       <span class="num">05</span>
-      <h3>Talk to all your agents.</h3>
-      <p>Press ⌃⌥Space and ask what your sessions are up to. The voice talks to one Claude Code or Codex session, and that session can check on the others, answer their permission prompts and send them work through the <code>noaam</code> command. When another session finishes or needs you, the voice tells you. What you say stays in that session's transcript, so you can scroll back or carry on typing later.</p>
-      <figure class="crop"><video src="assets/shots/voice.mp4" poster="assets/shots/voice-poster.webp" width="1920" height="1206" controls playsinline preload="metadata" aria-label="Talking to Noaam: asking what three sessions are up to, telling one to go ahead with its tests, asking another to run its tests, and hearing that a third has finished."></video></figure>
-      <ul class="also">
-        <li><b>Check on everything</b>“What are my sessions up to?” gets you where each one stands and what it last said.</li>
-        <li><b>Answer from anywhere</b>“Tell ledgerline yes” answers the permission prompt in that session.</li>
-        <li><b>Send work over</b>“Ask quill to run its tests” goes to quill as a message.</li>
-        <li><b>Hear what needs you</b>When another session asks for permission or finishes, the voice tells you what it asked or said.</li>
-      </ul>
-      <p class="story"><a href="blog/answering-agents-while-cooking/">Answering two agents while cooking dinner →</a></p>
-    </div>
-    <div class="feature">
-      <span class="num">06</span>
-      <h3>Your real apps. Not another half-baked TUI.</h3>
-      <p>Any item opens in its own app with one click. Or dock that app's window next to the sidebar, or into a tile of a Space, and it moves with Noaam.</p>
-      <figure class="crop"><img src="assets/shots/docked-tile.webp" width="1800" height="1179" alt="A Space with the Tidepool page and VS Code embedded, and a real Ghostty window running Claude Code docked as the right-hand tile." loading="lazy"></figure>
-    </div>
-
-    <div class="feature">
-      <span class="num">07</span>
       <h3>Work stays at work.</h3>
       <p>Profiles keep work and side projects apart: their own folders, tools and web sign-ins. Each runs as its own Noaam, side by side in ⌘-Tab.</p>
       <div class="switcher" aria-label="Two Noaam profiles side by side in the app switcher">
-        <div class="app"><img src="assets/icon-256.png" alt=""><span class="badge">work</span><small>Noaam</small></div>
-        <div class="app on"><img src="assets/icon-256.png" alt=""><span class="badge">personal</span><small>Noaam</small></div>
+        <div class="app"><img src="assets/icon-256.png" data-css-width="64" alt=""><span class="badge">work</span><small>Noaam</small></div>
+        <div class="app on"><img src="assets/icon-256.png" data-css-width="64" alt=""><span class="badge">personal</span><small>Noaam</small></div>
         <div class="app ghost"><i></i><small>Ghostty</small></div>
         <div class="app ghost"><i></i><small>VS Code</small></div>
         <div class="app ghost"><i></i><small>Safari</small></div>
@@ -276,15 +402,16 @@ section.questions { margin-top: 112px; padding-top: 72px; border-top: 1px solid 
   <p class="kicker">And also</p>
   <h2>The small stuff</h2>
   <ul class="also">
-    <li><b>Start anything from anywhere</b><kbd>⌃⌘T</kbd>, pick the tool and the folder, go. An agent gets your text as its first message.</li>
+    <li><b>Start anything from anywhere</b><kbd>⌃⌘⇧T</kbd>, pick the tool and the folder, go. An agent gets your text as its first message.</li>
+    <li><b>Pick the model per session</b>Start a session on the model you want (<code>--set model=opus</code>) and it keeps that model every time it resumes.</li>
+    <li><b>Terminals take commands</b><code>noaam send</code> or the phone types a command at a shell's prompt, and only when the prompt is free.</li>
     <li><b>Find anything</b><kbd>⌃⌘F</kbd> searches the sidebar, fzf-style.</li>
     <li><b>Back and forward</b><kbd>⌃⌘[</kbd> and <kbd>⌃⌘]</kbd> step through everything you opened.</li>
     <li><b>Keys that never collide*</b>Noaam's commands live on ⌃⌘. Plain ⌘ keys stay with your tools.</li>
     <li><b>Scrollback survives</b>Crash, quit or reboot, and a terminal's old output is still there.</li>
     <li><b>Light on memory</b>Hidden items unload when quiet and resume when you come back.</li>
-    <li><b>Settle instead of deleting</b>Hide what's done. Your sessions, worktrees and files stay put.</li>
     <li><b>Move it later</b>Started a session in the wrong folder? Move to… puts it in another folder or Space.</li>
-    <li><b>Remote control</b><code>noaam send</code>, <code>answer</code>, <code>interrupt</code> and <code>read</code> let a terminal or another agent drive your sessions. Off per tool until you allow it.</li>
+    <li><b>Remote control</b><code>noaam send</code>, <code>answer</code>, <code>interrupt</code> and <code>start</code> let a terminal or another agent drive your sessions. Each is off per tool until you allow it.</li>
     <li><b>No lock-in</b>Everything Noaam knows is small JSON files in <code>~/.config/noaam</code>. Delete Noaam and your sessions, worktrees and files are exactly where they were.</li>
   </ul>
   <p class="footnote">* Except ⌘Q, ⌘W, ⌘, (Settings), ⌘H and ⌘M, which always go to Noaam, and any ⌃⌘ shortcut a tool of yours also uses.</p>
@@ -294,7 +421,7 @@ section.questions { margin-top: 112px; padding-top: 72px; border-top: 1px solid 
   <p class="kicker">Works with</p>
   <h2>Whatever you already run</h2>
   <ul class="tools">
-    <li>Claude Code</li><li>Codex</li><li>opencode</li><li>Pi</li><li>VS Code</li><li>Neovim</li><li>Zed</li><li>Ghostty</li><li>Zen</li><li>Chrome</li><li>Safari</li><li class="yours">+ anything you add</li>
+    <li>Claude Code</li><li>Codex</li><li>Agy</li><li>opencode</li><li>Pi</li><li>VS Code</li><li>Neovim</li><li>Zed</li><li>Ghostty</li><li>Zen</li><li>Chrome</li><li>Safari</li><li class="yours"><a href="docs/status.html">+ anything you add</a></li>
   </ul>
 </section>
 
@@ -303,7 +430,7 @@ section.questions { margin-top: 112px; padding-top: 72px; border-top: 1px solid 
   <h2>Keep your tools. Lose the mess.</h2>
   <div class="cta">
     <a class="button" href="/download">Download for macOS</a>
-    <span class="note">Free · macOS 14+ · Apple silicon</span>
+    <span class="note">Free · macOS 14+ · Apple silicon · Signed and notarized by Apple · <a href="https://testflight.apple.com/join/c5WV6Duc">iPhone app in beta</a></span>
   </div>
 </section>
 
@@ -332,6 +459,16 @@ section.questions { margin-top: 112px; padding-top: 72px; border-top: 1px solid 
     </div>
 
     <div class="q">
+      <h3>Is there an iPhone app?</h3>
+      <p>Yes, in beta on TestFlight: <a href="https://testflight.apple.com/join/c5WV6Duc">join the beta</a>. It pairs with Noaam on your Mac: Settings › Phone › Pair a Phone shows a code to scan.</p>
+    </div>
+
+    <div class="q">
+      <h3>Does my phone go through a server?</h3>
+      <p>No. The phone talks straight to Noaam on your Mac, over your local network, or over Tailscale when you're away. Each connection is encrypted with fresh keys, and the Mac only answers phones you paired.</p>
+    </div>
+
+    <div class="q">
       <h3>Does it send my code anywhere?</h3>
       <p>No. No account, no server, no telemetry. Your agents talk to whoever they already talk to. If you turn on the voice, your audio goes to OpenAI or Google only while a conversation is open, and your key stays on your Mac.</p>
     </div>
@@ -343,7 +480,12 @@ section.questions { margin-top: 112px; padding-top: 72px; border-top: 1px solid 
 
     <div class="q">
       <h3>Does it run my agents for me?</h3>
-      <p>No. They run exactly where they always do, on your Mac, with your subscription. Noaam keeps track, and if you talk to one, types what you said into it.</p>
+      <p>They run on your Mac, in their own CLI, with your subscription. Noaam starts them in its terminals when you ask, and types into them what you, your phone or another agent asked it to.</p>
+    </div>
+
+    <div class="q">
+      <h3>What does it ask macOS for?</h3>
+      <p>Accessibility, when you first dock a window (the journal can then note window titles too, if you turn that on). Automation, to open an item in your terminal app. The microphone, only while you talk to it. More on the <a href="docs/privacy.html">privacy page</a>.</p>
     </div>
 
     <div class="q">
@@ -352,18 +494,13 @@ section.questions { margin-top: 112px; padding-top: 72px; border-top: 1px solid 
     </div>
 
     <div class="q">
-      <h3>Linux? Windows?</h3>
+      <h3>Linux? Windows? Android?</h3>
       <p>Not yet. Maybe if enough people <a href="https://github.com/sponsors/conformal-link">buy me a coffee</a>.</p>
     </div>
 
     <div class="q">
       <h3>How much?</h3>
       <p>Free. If it saves you time, <a href="https://github.com/sponsors/conformal-link">sponsor me a coffee</a>.</p>
-    </div>
-
-    <div class="q">
-      <h3>Why does macOS complain when I open it?</h3>
-      <p>It isn't notarized yet. <a href="docs/#installing">Here's the one-time fix</a>.</p>
     </div>
 
   </div>
@@ -373,5 +510,49 @@ section.questions { margin-top: 112px; padding-top: 72px; border-top: 1px solid 
 </div>
 <script src="/assets/download.js"></script>
 <script type="module" src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "da6b5d2f8db14a40b13554977038a275"}'></script>
+<script>
+// Each step shows its own frame of the run (data-shot, an index into the
+// frame's images) zoomed to what the step is about. data-focus is "cx,cy,scale":
+// the point to centre, as fractions of the image, and how far to zoom.
+// Narrow screens zoom a little further, so the terminal text stays readable.
+(() => {
+  const loop = document.querySelector('[data-loop]');
+  if (!loop) return;
+  const imgs = [...loop.querySelectorAll('.loop-frame img')];
+  const steps = [...loop.querySelectorAll('.loop-steps li')];
+  let current = null;
+  const place = (img, focus, ease = 1) => {
+    let [cx, cy, k] = focus.split(',').map(Number);
+    if (innerWidth <= 860 && k > 1) k *= 1.3;
+    k = 1 + (k - 1) * ease;
+    const tx = Math.min(0, Math.max(1 - k, 0.5 - cx * k)) * 100;
+    const ty = Math.min(0, Math.max(1 - k, 0.5 - cy * k)) * 100;
+    img.style.transform = `translate(${tx}%, ${ty}%) scale(${k})`;
+  };
+  // A frame waits a little zoomed out, and zooms in as it fades in.
+  const rest = () => steps.forEach((li) => { const img = imgs[Number(li.dataset.shot)]; if (li !== current) place(img, li.dataset.focus, 0.6); });
+  const show = (li, force) => {
+    if (li === current && !force) return;
+    current = li;
+    steps.forEach((x) => x.classList.toggle('on', x === li));
+    const img = imgs[Number(li.dataset.shot)];
+    imgs.forEach((x) => x.classList.toggle('on', x === img));
+    place(img, li.dataset.focus);
+    setTimeout(rest, 600);
+  };
+  // The step that has passed the middle of the screen last is the one shown.
+  const pick = (force) => {
+    const mid = innerHeight * 0.55;
+    let on = steps[0];
+    for (const li of steps) if (li.getBoundingClientRect().top < mid) on = li;
+    show(on, force === true);
+  };
+  let queued = false;
+  addEventListener('scroll', () => { if (!queued) { queued = true; requestAnimationFrame(() => { queued = false; pick(); }); } }, { passive: true });
+  addEventListener('resize', () => pick(true));
+  steps.forEach((li) => place(imgs[Number(li.dataset.shot)], li.dataset.focus, 0.6));
+  pick(true);
+})();
+</script>
 </body>
 </html>

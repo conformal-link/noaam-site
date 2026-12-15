@@ -39,7 +39,7 @@ talks to it, and it can see and act on the other two through the `noaam`
 command.
 
 <figure>
-  <a href="{{ '/assets/blog/tom-voice-settings.webp' | relative_url }}"><img src="{{ '/assets/blog/tom-voice-settings.webp' | relative_url }}" width="1800" height="600" alt="Noaam's Voice settings: Talk to is set to the voice assistant session in tidepool, and both alert switches are on." loading="lazy"></a>
+  <a href="{{ '/assets/blog/tom-voice-settings.webp' | relative_url }}"><img src="{{ '/assets/blog/tom-voice-settings.webp' | relative_url }}" width="1916" height="656" alt="Noaam's Voice settings: Talk to is set to the voice assistant session in tidepool, and both alert switches are on." loading="lazy"></a>
   <figcaption>Settings › Voice: the session he talks to, and the two alert switches.</figcaption>
 </figure>
 
@@ -51,7 +51,7 @@ other sessions is waiting or done, and he doesn't have to press anything
 to hear it.
 
 <figure>
-  <a href="{{ '/assets/blog/tom-remote-control.webp' | relative_url }}"><img src="{{ '/assets/blog/tom-remote-control.webp' | relative_url }}" width="1800" height="544" alt="Claude Code's tool settings in Noaam, Remote control section: Start new items, Send messages and Answer questions on, Interrupt a turn off." loading="lazy"></a>
+  <a href="{{ '/assets/blog/tom-remote-control.webp' | relative_url }}"><img src="{{ '/assets/blog/tom-remote-control.webp' | relative_url }}" width="1916" height="586" alt="Claude Code's tool settings in Noaam, Remote control section: Start new items, Send messages and Answer questions on, Interrupt a turn off." loading="lazy"></a>
   <figcaption>Settings › Tools › Claude Code › Remote control. Each switch starts off.</figcaption>
 </figure>
 
@@ -77,7 +77,7 @@ orange. He doesn't look. The voice tells him: the dark mode session wants
 to run `npm install` and `npm test`, and so does the offline one.
 
 <figure>
-  <a href="{{ '/assets/blog/tom-needs-you.webp' | relative_url }}"><img src="{{ '/assets/blog/tom-needs-you.webp' | relative_url }}" width="1800" height="551" alt="Noaam with the tidepool folder and its two worktrees in the sidebar. Both sessions say needs you; the dark mode session's pane shows Claude Code asking to run npm install and npm test." loading="lazy"></a>
+  <a href="{{ '/assets/blog/tom-needs-you.webp' | relative_url }}"><img src="{{ '/assets/blog/tom-needs-you.webp' | relative_url }}" width="2800" height="880" alt="Noaam with the tidepool folder and its two worktrees in the sidebar. Both sessions say needs you; the dark mode session's pane shows Claude Code asking to run npm install and npm test." loading="lazy"></a>
   <figcaption>What both sessions were waiting on. The voice reads him the command.</figcaption>
 </figure>
 
@@ -112,7 +112,7 @@ while his hands were busy, and anything he couldn't judge by ear waited
 for the screen.
 
 <figure>
-  <video src="{{ '/assets/shots/voice.mp4' | relative_url }}" poster="{{ '/assets/shots/voice-poster.webp' | relative_url }}" width="1920" height="1206" controls playsinline preload="metadata" aria-label="Talking to Noaam: asking what three sessions are up to, telling one to go ahead with its tests, asking another to run its tests, and hearing that a third has finished."></video>
+  <video src="{{ '/assets/blog/cooking-voice.mp4' | relative_url }}" poster="{{ '/assets/blog/cooking-voice-poster.webp' | relative_url }}" width="1920" height="1206" controls playsinline preload="metadata" aria-label="Talking to Noaam: asking what three sessions are up to, telling one to go ahead with its tests, asking another to run its tests, and hearing that a third has finished."></video>
   <figcaption>The same kind of evening, out loud: three sessions, one voice.</figcaption>
 </figure>
 
