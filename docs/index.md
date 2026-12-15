@@ -461,6 +461,7 @@ own shortcuts.
 | ⌃⌘1–9 | jump to an Item in view; hold ⌃⌘ to see their numbers |
 | ⌃⌘[ / ⌃⌘] | back / forward through the rows you visited |
 | ⌃⌘E | open the current pane in its own app |
+| ⌃⌘O | Overview: every item in the shown item's Space (or its folder) as a card with a live look at its screen or page; type to narrow, arrows and Return to open, Escape to leave |
 | ⌃⌘S | sidebar always shown or auto-hide |
 | ⌃⌥Space | start or stop talking to Noaam |
 | ⌘, | Settings |
