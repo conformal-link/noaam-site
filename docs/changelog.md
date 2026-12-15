@@ -2,6 +2,10 @@
 
 What changed in each release of Noaam, newest first.
 
+## 0.1.16 — 2026-12-15 {#v0.1.16}
+
+- **New… (the composer) is ⌃⌘N** instead of ⌃⌘⇧T. ⌃⌘T still starts another session beside the one you're on. New Claude Code, New VS Code and New Browser stay in the File menu without shortcuts (they were ⌃⌘N, ⌃⌘⇧N and ⌃⌘⌥N); pick them in the composer with ⌃⌘N.
+
 ## 0.1.15 — 2026-12-15 {#v0.1.15}
 
 - **On the phone, a session's conversation shows the messages you sent while it was busy.** Claude Code records a message typed while it's working as queued rather than as a message, and the conversation left those out (the terminal view had them). They show in their place now; Claude Code's own background notices stay hidden.
