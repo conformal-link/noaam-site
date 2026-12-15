@@ -2,6 +2,10 @@
 
 What changed in each release of Noaam, newest first.
 
+## 0.1.13 — 2026-12-15 {#v0.1.13}
+
+- **Dragging a tile by its header moves the tile, wherever you grab it.** The strip along the bottom of a tile's header, the margins and the gaps between its buttons moved the whole window instead; now anywhere on the header but a button picks up the tile to drop it elsewhere in the Space (beside, above or below another tile).
+
 ## 0.1.12 — 2026-12-14 {#v0.1.12}
 
 - **⌃⌘ and an arrow key move between the items of a group**: in a tiled Space, to the tile on that side (←, →, and ↑ ↓ for tiles stacked one above another); in a list (a Space's, or a folder's own items), to the item above or below. A small map of the group appears in the middle of the panel for a moment, the highlight gliding from where you were to where you went, with that item's name under it. At an edge nothing moves and the map just shows where you are. They're also in the View menu.
