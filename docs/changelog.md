@@ -2,6 +2,11 @@
 
 What changed in each release of Noaam, newest first.
 
+## 0.1.15 — 2026-12-15 {#v0.1.15}
+
+- **On the phone, a session's conversation shows the messages you sent while it was busy.** Claude Code records a message typed while it's working as queued rather than as a message, and the conversation left those out (the terminal view had them). They show in their place now; Claude Code's own background notices stay hidden.
+- **iPhone: reading further up a conversation, a new message no longer pulls you to the bottom.** You stay where you are while replies come in; scroll back to the end and it follows them again. (iPhone 0.1.15, in TestFlight.)
+
 ## 0.1.14 — 2026-12-15 {#v0.1.14}
 
 - **Settings › Shortcuts shows the arrow keys** of Tile on the Left, Right, Above and Below as ⌃⌘← → ↑ ↓ (they printed as boxes with a question mark), and any Return, Tab, Delete or Escape shortcut by its symbol. macOS's own Start Dictation and Emoji & Symbols rows are no longer listed: their keys are set in System Settings › Keyboard, and the list showed the wrong ones.
