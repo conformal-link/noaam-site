@@ -2,6 +2,11 @@
 
 What changed in each release of Noaam, newest first.
 
+## 0.1.18 — 2026-12-15 {#v0.1.18}
+
+- **A terminal turns into what you run in it.** In a Noaam terminal, type `claude` (or `claude "a first message"`), `codex`, `code .` or `open https://…` and press Return: the terminal becomes that Claude Code, Codex, VS Code or Browser item, in the same tile and folder, instead of running it there. Other commands, and those commands with flags (`claude --resume`, `code --version`), run as usual. On by default; each tool has its own switch in Settings › Tools › What it is › Take over a terminal. Works in zsh; terminals already open get it when they restart.
+- `noaam` run inside a Noaam terminal always talks to the Noaam that started it, even when your PATH finds another copy of the command.
+
 ## 0.1.17 — 2026-12-15 {#v0.1.17}
 
 - **Overview: View › Overview (⌃⌘O)** lays out every item of the Space you're in (or of the folder, for items outside Spaces) as cards over the panel. Each card shows the item's terminal screen as it runs, its web page, or an agent's last reply, with its status. Type to narrow the cards, use the arrows and Return (or click) to go to one, Escape or ⌃⌘O to leave.
