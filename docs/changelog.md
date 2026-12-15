@@ -2,6 +2,10 @@
 
 What changed in each release of Noaam, newest first.
 
+## 0.1.14 — 2026-12-15 {#v0.1.14}
+
+- **Settings › Shortcuts shows the arrow keys** of Tile on the Left, Right, Above and Below as ⌃⌘← → ↑ ↓ (they printed as boxes with a question mark), and any Return, Tab, Delete or Escape shortcut by its symbol. macOS's own Start Dictation and Emoji & Symbols rows are no longer listed: their keys are set in System Settings › Keyboard, and the list showed the wrong ones.
+
 ## 0.1.13 — 2026-12-15 {#v0.1.13}
 
 - **Dragging a tile by its header moves the tile, wherever you grab it.** The strip along the bottom of a tile's header, the margins and the gaps between its buttons moved the whole window instead; now anywhere on the header but a button picks up the tile to drop it elsewhere in the Space (beside, above or below another tile).
