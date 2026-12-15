@@ -235,14 +235,14 @@ Items, Spaces and profiles.
   each tool's own session index, filed under the folder they ran in (for
   Claude Code, the folder it last moved to with `/cd`). Selecting one
   resumes it in an embedded terminal.
-- **New items.** ⌃⌘⇧T (or **+** at the bottom of the sidebar) opens the
+- **New items.** ⌃⌘N (or **+** at the bottom of the sidebar) opens the
   composer: type, pick the tool and where it lives, ⌘↵. An agent starts in
   its own terminal with your text as its first message; a terminal takes it
   as its name, a browser as its address. Where browses the disk, so any
   directory can take an Item, and can make a new worktree or Space on the
   way. Clicking a folder opens it; **Here** at the top picks the folder
   itself, also one of your root folders (with a single root, Here is
-  already at the top). ⌃⌘N, ⌃⌘⇧N and ⌃⌘⌥N make an Item of your first three tools right away.
+  already at the top). File › New *tool* makes an Item of that tool right away.
 - **Real terminals.** Embedded terminals are Ghostty's own engine: your
   theme, GPU rendering, native scrollback. ⌘F finds in the terminal. Drop a
   file or a screenshot thumbnail onto one to paste its path; Claude Code
@@ -448,8 +448,7 @@ own shortcuts.
 | Key | Action |
 |---|---|
 | ⌃⌘T | New Session Here: another session of the shown item's tool in the same folder and Space, as a tile to its right when the Space is tiled; with a folder or nothing selected, the composer |
-| ⌃⌘⇧T | New…: the composer |
-| ⌃⌘N, ⌃⌘⇧N, ⌃⌘⌥N | new Item of the first, second, third tool in the selected Folder |
+| ⌃⌘N | New…: the composer |
 | ⌃⌘⌥R | rename |
 | ⌃⌘⇧D | settle or unsettle |
 | ⌃⌘⇧H | show or hide settled entries |
