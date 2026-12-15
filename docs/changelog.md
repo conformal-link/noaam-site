@@ -2,6 +2,10 @@
 
 What changed in each release of Noaam, newest first.
 
+## 0.1.19 — 2026-12-15 {#v0.1.19}
+
+- **A terminal turns into whichever of your tools you run in it, however you run it.** It goes by the program that would start, not the words typed: an alias (`code` for `code-insiders`), a link, and any arguments count. `claude --resume …`, `claude --continue`, `agy`, `codex resume --last` or `nvim notes.md` turn the terminal into that tool's item running exactly that line, in the same tile; Noaam learns the session id from the line or from what the tool reports, so the item resumes it later. Resuming a session that already has an item brings that item into the tile. Folder tools like Neovim take over too. Same switch per tool: Settings › Tools › What it is › Take over a terminal.
+
 ## 0.1.18 — 2026-12-15 {#v0.1.18}
 
 - **A terminal turns into what you run in it.** In a Noaam terminal, type `claude` (or `claude "a first message"`), `codex`, `code .` or `open https://…` and press Return: the terminal becomes that Claude Code, Codex, VS Code or Browser item, in the same tile and folder, instead of running it there. Other commands, and those commands with flags (`claude --resume`, `code --version`), run as usual. On by default; each tool has its own switch in Settings › Tools › What it is › Take over a terminal. Works in zsh; terminals already open get it when they restart.
