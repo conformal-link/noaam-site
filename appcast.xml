@@ -3,6 +3,14 @@
   <channel>
     <title>Noaam</title>
     <item>
+      <title>Noaam 0.1.20</title>
+      <pubDate>Wed, 16 Dec 2026 07:03:56 -0000</pubDate>
+      <sparkle:version>96</sparkle:version>
+      <sparkle:shortVersionString>0.1.20</sparkle:shortVersionString>
+      <sparkle:minimumSystemVersion>14.0</sparkle:minimumSystemVersion>
+      <enclosure url="https://github.com/conformal-link/noaam-site/releases/download/v0.1.20/Noaam.dmg" length="26835882" type="application/octet-stream" sparkle:edSignature="C74Uomw53+HMqzctzkZQs/tw4Q0jwvYEacW1bta6eNNx0yBaJrTRHJH15dsOZ8LiZgDgugv4ExxxaUX6THxLAQ==" />
+    </item>
+    <item>
       <title>Noaam 0.1.19</title>
       <pubDate>Tue, 15 Dec 2026 21:00:47 -0000</pubDate>
       <sparkle:version>93</sparkle:version>

@@ -2,6 +2,14 @@
 
 What changed in each release of Noaam, newest first.
 
+## 0.1.20 — 2026-12-15 {#v0.1.20}
+
+- **Split Right (⌃⌘D) and Split Down (⌃⌘⇧D)** add a new item in a tile next to the shown one, as in Ghostty. On a single item, they make a tiled Space. Settle moves to ⌃⌘K.
+- **Choose what the new-item keys open.** Settings › Shortcuts › New items: ⌃⌘N opens the composer or a new item of any tool. ⌃⌘T and the splits open the shown item's tool or a tool you choose. The File menu shows the choice.
+- **New items go where you are.** In a terminal, that is its current directory after any cd. Running a tool in a terminal of a Space keeps the new item in the same tile, also after cd to another folder.
+- **Shorter, plainer text** in Settings, menus, notices, the composer and the iPhone app. Pairing's "Let paired phones in" is now "Allow paired phones".
+- **Check Now shows the result in Settings › Updates:** checking, up to date (with the time), a new version with Install or Restart, or the error.
+
 ## 0.1.19 — 2026-12-15 {#v0.1.19}
 
 - **A terminal turns into whichever of your tools you run in it, however you run it.** It goes by the program that would start, not the words typed: an alias (`code` for `code-insiders`), a link, and any arguments count. `claude --resume …`, `claude --continue`, `agy`, `codex resume --last` or `nvim notes.md` turn the terminal into that tool's item running exactly that line, in the same tile; Noaam learns the session id from the line or from what the tool reports, so the item resumes it later. Resuming a session that already has an item brings that item into the tile. Folder tools like Neovim take over too. Same switch per tool: Settings › Tools › What it is › Take over a terminal.
