@@ -74,7 +74,7 @@ folder to create a worktree there.
   through matches, Return opens one, Esc clears and closes.
 - **Filter by tool.** Show only some tools, for example only VS Code.
 - **Jump around.** ⌃⌘[ and ⌃⌘] go back and forward through every row you
-  visited. Hold ⌃⌘ to number the Items in view, then ⌃⌘1–9 jumps to one.
+  visited.
 - **Settle** what is done (⌃⌘K). A Folder goes quiet when its last Item is
   settled; ⌃⌘⇧H shows everything again.
 - **Remove from Noaam** takes an Item out of the tree. It never deletes the
@@ -144,7 +144,10 @@ What the phone shows:
 - **An item**: its **Conversation** (both sides, with the agent's steps
   folded between replies) or its terminal's **Screen**, live and in the
   same colours as on the Mac. Looking at an item on the phone marks it
-  read, as looking at it on the Mac does.
+  read, as looking at it on the Mac does. **↓** jumps to the end of a
+  conversation, and a message you send shows Sending, Sent, or Not sent
+  with **Retry**. A session that is not running keeps its message box:
+  sending starts it on the Mac, and the message goes once it is ready.
 
 What it can do, as far as each tool's **Remote control** allows (Settings
 › Tools › *the tool* › Remote control on the Mac, each switch off until
@@ -244,7 +247,7 @@ Items, Spaces and profiles.
   itself, also one of your root folders (with a single root, Here is
   already at the top). File › New *tool* makes an Item of that tool right away.
   Settings › Shortcuts › New items sets what ⌃⌘N opens (the composer or a
-  tool) and what ⌃⌘T, ⌃⌘D and ⌃⌘⇧D open (the shown item's tool or a chosen
+  tool) and what ⌃⌘T, ⌃⌘\ and ⌃⌘⇧\ open (the shown item's tool or a chosen
   one). A new item starts in the shown terminal's current directory, after
   any `cd`.
 - **Start from a terminal.** A Noaam terminal (zsh) turns into the tool you
@@ -314,8 +317,9 @@ A Space groups the Items of one task under a named row.
   Only** adds an Item without splitting.
 - **Drag to tile.** Drag an Item from the sidebar onto the right panel: near
   an edge, a highlight shows the half it will take; drop to split. Drag a
-  tile by its header to another edge to move it, drag the dividers to
-  resize. The layout is saved.
+  tile by its icon or title to another edge to move it, drag the dividers
+  to resize. The empty part of a header and the top of the sidebar move
+  the window, as does ⌘-dragging a title. The layout is saved.
 - **List or tiles.** Show as List keeps the group without tiles; Show as
   Tiles puts its Items side by side. A tile's × takes its Item back to its
   folder, still running.
@@ -470,10 +474,10 @@ own shortcuts.
 |---|---|
 | ⌃⌘N | New…: the composer (also the + at the bottom of the sidebar), or a new item of the tool set in Settings › Shortcuts › New items |
 | ⌃⌘T | New Session Here: a new item of the shown item's tool (or the tool set in Settings › Shortcuts), right of it when the Space is tiled |
-| ⌃⌘D | Split Right: the same new item, in a tile right of the shown one |
-| ⌃⌘⇧D | Split Down: the same new item, in a tile below the shown one |
+| ⌃⌘\ | Split Right: the same new item, in a tile right of the shown one |
+| ⌃⌘⇧\ | Split Down: the same new item, in a tile below the shown one |
 | ⌃⌘⌥R | rename |
-| ⌃⌘K | settle or unsettle |
+| ⌃⌘K | settle or unsettle; settling goes back to the item shown before |
 | ⌃⌘⇧H | show or hide settled entries |
 | ⌃⌘F | search the sidebar |
 | ⌃⌘⇧R | scan now |
@@ -481,7 +485,6 @@ own shortcuts.
 | ⌃⌘⇧G | new Space around the selected Item |
 | ⌃⌘⇧] / ⌃⌘⇧[ | next / previous row |
 | ⌃⌘← → ↑ ↓ | the tile on that side in a tiled Space, or the item above or below in a list; a small map of the group shows where you went |
-| ⌃⌘1–9 | jump to an Item in view; hold ⌃⌘ to see their numbers |
 | ⌃⌘[ / ⌃⌘] | back / forward through the rows you visited |
 | ⌃⌘E | open the current pane in its own app |
 | ⌃⌘O | Overview: every item in the shown item's Space (or its folder) as a card with a live look at its screen or page; type to narrow, arrows and Return to open, Escape to leave |
