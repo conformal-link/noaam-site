@@ -2,6 +2,11 @@
 
 What changed in each release of Noaam, newest first.
 
+## 0.1.22 — 2026-12-16 {#v0.1.22}
+
+- **iPhone: send to a session that is not running.** The message box stays on a closed session; sending starts it on the Mac, out of sight, and the message goes once it is ready.
+- **The Noaam skill for agents** says that `noaam send` reaches closed sessions too, so an agent asked to tell another session something uses it.
+
 ## 0.1.21 — 2026-12-16 {#v0.1.21}
 
 - **Drag a tile by its icon or title** onto another tile's edge to move it. This now works in all Spaces, also for items from other folders. To move the window, drag the empty part of a header, the top of the sidebar, or hold ⌘ and drag a title. Double-click there to zoom.
