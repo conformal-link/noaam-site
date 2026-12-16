@@ -2,6 +2,17 @@
 
 What changed in each release of Noaam, newest first.
 
+## 0.1.21 — 2026-12-16 {#v0.1.21}
+
+- **Drag a tile by its icon or title** onto another tile's edge to move it. This now works in all Spaces, also for items from other folders. To move the window, drag the empty part of a header, the top of the sidebar, or hold ⌘ and drag a title. Double-click there to zoom.
+- **Split Right is now ⌃⌘\ and Split Down is ⌃⌘⇧\.** macOS keeps ⌃⌘D for Look Up, so the old keys never reached Noaam.
+- **Settle (⌃⌘K) goes back to the item you showed before.** It no longer opens the composer.
+- **Holding ⌃⌘ no longer shows numbers in the sidebar.** The ⌃⌘1–9 jumps are removed.
+- **Narrow tiles:** each tile keeps at least 120 points, and headers hide the status, then the + and the menu, before they overlap.
+- **Noaam no longer asks for Screen Recording.** `noaam snap` draws the windows itself.
+- `noaam --profile <name>` talks to that profile, also inside a Noaam terminal of another profile.
+- **iPhone:** a ↓ button jumps to the end of a conversation. Messages you send show Sending, Sent or Not sent with Retry. Noaam retries a lost send for up to a minute and never sends a message twice.
+
 ## 0.1.20 — 2026-12-15 {#v0.1.20}
 
 - **Split Right (⌃⌘D) and Split Down (⌃⌘⇧D)** add a new item in a tile next to the shown one, as in Ghostty. On a single item, they make a tiled Space. Settle moves to ⌃⌘K.
