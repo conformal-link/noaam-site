@@ -75,7 +75,7 @@ folder to create a worktree there.
 - **Filter by tool.** Show only some tools, for example only VS Code.
 - **Jump around.** ⌃⌘[ and ⌃⌘] go back and forward through every row you
   visited. Hold ⌃⌘ to number the Items in view, then ⌃⌘1–9 jumps to one.
-- **Settle** what is done (⌃⌘⇧D). A Folder goes quiet when its last Item is
+- **Settle** what is done (⌃⌘K). A Folder goes quiet when its last Item is
   settled; ⌃⌘⇧H shows everything again.
 - **Remove from Noaam** takes an Item out of the tree. It never deletes the
   session, transcript, worktree, files or page it pointed at.
@@ -122,7 +122,7 @@ Noaam on iPhone shows the items, folders and Spaces of a Noaam on your
 Mac, what needs you first, and lets you answer from wherever you are. It's
 in beta: [join it on TestFlight](https://testflight.apple.com/join/c5WV6Duc).
 
-**Pairing.** On the Mac, Settings › Phone › **Let paired phones in**, then
+**Pairing.** On the Mac, Settings › Phone › **Allow paired phones**, then
 **Pair a Phone…** shows a code; scan it with Noaam on the iPhone (`noaam
 phone pair` prints the same code in a terminal). A code works once, within
 ten minutes. **New Code** beside a paired phone pairs it again, and pairing
@@ -243,6 +243,27 @@ Items, Spaces and profiles.
   way. Clicking a folder opens it; **Here** at the top picks the folder
   itself, also one of your root folders (with a single root, Here is
   already at the top). File › New *tool* makes an Item of that tool right away.
+  Settings › Shortcuts › New items sets what ⌃⌘N opens (the composer or a
+  tool) and what ⌃⌘T, ⌃⌘D and ⌃⌘⇧D open (the shown item's tool or a chosen
+  one). A new item starts in the shown terminal's current directory, after
+  any `cd`.
+- **Start from a terminal.** A Noaam terminal (zsh) turns into the tool you
+  run in it. Press Return on a command whose program is one of your tools
+  and the terminal becomes that tool's item in its place (its tile, its
+  Space), in the directory you were in. A terminal tool (Claude Code, Codex,
+  Agy, opencode, Neovim…) runs exactly what you typed, flags and all:
+  `claude --resume …`, `claude --continue`, `agy`, `nvim notes.md`; Noaam
+  picks up the session's id from the line or once the tool reports it, so the
+  item resumes it later, and resuming a session that already has an item
+  brings that item here. A workspace tool opens on the folder named or here
+  (`code .`, `code ~/Git/app`), a page tool on its address
+  (`open https://…`). The program is compared as a file, so an alias (`code`
+  for `code-insiders`) or a link counts. Pipes, lists, redirections and
+  anything that isn't one of your tools run in the terminal as usual. Each
+  tool decides in Settings › Tools › What it is › **Take over a terminal**,
+  on by default. Your zsh setup loads first, unchanged; terminals already
+  running get it when they restart, and other shells (bash, fish) run
+  everything themselves.
 - **Real terminals.** Embedded terminals are Ghostty's own engine: your
   theme, GPU rendering, native scrollback. ⌘F finds in the terminal. Drop a
   file or a screenshot thumbnail onto one to paste its path; Claude Code
@@ -287,8 +308,8 @@ Items, Spaces and profiles.
 
 A Space groups the Items of one task under a named row.
 
-- **New Beside This.** Looking at a session and want a browser next to it?
-  Click **+** in the pane header (or right-click the row) › New Beside This
+- **New Next to This.** Looking at a session and want a browser next to it?
+  Click **+** in the pane header (or right-click the row) › New Next to This
   › Browser. The two share a new Space, split side by side. **Add to Space
   Only** adds an Item without splitting.
 - **Drag to tile.** Drag an Item from the sidebar onto the right panel: near
@@ -447,10 +468,12 @@ own shortcuts.
 
 | Key | Action |
 |---|---|
-| ⌃⌘T | New Session Here: another session of the shown item's tool in the same folder and Space, as a tile to its right when the Space is tiled; with a folder or nothing selected, the composer |
-| ⌃⌘N | New…: the composer |
+| ⌃⌘N | New…: the composer (also the + at the bottom of the sidebar), or a new item of the tool set in Settings › Shortcuts › New items |
+| ⌃⌘T | New Session Here: a new item of the shown item's tool (or the tool set in Settings › Shortcuts), right of it when the Space is tiled |
+| ⌃⌘D | Split Right: the same new item, in a tile right of the shown one |
+| ⌃⌘⇧D | Split Down: the same new item, in a tile below the shown one |
 | ⌃⌘⌥R | rename |
-| ⌃⌘⇧D | settle or unsettle |
+| ⌃⌘K | settle or unsettle |
 | ⌃⌘⇧H | show or hide settled entries |
 | ⌃⌘F | search the sidebar |
 | ⌃⌘⇧R | scan now |

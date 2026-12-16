@@ -18,7 +18,7 @@ where it comes from, and how to teach Noaam a tool it has never heard of.
 | red | crashed: exited with an error or a signal, or its session's process died |
 | none | closed |
 
-**Why this status?** in an item's menu says which source decided each part,
+**Why This Status?** in an item's menu says which source decided each part,
 how long ago, from what. **Mark as Read** clears a dot by hand.
 
 ## Where it comes from
@@ -331,13 +331,13 @@ Say `mytool`, a coding agent CLI nobody has written a preset for.
 2. **More › New preset for this tool** writes
    `~/.config/noaam/status-presets/mytool.json` and opens it, with this
    document beside it.
-3. Run the tool once in Noaam and look at Settings › Status while it works:
-   what the title row heard tells you whether a `terminalTitle` rule is
-   enough. Paste a title into the box there to try a rule.
+3. Run the tool once in Noaam and look at its Status section in Settings ›
+   Tools while it works, to see whether a `terminalTitle` rule is enough.
+   Paste a window title or notification into the box there to test a rule.
 4. If the tool keeps a status file, has hooks, or exposes its state some
    other way, add the matching source from the list above. When only you
    know how to read its state, a `command` script in any language does.
-5. Watch the item's dot, and **Why this status?** when it doesn't match
+5. Watch the item's dot, and **Why This Status?** when it doesn't match
    what you expect: it names the source that decided.
 
 The shipped `claude.json` and `codex.json` are complete examples. A preset

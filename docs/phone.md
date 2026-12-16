@@ -2,7 +2,7 @@
 
 ## Pair
 
-1. On the Mac: Noaam › Settings › Phone › **Let paired phones in**.
+1. On the Mac: Noaam › Settings › Phone › **Allow paired phones**.
 2. **Pair a Phone…**, then scan the code with Noaam on the iPhone.
 
 Each Noaam profile pairs on its own.
@@ -14,7 +14,7 @@ Mac through [Tailscale](https://tailscale.com), a free private network
 between your own devices.
 
 1. **Mac:** install [Tailscale](https://tailscale.com/download/mac) and sign
-   in. Settings › Phone shows **Tailscale** green once it's connected.
+   in. Settings › Phone shows **Away from home** green once it's connected.
 2. **iPhone:** install [Tailscale](https://apps.apple.com/app/tailscale/id1470499037),
    sign in with the same account, and leave it on.
 3. **Test:** turn off Wi‑Fi on the phone. Noaam's Macs tab says

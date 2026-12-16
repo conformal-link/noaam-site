@@ -28,7 +28,7 @@ picking option two was harder than it sounds.
 ## How it's set up
 
 Noaam on the Mac has a new page, **Settings › Phone**. She turned on
-**Let paired phones in**, pressed **Pair a Phone…** and scanned the code
+**Allow paired phones**, pressed **Pair a Phone…** and scanned the code
 with Noaam on her iPhone. At home the phone finds the Mac on the Wi-Fi by
 itself. At the pitch it goes through Tailscale, which she already had on
 both.
