@@ -215,13 +215,13 @@ with a growing pause if it exits.
 
 **`decisions`** — what the item's own window shows, for an app with no
 status file, hook or log (a chat in a browser, a desktop app). Needs
-Settings › Fast decisions on, and the item open as Native app or Docked.
+Settings › App control on, and the item open as Native app or Docked.
 When the window changes (at most every `every` seconds, 2), Noaam reads
 its elements through Accessibility (text, buttons, fields; never pixels)
 and asks OpenAI's Decisions API which of `states` it shows. Each state is
 described in words, by what can be seen in the window, and maps to a
-status word. An answer below the confidence bar (Settings › Fast
-decisions) changes nothing; the window is asked about again a little
+status word. An answer below the confidence bar (0.75) changes
+nothing; the window is asked about again a little
 later. Signal tier at most: a tool's own word always wins.
 `fields` name texts to pick out: `message` is what a needs-you asks,
 `reply` the latest reply (for `noaam read` and `--wait`). `mode`: `page`
@@ -266,7 +266,7 @@ switched off.
 - **presentations**: where Noaam can reach the tool's input: `terminal`
   (Noaam's own), and with a `window` block, `native` and `docked`.
 - **window**: how commands are carried out in the tool's own window, with
-  fast decisions (Settings › Fast decisions). Each element is described
+  App control's decisions (Settings › App control). Each element is described
   in words; Noaam finds it among the window's elements (one Decisions API
   call, then without one while it stays the only match), fills or presses
   it through Accessibility, and shows its own cursor gliding there. Your

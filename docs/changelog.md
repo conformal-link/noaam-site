@@ -2,6 +2,10 @@
 
 What changed in each release of Noaam, newest first.
 
+## 0.1.26 — 2026-12-17 {#v0.1.26}
+
+- **Teach your agents Noaam: one switch in Settings › Overview.** It puts Noaam's skill where each agent reads skills and the `noaam` command in `~/.local/bin`, and keeps both up to date: a newer Noaam updates the skill at launch, so agents learn what it can do. Each tool says where its agent reads skills in Settings › Tools › What it is › Skills folder: `~/.claude/skills` for Claude Code, `~/.codex/skills` for Codex, `~/.gemini/config/skills` for Agy. Your Claude Code, Codex and Agy tools get theirs on the first launch of this version, and the switch is on if you had installed the command or the skill before. For another agent, type its folder there. The Command line section, Install Skill and Teach an Agent are gone from Settings › Journal. Turning the switch off removes Noaam's copies of the skill and the command.
+
 ## 0.1.25 — 2026-12-17 {#v0.1.25}
 
 - **Fast decisions is now App control, and it has its own key: ⌃Space** (Settings › App control, off until you turn it on). Press ⌃Space and say what to do: “open Chrome, search for flights to Dubai, scroll down”. Each part is done in the app in front as soon as you've said it; press ⌃Space again, or Stop, when you're done (it also stops after 30 s of silence). It no longer takes over the voice: ⌃⌥Space is the voice again, talking to your assistant as before. ⌃Space is the shortcut Skydive uses too; if macOS uses it to switch input sources on your Mac, Settings › App control says so.
