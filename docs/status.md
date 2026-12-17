@@ -275,7 +275,8 @@ switched off.
   `digit1`, `a`…), with `ctrl+`, `shift+` or `alt+` in front as needed.
 - **read**: where the transcript keeps the agent's replies: lines whose
   `match` paths have those values; the text at `text`. Paths are dotted;
-  `name[]` walks an array, `name{}` takes a dictionary's keys. Without `read` (a tool whose conversations
+  `name[]` walks an array, `name{}` takes a dictionary's keys; JSON's
+  true and false match `"true"` and `"false"`. Without `read` (a tool whose conversations
   aren't text Noaam can read), `noaam read` and `--wait` take the latest
   reply from Noaam's terminal: the screen's text (no escape codes) after
   the echo of the message Noaam sent, up to the input box (the first rule
@@ -295,12 +296,19 @@ switched off.
   part of each value found: its first group where it matches, so a
   wrapper the tool adds around what you typed is left out (Agy's
   `<USER_REQUEST>…</USER_REQUEST>`); values it doesn't match are kept
-  whole. A line no turn finds text in (a tool's result) is left out. Without `conversation` the phone shows the
+  whole. `images` lists where a line's pictures are: an image block's
+  `source` (base64 `data`), a `data:image/` URL, or a picture file's
+  absolute path (Claude Code's `SendUserFile`); the phone shows them in the
+  message, and a line with pictures counts even without text.
+  `imageMarkers` (a pattern) takes out the words that stand for a picture
+  (`[Image #1]`) when the pictures are found. A line no turn finds text or
+  pictures in (a tool's result) is left out. Without `conversation` the phone shows the
   replies alone (`read`), or the terminal's latest one.
 
   ```json
   "conversation": [
     {"role": "user", "match": {"type": "user"}, "texts": ["message.content", "message.content[].text"],
+     "images": ["message.content[].source"], "imageMarkers": "\\[Image #\\d+\\]",
      "skip": {"isMeta": "true"}, "time": "timestamp"},
     {"role": "agent", "match": {"type": "assistant"}, "texts": ["message.content[].text"], "time": "timestamp"},
     {"role": "step", "match": {"type": "assistant"},

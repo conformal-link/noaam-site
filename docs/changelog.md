@@ -2,6 +2,21 @@
 
 What changed in each release of Noaam, newest first.
 
+## 0.1.23 — 2026-12-17 {#v0.1.23}
+
+- **iPhone: a Space is laid out as on the Mac.** On an item, drag sideways and the tile beside it follows your finger in. Past the end or the top of a conversation, swipe up or down for the tile below or above. The top bar shows the Space's items in order, left to right and top to bottom: the shown item in the middle with its title, the items next to it on each side. The bar moves with your finger. Tap an item beside the title to go there. Tap the title (or pinch) to see the whole layout with each item's latest words. When an item further along needs you, the line under the bar says so: tap it to go there. To start a new item in the same Space, or to switch between conversation and screen, use the ⋯ menu. Settling an item goes back to the one you showed before. A list Space or a folder works the same way, in the sidebar's order. The layout needs Noaam 0.1.23 on the Mac.
+- **iPhone: ↓ works while the conversation still slides** after a flick.
+- **iPhone: talk to an item.** On an item with an empty message box, the button where Send is becomes Talk: the box turns into the voice while you talk, with Mute and End beside it, and a small bar above the tabs keeps the conversation while you look at other items. The phone carries the sound; your Mac keeps the OpenAI key and passes what you say to the item. Turn it on on the Mac: Settings › Voice › iPhone › Talk from paired phones (OpenAI Live only).
+- **iPhone: talk with the phone in your pocket.** A conversation goes on with the screen off or in another app; the lock screen and the Dynamic Island show it, with Mute and End, and Yes and No when the item asks something (answering unlocks the phone first). A phone call pauses it; it picks up after. If the phone loses the Mac for a moment (a network change), the conversation goes on and catches up when it's back, for up to a minute. Pressing an AirPods stem mutes it.
+- **iPhone: say "Talk to Noaam"** to Siri, or add Talk to Noaam to Control Center, to talk to the item you talked to last.
+- **iPhone: stop listening after a set quiet time**, separately from the Mac: in the app, Macs › Voice › Stop listening after (the Mac's setting unless you pick one).
+- **iPhone: continue a conversation on the Mac.** Hold End and pick Continue on the Mac: the Mac takes over, listening, and knows what was said. A conversation the phone opens while the Mac is talking moves to the phone the same way.
+- **iPhone: see what the voice says** in the box as it speaks, the words being said brightest.
+- **iPhone: what you said to the voice reads as your words** in the conversation, marked Spoken, not as the text Noaam sent the agent. Claude Code's skill text and subagent messages no longer show as messages either.
+- **iPhone: pictures in conversations.** Pictures you pasted into Claude Code or Codex show as thumbnails in your message, and pictures Claude Code sends you (its SendUserFile tool) show large in its reply, with their caption. Tap one to see it full screen: pinch or double tap to zoom, swipe between a message's pictures, share one to Photos or Files. A picture file deleted from the Mac since says so. Needs Noaam 0.1.23 on the Mac.
+- **iPhone: wide tables and code blocks scroll sideways first.** In a conversation, a sideways swipe on a table or code block wider than the screen scrolls it; once it's at its end, the next swipe goes to the item beside, as anywhere else.
+- **`noaam image <id> <ref> [file]`** writes one picture of an item's conversation to a file; `noaam conversation` lists each message's pictures with their refs. Presets say where a transcript keeps its pictures (`images`, `imageMarkers` in a `conversation` turn).
+
 ## 0.1.22 — 2026-12-16 {#v0.1.22}
 
 - **iPhone: send to a session that is not running.** The message box stays on a closed session; sending starts it on the Mac, out of sight, and the message goes once it is ready.
