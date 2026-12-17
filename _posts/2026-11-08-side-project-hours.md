@@ -2,8 +2,11 @@
 layout: post
 date: 2026-11-08 10:00:00 +0100
 title: How many hours my side project really gets
-description: A day job, a Mac app in the evenings, and two Noaam profiles that keep them apart. On Sunday he asked how much time the app really got.
+seo_title: "How many hours my side project really gets, from an automatic journal on macOS"
+description: "A day job, a Mac app in the evenings, and two Noaam profiles that keep them apart. On Sunday he asked his Claude Code agent how much time the app really got."
 lede: Lukas told friends his app got fifteen hours a week. He'd never timed it, and on a Sunday morning he checked.
+keywords: ["side project time tracking", "automatic time tracking", "developer journal", "Claude Code", "macOS", "Noaam profiles", "Noaam"]
+image: /assets/blog/lukas-profiles.webp
 ---
 
 Lukas is a platform engineer at an insurance company. Most of his day job

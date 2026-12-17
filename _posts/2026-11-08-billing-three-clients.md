@@ -2,8 +2,11 @@
 layout: post
 date: 2026-11-08 12:00:00 +0100
 title: Billing three clients when the agents work at the same time
-description: A freelancer's Friday timesheet, built from the journal in ten minutes, with her hours and her agents' hours in separate columns.
+seo_title: "Time tracking for freelancers whose AI agents work while they're on a call"
+description: "A freelancer's Friday timesheet, built from Noaam's journal in ten minutes, with her hours and her Claude Code agents' hours in separate columns, per client, ready for Friday's invoices."
 lede: Marta runs agents for two clients while she's on a call for the third. One timer can't follow that, so she stopped using one.
+keywords: ["time tracking for developers", "freelancer timesheet", "AI coding agents", "Claude Code", "automatic time tracking", "Harvest", "macOS", "Noaam"]
+image: /assets/blog/marta-journal-settings.webp
 ---
 
 Marta is a freelance backend developer in Kraków. She has three retainer

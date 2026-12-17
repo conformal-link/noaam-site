@@ -2,8 +2,11 @@
 layout: post
 date: 2026-11-08 11:00:00 +0100
 title: Answering my agents while I cook
-description: Two agents run in worktrees while dinner happens. The voice says when one is stuck, and he answers out loud with wet hands.
+seo_title: "Answering Claude Code by voice while cooking"
+description: "Two Claude Code agents work in git worktrees while dinner happens. Noaam's voice says when one is stuck, and Tom answers out loud, hands-free, with wet hands."
 lede: Tom used to start an agent before dinner and find it at nine, still waiting on a question it asked at ten past six.
+keywords: ["Claude Code voice", "hands-free coding agent", "AI coding agents", "agent notifications", "git worktrees", "macOS", "Noaam"]
+image: /assets/blog/tom-voice-settings.webp
 ---
 
 Tom is an Android developer at a bank. He has two kids, four and seven.

@@ -2,8 +2,11 @@
 layout: post
 date: 2026-12-13 18:00:00 +0100
 title: Answering Claude from the side of a football pitch
-description: Noaam's iPhone app, in beta now, puts your agents on your phone. Ana answers their questions between corner kicks, and one of her agents now runs the other two.
+seo_title: "Answering Claude Code from an iPhone, on the side of a football pitch"
+description: "Noaam's iPhone app, in beta, puts your coding agents on your phone. Ana answers Claude Code's questions between corner kicks, and one Claude Code session runs two other agents for her."
 lede: Ana's agents used to spend Saturday mornings waiting for her. Now they wait about a minute.
+keywords: ["Claude Code on iPhone", "Claude Code mobile", "remote control coding agents", "multi-agent", "AI coding agents", "Codex", "Agy", "iPhone app", "Noaam"]
+image: /assets/shots/phone-inbox.webp
 ---
 
 Ana is a contract frontend developer in Lisbon. On weekdays she works for
