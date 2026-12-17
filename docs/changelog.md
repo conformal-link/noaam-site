@@ -2,6 +2,11 @@
 
 What changed in each release of Noaam, newest first.
 
+## 0.1.27 — 2026-12-17 {#v0.1.27}
+
+- **Exiting a session or terminal settles its item.** Type `/exit` in Claude Code, or `exit` or ⌃D in a terminal, and its item settles at once, as ⌃⌘K does: it dims and leaves the sidebar, and Noaam goes back to what you had open before. You no longer have to press a key and then look at an empty "exited" pane. To get it back, show settled items (View › Show Settled, ⌃⌘⇧H, or the View button at the bottom of the sidebar) and open it: Resume session, or anything else that runs it again, unsettles it. A process that stops within 5 seconds of starting doesn't settle: its item stays with the output on screen, so you can read what went wrong.
+- **Resume session works on a Claude Code item you never wrote in.** It failed with "No conversation found"; now it starts that session again.
+
 ## 0.1.26 — 2026-12-17 {#v0.1.26}
 
 - **Teach your agents Noaam: one switch in Settings › Overview.** It puts Noaam's skill where each agent reads skills and the `noaam` command in `~/.local/bin`, and keeps both up to date: a newer Noaam updates the skill at launch, so agents learn what it can do. Each tool says where its agent reads skills in Settings › Tools › What it is › Skills folder: `~/.claude/skills` for Claude Code, `~/.codex/skills` for Codex, `~/.gemini/config/skills` for Agy. Your Claude Code, Codex and Agy tools get theirs on the first launch of this version, and the switch is on if you had installed the command or the skill before. For another agent, type its folder there. The Command line section, Install Skill and Teach an Agent are gone from Settings › Journal. Turning the switch off removes Noaam's copies of the skill and the command.
