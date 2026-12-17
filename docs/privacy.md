@@ -18,7 +18,9 @@ Noaam connects to the internet only to:
   jsDelivr.
 - **talk to the voice assistant's provider**, if you turn the assistant on:
   your voice goes straight from your Mac to the provider you chose (OpenAI or
-  Google), with your own API key, under that provider's terms.
+  Google), with your own API key, under that provider's terms. When you talk
+  from the iPhone, the phone sends your voice to your Mac over its encrypted
+  link, and the Mac passes it on; the key stays on the Mac.
 
 The agents and tools Noaam opens (Claude Code, Codex, VS Code, browsers) are
 separate programs with their own privacy terms. Noaam doesn't send their

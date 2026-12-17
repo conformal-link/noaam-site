@@ -23,6 +23,16 @@ between your own devices.
 The Mac has to be awake: a sleeping Mac can't answer. A MacBook with its lid
 closed sleeps unless it's on power with a display attached.
 
+## Talk from the phone
+
+1. **Mac:** Settings › Voice: an OpenAI API key, with OpenAI Live as the
+   provider. Then Settings › Voice › iPhone › **Talk from paired phones**.
+2. **iPhone:** on an item with an empty message box, tap **Talk**. Put the
+   phone in your pocket if you like: the lock screen and the Dynamic Island
+   keep the conversation.
+
+This needs Noaam 0.1.23 or later on the Mac.
+
 ## Security
 
 Each phone makes its own key, kept on the phone; the code only introduces

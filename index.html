@@ -162,12 +162,12 @@ section.questions { margin-top: 112px; padding-top: 72px; border-top: 1px solid 
 .hero-shots { position: relative; padding-bottom: 36px; }
 .hero-shots .frame.shot { margin-right: 96px; }
 .hero-shots .phone { position: absolute; right: 0; bottom: 0; width: 200px; margin: 0; }
-.phone img { width: 100%; height: auto; border-radius: 28px; box-shadow: 0 0 0 6px #04060c, 0 0 0 7px rgba(255,255,255,.12), 0 40px 80px -20px rgba(0,0,0,.9); }
+.phone img, .phone video { display: block; width: 100%; height: auto; border-radius: 28px; box-shadow: 0 0 0 6px #04060c, 0 0 0 7px rgba(255,255,255,.12), 0 40px 80px -20px rgba(0,0,0,.9); }
 @media (max-width: 760px) {
   .hero-shots { padding-bottom: 28px; }
   .hero-shots .frame.shot { margin-right: 44px; }
   .hero-shots .phone { width: 112px; }
-  .hero-shots .phone img { border-radius: 16px; box-shadow: 0 0 0 4px #04060c, 0 0 0 5px rgba(255,255,255,.12), 0 20px 40px -10px rgba(0,0,0,.9); }
+  .hero-shots .phone img, .hero-shots .phone video { border-radius: 16px; box-shadow: 0 0 0 4px #04060c, 0 0 0 5px rgba(255,255,255,.12), 0 20px 40px -10px rgba(0,0,0,.9); }
 }
 
 section.wide { display: block; }
@@ -275,28 +275,29 @@ section.wide .also { margin-top: 36px; grid-template-columns: 1fr 1fr 1fr; }
     <a class="button" href="/download">Download for macOS</a>
     <span class="note">Free · macOS 14+ · Apple silicon</span>
   </div>
-  <p class="new"><a href="#iphone">New in 0.1: your agents on your iPhone →</a></p>
+  <p class="new"><a href="#iphone">New in 0.1.24: your Spaces and your voice on your iPhone →</a></p>
   <p class="new stories"><a href="blog/">Curious how other people use Noaam? Read their stories →</a></p>
 </header>
 
 <div class="hero-shots">
   <figure class="frame shot"><img src="assets/shots/hero.webp" width="2400" height="1572" fetchpriority="high" alt="Noaam on the Mac: a Space with Claude Code adding a tooltip to Tidepool's tide chart, the live page and VS Code. The sidebar counts 1 needs you, 1 working and 5 to read, and the RSS feed session in quill is tinted coral: needs your permission."></figure>
-  <figure class="phone"><img src="assets/shots/phone-question.webp" width="1206" height="2622" data-css-width="200" fetchpriority="high" alt="The same RSS feed session on iPhone: Claude Code asks which RSS version to write, with its three options."></figure>
+  <figure class="phone"><video src="assets/shots/phone-space.mp4" poster="assets/shots/phone-space-poster.webp" width="600" height="1304" data-css-width="200" autoplay muted loop playsinline preload="auto" aria-label="The same Space on iPhone: swiping from the tooltip session to VS Code, back, down to the Tidepool page, then the whole layout as on the Mac."></video></figure>
 </div>
 
 <section class="wide" id="iphone">
-  <p class="kicker">New in 0.1</p>
+  <p class="kicker">New in 0.1.24</p>
   <h2>Your agents, on your iPhone.</h2>
-  <p class="intro">Walk away from the desk and keep your agents going. The phone shows what needs you first. Answer Claude Code's questions with the options it gave, read the whole conversation, watch a terminal live, or open VS Code full screen. It talks straight to Noaam on your Mac.</p>
+  <p class="intro">Walk away from the desk and keep your agents going. The phone shows what needs you first, and your Spaces laid out as on the Mac. Talk to a session with the phone in your pocket, answer Claude Code's questions with the options it gave, watch a terminal live, or open VS Code full screen. It talks straight to Noaam on your Mac.</p>
   <p class="soon"><a href="https://testflight.apple.com/join/c5WV6Duc">In beta on TestFlight: join the beta →</a></p>
   <ul class="phones">
     <li><figure class="phone"><img src="assets/shots/phone-vscode.webp" width="1206" height="2622" data-css-width="200" alt="VS Code full screen on the iPhone: tidepool's src/chart.ts open in the editor, from VS Code running on the Mac."><figcaption><b>VS Code</b>The real VS Code from your Mac, full screen.</figcaption></figure></li>
     <li><figure class="phone"><img src="assets/shots/phone-inbox.webp" width="1206" height="2622" data-css-width="200" alt="The Inbox: two sessions need you, one is working, five are to read."><figcaption><b>Inbox</b>What needs you on top, then what's working and what finished.</figcaption></figure></li>
-    <li><figure class="phone"><img src="assets/shots/phone-conversation.webp" width="1206" height="2622" data-css-width="200" alt="A conversation on the phone: the end of Claude's answer about currencies in the register, your follow-up question, and its reply."><figcaption><b>Conversation</b>Both sides, as plain text you can read on a phone.</figcaption></figure></li>
-    <li><figure class="phone"><img src="assets/shots/phone-screen.webp" width="1206" height="2622" data-css-width="200" alt="A terminal's Screen on the phone: tidepool's tests passing in green, with npm run build typed in to run next."><figcaption><b>Screen</b>The terminal live, in your theme's colours. Run a command from the phone.</figcaption></figure></li>
+    <li><figure class="phone"><img src="assets/shots/phone-reply.webp" width="1206" height="2622" data-css-width="200" alt="Talking to the tooltip session from the phone: your spoken question about touch, marked You, spoken, and Claude's answer, with the mute and end buttons at the bottom."><figcaption><b>Conversation</b>Talk to a session or type to it. What you said and its answer show as text.</figcaption></figure></li>
+    <li><figure class="phone"><img src="assets/shots/phone-terminal.webp" width="1206" height="2622" data-css-width="200" alt="A terminal's Screen on the phone: tidepool's tests passing in green, then npm run build."><figcaption><b>Screen</b>The terminal live, in your theme's colours. Run a command from the phone.</figcaption></figure></li>
   </ul>
   <ul class="also">
-    <li><b>Questions</b>Claude Code's own options and explanations. Tap one to answer.</li>
+    <li><b>Swipe through a Space</b>Swipe from one tile to the next as they sit on the Mac. Tap the title to see the whole layout.</li>
+    <li><b>Talk from your pocket</b>Talk to a session with the screen off; the lock screen and the Dynamic Island keep the conversation. Or say “Talk to Noaam” to Siri.</li>
     <li><b>Reply, stop, start</b>Send a message, say yes or no, stop a turn, or start a new session in any folder or Space.</li>
     <li><b>Encrypted, end to end</b>Each phone has its own key and pairs by scanning a code. Unpair in Settings › Phone cuts it off.</li>
     <li><b>At home or away</b>On your Wi-Fi it finds the Mac by itself. Away from home, use Tailscale on both.</li>
@@ -344,6 +345,7 @@ section.wide .also { margin-top: 36px; grid-template-columns: 1fr 1fr 1fr; }
         <li><b>Answer from anywhere</b>“Tell ledgerline yes” answers the permission prompt in that session.</li>
         <li><b>Send work over</b>“Ask quill to run its tests” goes to quill as a message.</li>
         <li><b>Hear what needs you</b>When another session asks for permission or finishes, the voice tells you what it asked or said.</li>
+        <li><b>From your iPhone</b>Talk to a session from the phone, also with it in your pocket, and pick it up on the Mac when you sit down.</li>
       </ul>
       <p class="story"><a href="blog/answering-agents-while-cooking/">Answering two agents while cooking dinner →</a></p>
     </div>

@@ -141,9 +141,20 @@ What the phone shows:
   rest of today. "Nothing needs you" under its title when nothing does.
 - **Folders**: your folders in the order of the Mac's sidebar, each with
   what needs you first, then the rest, newest first.
+- **A Space as on the Mac**: on an item, swipe sideways and the tile beside
+  it follows your finger in; past the end or the top of a conversation,
+  swipe up or down for the tile below or above. The bar at the top shows the
+  Space's items in order, with the shown one in the middle; tap one to go
+  there, or tap the title (or pinch) to see the whole layout with each
+  item's latest words. When an item further along needs you, the line under
+  the bar says so. A folder or a list Space works the same way, in the
+  sidebar's order. This needs Noaam 0.1.23 or later on the Mac.
 - **An item**: its **Conversation** (both sides, with the agent's steps
   folded between replies) or its terminal's **Screen**, live and in the
-  same colours as on the Mac. Looking at an item on the phone marks it
+  same colours as on the Mac. Pictures you pasted into Claude Code or Codex
+  show as thumbnails in your message, and pictures Claude Code sends you
+  show large in its reply; tap one to see it full screen, zoom, swipe to the
+  next or share it. Wide tables and code blocks scroll sideways. Looking at an item on the phone marks it
   read, as looking at it on the Mac does. **↓** jumps to the end of a
   conversation, and a message you send shows Sending, Sent, or Not sent
   with **Retry**. A session that is not running keeps its message box:
@@ -161,8 +172,8 @@ you turn it on):
   their explanations; tap one. **None of these** lets you answer in your own
   words when Claude offers it. Several questions go one at a time, then a
   review to submit.
-- **Start** a new session, terminal or VS Code in any folder, or beside a
-  Space's first item with **New** in that Space. **Show on the Mac** (⋯)
+- **Start** a new session, terminal or VS Code in any folder, or next to
+  the shown item with ⋯ › **New item beside this one**. **Show on the Mac** (⋯)
   brings a Space up on the Mac.
 - **Run a command** in a terminal (Remote control for the Terminal tool).
 - **Open VS Code Here** on a VS Code item: the VS Code running on your Mac,
@@ -171,7 +182,10 @@ you turn it on):
   control › **Open on a paired phone**, because VS Code reaches everything on
   the Mac. It opens with its side bars closed; the Explorer icon shows the
   files.
-- **Settle** an item (⋯ › Settle).
+- **Settle** an item (⋯ › Settle). It goes back to the item you showed
+  before.
+- **Talk** to an item: on an item with an empty message box, the button
+  where Send is becomes **Talk**. See [Talk to it](#voice).
 
 **Security.** Each phone makes its own key and keeps it on the phone; the
 Mac's key is in its keychain, and `phone.json` holds only public keys.
@@ -427,6 +441,24 @@ send`, `answer`, `interrupt`, `start` and `read`.
 What the voice heard and said is in the journal (`noaam journal --ev
 voice`). Audio goes to the provider only while a conversation is open.
 
+**From the iPhone.** Turn on Settings › Voice › iPhone › **Talk from
+paired phones** on the Mac (OpenAI Live only). On an item with an empty
+message box, tap **Talk**: the box turns into the voice, with **Mute** and
+**End** beside it, and a small bar above the tabs keeps the conversation
+while you look at other items. The phone carries the sound; your Mac keeps
+the key and passes what you say to the item.
+
+- It goes on with the screen off or in another app. The lock screen and
+  the Dynamic Island show it, with Mute and End, and Yes and No when the
+  item asks something. A phone call pauses it; pressing an AirPods stem
+  mutes it.
+- Say "Talk to Noaam" to Siri, or add Talk to Noaam to Control Center, to
+  talk to the item you talked to last.
+- Hold **End** and pick **Continue on the Mac**: the Mac takes over,
+  listening, and knows what was said.
+- What you said shows in the conversation as your words, marked Spoken.
+- The phone's own quiet time: Macs › Voice › **Stop listening after**.
+
 Limits: the session must run in Noaam's own terminal, not a docked
 window; only one profile gets ⌃⌥Space at a time; and Gemini Live is less
 tested than OpenAI Live.
@@ -450,7 +482,7 @@ readable and hand-editable.
 | Shortcuts | every keyboard shortcut |
 | Storage | every path, what it holds and its size on disk, Check storage |
 | Phone | let paired phones in, Pair a Phone…, the paired phones with New Code and Unpair, whether Tailscale is connected |
-| Voice | Talk to Noaam, the provider, its voice and API key, which item to talk to, spoken alerts |
+| Voice | Talk to Noaam, the provider, its voice and API key, which item to talk to, spoken alerts, talking from paired phones |
 | Journal | keep a journal, how long, window titles, input sampling, the `noaam` command, Install Skill and Teach an Agent |
 | Updates | Automatic, Notify only or Off, and Check Now; the same for every profile |
 
