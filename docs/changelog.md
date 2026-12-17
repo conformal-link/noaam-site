@@ -2,6 +2,18 @@
 
 What changed in each release of Noaam, newest first.
 
+## 0.1.25 — 2026-12-17 {#v0.1.25}
+
+- **Fast decisions is now App control, and it has its own key: ⌃Space** (Settings › App control, off until you turn it on). Press ⌃Space and say what to do: “open Chrome, search for flights to Dubai, scroll down”. Each part is done in the app in front as soon as you've said it; press ⌃Space again, or Stop, when you're done (it also stops after 30 s of silence). It no longer takes over the voice: ⌃⌥Space is the voice again, talking to your assistant as before. ⌃Space is the shortcut Skydive uses too; if macOS uses it to switch input sources on your Mac, Settings › App control says so.
+  - **The island at the top of the screen has a mute button** (the mic on its left). **Click your words to type instead**: the mic mutes while you type, and Esc or the mic goes back to speaking. ⌃⌥⇧Space is gone.
+  - **A pause no longer cuts an instruction in two.** It listens through its own transcriber, so everything you say is one stream. Words that carry on a search or text it already typed change it: “search for flights” … “to Dubai” searches for “flights to Dubai”. Each decision is also told what you said just before.
+  - **“Scroll down”, “scroll up”, “to the top”, “to the bottom”** scroll the page or list in front, with a real scroll wheel, so it works in any app: your pointer jumps there for a few milliseconds and comes back.
+  - **What it can't do goes to your assistant item, to be done on your screen:** the assistant is told to work through `noaam act "<instruction>"` and `noaam surface front` (both new), not with a browser or extension of its own.
+  - **Settings › App control is one switch.** Noaam's cursor always shows where it acts, and before Send, Delete or Buy it always waits 3 seconds (Stop cancels). The daily spending cap is at the bottom of the page, $10 by default. Listening (about $0.017 a minute) counts towards it too.
+- **Agents can notify you: `noaam notify <text>`.** An agent running in a Noaam terminal sends a native macOS notification: its item's title, then the tool, folder and profile, then the text. Click it to open that item. If the item is in another profile, Noaam opens that profile's window first, starting it if needed. The first notification makes macOS ask whether Noaam may notify you. If you said no, turn Noaam on in System Settings › Notifications. Agents learn when to use it from Noaam's skill: install or update it with Settings › Journal › Install Skill. Each notification and each click is recorded in the journal (`notify`, `notify.open`).
+- **iPhone: notifications from your agents.** While the Noaam app is open, or while you talk to an item with the phone in your pocket, `noaam notify` also shows as an iPhone notification. Tap it to open the item. If it came from another Mac or profile, the app switches to it first. The app asks for permission the first time it connects. You get no banner for the item you are looking at. When the app is closed, notifications don't reach the phone yet. Needs Noaam 0.1.25 on the Mac.
+- **iPhone: the item on screen counts as read right after you switch Macs.** An item opened while the phone was still connecting stayed marked To read on the Mac.
+
 ## 0.1.24 — 2026-12-17 {#v0.1.24}
 
 - **Fast decisions (new, off until turned on in Settings › Fast decisions).** Noaam can read the window of an item open as Native app or Docked and act in it, without taking it over: it reads the window's elements (not its pixels) and asks OpenAI's Decisions API which state it shows or which button to press, in about 0.2 s. It uses the OpenAI key from Settings › Voice and stops at a daily budget ($1 unless you change it).
