@@ -213,6 +213,33 @@ line the moment something happens (a log tail, an event stream). Restarted
 with a growing pause if it exits.
 `{"id": "mytool.events", "kind": "stream", "run": "mytool events --json"}`
 
+**`decisions`** — what the item's own window shows, for an app with no
+status file, hook or log (a chat in a browser, a desktop app). Needs
+Settings › Fast decisions on, and the item open as Native app or Docked.
+When the window changes (at most every `every` seconds, 2), Noaam reads
+its elements through Accessibility (text, buttons, fields; never pixels)
+and asks OpenAI's Decisions API which of `states` it shows. Each state is
+described in words, by what can be seen in the window, and maps to a
+status word. An answer below the confidence bar (Settings › Fast
+decisions) changes nothing; the window is asked about again a little
+later. Signal tier at most: a tool's own word always wins.
+`fields` name texts to pick out: `message` is what a needs-you asks,
+`reply` the latest reply (for `noaam read` and `--wait`). `mode`: `page`
+reads only the web page in the window, not a browser's tabs and toolbar.
+```json
+{"id": "decisions", "kind": "decisions", "mode": "page",
+ "states": {
+   "Busy: a Stop button or Thinking… is shown, and no request with Allow and Deny buttons": "working",
+   "Waiting for the user: a request with Allow and Deny buttons is shown": "needs-you",
+   "Done: a Send button is shown, with no Stop button and no request to allow": "idle"},
+ "fields": {"message": "the text that says what the agent asks to be allowed to do",
+            "reply": "the agent's most recent reply (not the user's message)"}}
+```
+Describe states by elements (buttons, labels) rather than looks: the
+Decisions API sees the window's elements as text. Make them exclusive: if
+a Stop button also shows while a request waits, say so in the busy state. `noaam surface <id>`
+shows exactly what it sees.
+
 ## Control: sending, answering, interrupting
 
 A preset can also say how Noaam acts on the tool's items when the control
@@ -236,8 +263,27 @@ no command runs, refused while something half typed waits there), and ⌃C
 while a command runs (`interrupt`). Like every tool's, both start
 switched off.
 
-- **presentations**: where Noaam can reach the tool's input. Only
-  `terminal` (Noaam's own) works today.
+- **presentations**: where Noaam can reach the tool's input: `terminal`
+  (Noaam's own), and with a `window` block, `native` and `docked`.
+- **window**: how commands are carried out in the tool's own window, with
+  fast decisions (Settings › Fast decisions). Each element is described
+  in words; Noaam finds it among the window's elements (one Decisions API
+  call, then without one while it stays the only match), fills or presses
+  it through Accessibility, and shows its own cursor gliding there. Your
+  pointer and keyboard are left alone. `send`, `answer` and `interrupt`
+  above still say when each may go; their keys are not used.
+  ```json
+  "window": {
+    "scope": "page",
+    "input": "the box where the user types a message to the agent",
+    "submit": "the button that sends the typed message",
+    "answers": {"yes": "the Allow button of the pending request", "no": "the Deny button of the pending request"},
+    "interrupt": "the Stop button that stops the agent's reply"
+  }
+  ```
+  `scope` `page`: only the web page in a browser window. With a `window`
+  block, Remote control also offers **Press buttons towards a goal**
+  (`noaam goal`).
 - **when**: the statuses a command is allowed in: `idle`, `working`,
   `needs-you`, `to-read`, `open`. Any one is enough.
 - **afterPrompt** (send): wait until the shell has shown its first prompt,
