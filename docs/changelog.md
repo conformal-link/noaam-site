@@ -2,6 +2,11 @@
 
 What changed in each release of Noaam, newest first.
 
+## 0.1.29 — 2026-12-18 {#v0.1.29}
+
+- **iPhone: a reply no longer cuts the conversation short.** In 0.1.28, when a reply came in, the conversation could shrink to the newest message or two, so you couldn't scroll back up; going back and opening it again brought it back. The whole conversation now stays when replies come in.
+- **iPhone: pictures from any tool show in the conversation.** Screenshots Claude takes through an MCP tool (a browser's, for example) now show in the conversation on the phone, as pictures Claude opens from a file already did. Before, only a file Claude read showed. It works for conversations written before the update too. If you have your own copy of Claude Code's preset (Settings › Tools › Claude Code › Status shows a path in `~/.config/noaam/status-presets`), your copy replaces this one: in its `conversation`, change `"toolUseResult.type": "image"` to `"message.content[].content[].type": "image"`.
+
 ## 0.1.28 — 2026-12-18 {#v0.1.28}
 
 - **The iPhone app uses far less battery while your agents work.** Whenever any agent on the Mac wrote to its transcript, Noaam told the phone to fetch everything again (every item, the folders and all the tools) about every 5 seconds, and an open conversation was downloaded whole, 150 messages, every few seconds. Now the Mac tells the phone only what changed, and a conversation sends only its new messages. In a test with one agent working, the phone received about 2 KB a minute on the Inbox instead of 300 KB, and 10–40 KB a minute in an open conversation instead of 600–800 KB. Cards in a group's overview now also update while their agent works. The app also keeps its link to the Mac while it is only covered for a moment (unlocking with Face ID, Control Center), instead of reconnecting and fetching everything again. Update both the Mac and the iPhone app to get all of it; either one alone still works as before.
