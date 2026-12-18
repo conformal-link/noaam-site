@@ -303,10 +303,12 @@ switched off.
   values at `texts` joined. `options` describes a multiple-choice
   question (Claude Code's AskUserQuestion) as the tool draws it, so a
   phone shows the options themselves. It is read off the screen, where it
-  is the moment it's asked: the block above the line containing `end`
-  (the key hints, the screen's last line), back to a rule of `─`. In it,
+  is the moment it's asked: the block above the line `end` (a pattern)
+  matches (the key hints, the screen's last line), back to a rule of `─`. In it,
   `option` matches each option (group 1 its number, group 2 its label;
-  the lines under it are its detail), `header` the line naming what it
+  the lines under it, indented as far as its label, are its detail; a
+  label starting with a box, `[ ]` or `[✔]`, makes it a question with
+  several answers, and the box is left out), `header` the line naming what it
   asks about (group 1; with several questions their tabs, the first
   without a ✔ asked now), and the rest is the question (`strip` taken
   off each line's start). An option matching `other` ("Type something
@@ -347,8 +349,17 @@ switched off.
   absolute path (Claude Code's `SendUserFile`); the phone shows them in the
   message, and a line with pictures counts even without text.
   `imageMarkers` (a pattern) takes out the words that stand for a picture
-  (`[Image #1]`) when the pictures are found. A line no turn finds text or
-  pictures in (a tool's result) is left out. Without `conversation` the phone shows the
+  (`[Image #1]`) when the pictures are found. `questions` reads a
+  multiple-choice question the agent asked (Claude Code's
+  AskUserQuestion) for role `question`, which the phone shows as the
+  question with its options, the one you picked ticked: `list` is where
+  each question is in the line, then within one question `question`,
+  `header`, `options` (each option), `label`, `detail` and `multiple`
+  (true when several may be picked); `answers`, from the line, is an
+  object of answers keyed by each question's text. A line with questions
+  counts without text, and once a later line gives the same questions
+  (with their answers) the earlier one is left out. A line no turn finds
+  text, pictures or questions in (a tool's result) is left out. Without `conversation` the phone shows the
   replies alone (`read`), or the terminal's latest one.
 
   ```json
