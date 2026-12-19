@@ -2,6 +2,10 @@
 
 What changed in each release of Noaam, newest first.
 
+## 0.1.34 — 2026-12-19 {#v0.1.34}
+
+- **`noaam start --space "<name>"` groups the sessions an agent starts.** An agent that starts several sessions (a review panel, one session per task) can put them all in one Space: the first `noaam start --space "Council · PR 14" …` makes a Space of that name in the session's folder, shown as a list under one sidebar row (not tiles), and every later start with the same name joins it. A Space's id works too. It replaces `--beside`, which can't be given with it. Starting sessions is allowed per tool in Settings › Tools › a tool › Remote control. With Settings › Overview › Teach your agents Noaam on, Noaam updates its skill at launch, so your agents learn this too.
+
 ## 0.1.33 — 2026-12-19 {#v0.1.33}
 
 - **iPhone time counts in the journal.** With the journal on (Settings › Journal on the Mac), the iPhone app reports to the Mac it's paired with when it's in front, which item is on its screen, and when you tap, scroll or type, as the Mac records itself. These lines are marked as coming from the phone, so time on the iPhone counts toward time tracking and can be told apart from time at the Mac. Nothing is sent anywhere else, and with the journal off the Mac doesn't keep them. When the phone can't reach the Mac, it keeps them and sends them later with the times they happened. Update the iPhone app and the Mac app; older Macs ignore these lines.
