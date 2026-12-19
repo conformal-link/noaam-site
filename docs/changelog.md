@@ -14,7 +14,6 @@ What changed in each release of Noaam, newest first.
 - **Settings › Tools › a tool › Terminal › Settle when it exits.** Exiting a session or terminal (`/exit`, `exit`, ⌃D) settles its item, as before; turn this off for a tool whose items should stay with Resume or Run again instead. It is on unless you turn it off.
 - **No × on tiles.** A tile's × only took the item out of the tiles, leaving it running, while ✓ beside it settles it: two ways to be done that meant different things. ✓ is the one now. To take an item out of the tiles, drag its tile bar onto its folder in the sidebar, or right-click it in the sidebar › Remove from Space.
 - **Settings › Tools: the − button works.** It took clicks only on its thin line, so most clicks missed it. It and the duplicate button take clicks on their whole square.
-- **⌃⌘\ and ⌃⌘⇧\ work on keyboards that type \ with ⌥.** On a German keyboard press ⌃⌘⌥⇧7 for Split Right and ⌃⌘⌥7 for Split Down (the keys that type \ and |); on Spanish ⌃⌘⌥º and ⌃⌘⌥1. Settings › Shortcuts no longer says ⌃⌘D.
 
 ## 0.1.29 — 2026-12-18 {#v0.1.29}
 
