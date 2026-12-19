@@ -4,9 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Noaam</title>
-<meta name="description" content="Noaam: Not Another Agent Manager. Your tools are fine. Noaam just keeps track of them: the sessions, editors, terminals and pages that belong to each repo and worktree, and what you worked on, for you or your agents to ask later. Agents can run other agents, and an iPhone app is in beta. Free for macOS.">
+<meta name="description" content="Noaam: Not Another Agent Manager. Your tools are fine. Noaam just keeps track of them: the sessions, editors, terminals and pages that belong to each repo and worktree, and what you worked on, for you or your agents to ask later. Agents can run other agents, and there is an iPhone app on the App Store. Free for macOS.">
 <meta property="og:title" content="Noaam: Not Another Agent Manager">
-<meta property="og:description" content="Tired of agent managers? Me too. Noaam keeps the agents, editors and pages you already use filed by repo and worktree, and remembers what you worked on. iPhone app in beta. Free for macOS.">
+<meta property="og:description" content="Tired of agent managers? Me too. Noaam keeps the agents, editors and pages you already use filed by repo and worktree, and remembers what you worked on. Now on the App Store for iPhone. Free for macOS.">
 <meta property="og:image" content="https://noaam.dev/assets/og.png">
 <meta property="og:type" content="website">
 <meta name="twitter:card" content="summary_large_image">
@@ -174,10 +174,20 @@ section.wide { display: block; }
 section.wide > .kicker { margin-top: 0; }
 section.wide h2 { font-size: 44px; line-height: 1.08; letter-spacing: -0.04em; max-width: 720px; margin-bottom: 20px; }
 section.wide .intro { font-size: 18px; max-width: 640px; }
-.soon a { color: inherit; text-decoration: none; }
-.soon a:hover { color: var(--accent); }
-.soon { display: inline-block; font-family: var(--mono); font-size: 12px; color: var(--ink); border: 1px solid var(--line); background: var(--panel); border-radius: 6px; padding: 3px 10px; margin: 0 0 22px; }
-.soon::before { content: ""; display: inline-block; width: 7px; height: 7px; border-radius: 50%; background: var(--amber); margin-right: 8px; vertical-align: 1px; }
+/* iPhone: Apple's App Store badge, unmodified, with the TestFlight beta in a menu beside it (12px apart, over the badge's 10px clear space) */
+.store { position: relative; display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
+.store .badge { display: block; line-height: 0; border-radius: 8px; }
+.store .badge img { height: 40px; width: auto; }
+.store summary { list-style: none; cursor: pointer; }
+.store summary::-webkit-details-marker { display: none; }
+.store .beta { display: inline-flex; align-items: center; gap: 8px; height: 40px; padding: 0 12px; border: 1px solid var(--line); border-radius: 8px; background: var(--panel); font-family: var(--mono); font-size: 12px; color: var(--ink); }
+.store .beta::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: var(--amber); }
+.store .beta:hover, .store details[open] .beta { border-color: var(--faint); }
+.store .menu { position: absolute; top: calc(100% + 8px); left: 0; z-index: 5; width: 300px; max-width: calc(100vw - 32px); background: var(--panel); border: 1px solid var(--line); border-radius: 8px; padding: 6px; box-shadow: 0 24px 60px -20px rgba(0,0,0,.85); }
+.store .menu a { display: block; padding: 8px 10px; border-radius: 6px; text-decoration: none; color: var(--ink); font-family: var(--mono); font-size: 13px; line-height: 1.45; }
+.store .menu a small { display: block; color: var(--faint); font-size: 12px; }
+.store .menu a:hover { background: var(--well); }
+#iphone .store { margin: 4px 0 0; }
 .phones { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 28px; margin: 36px 0 8px; padding: 0; list-style: none; }
 .phones figure { margin: 0; }
 .phones .phone img { border-radius: 22px; box-shadow: 0 0 0 5px #04060c, 0 0 0 6px rgba(255,255,255,.12), 0 30px 60px -24px rgba(0,0,0,.9); }
@@ -270,12 +280,16 @@ section.wide .also { margin-top: 36px; grid-template-columns: 1fr 1fr 1fr; }
 <header class="hero">
   <p class="kicker">Not Another Agent Manager</p>
   <h1>Tired of agent managers?<span class="metoo">Me too.</span></h1>
-  <p class="lede">Most of them are barking up the wrong layer. Don't reinvent my tools. No more chat wrappers. This is Noaam: it keeps track of what's running, remembers what you worked on, and is now on your iPhone, in beta.</p>
+  <p class="lede">Most of them are barking up the wrong layer. Don't reinvent my tools. No more chat wrappers. This is Noaam: it keeps track of what's running, remembers what you worked on, and is now on your iPhone.</p>
   <div class="cta">
     <a class="button" href="/download">Download for macOS</a>
+    <div class="store">
+      <a class="badge" href="https://apps.apple.com/app/noaam/id6846743918"><img src="assets/app-store-badge.svg" width="120" height="40" alt="Download on the App Store"></a>
+      <details><summary class="beta">Beta <svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 4.5 6 8l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></summary><div class="menu"><a href="https://testflight.apple.com/join/c5WV6Duc">TestFlight beta<small>Each build as soon as it’s uploaded, before App Review.</small></a></div></details>
+    </div>
     <span class="note">Free · macOS 14+ · Apple silicon</span>
   </div>
-  <p class="new"><a href="#iphone">New in 0.1.24: your Spaces and your voice on your iPhone →</a></p>
+  <p class="new"><a href="#iphone">New: Noaam for iPhone is on the App Store →</a></p>
   <p class="new stories"><a href="blog/">Curious how other people use Noaam? Read their stories →</a></p>
 </header>
 
@@ -288,7 +302,10 @@ section.wide .also { margin-top: 36px; grid-template-columns: 1fr 1fr 1fr; }
   <p class="kicker">New in 0.1.24</p>
   <h2>Your agents, on your iPhone.</h2>
   <p class="intro">Walk away from the desk and keep your agents going. The phone shows what needs you first, and your Spaces laid out as on the Mac. Talk to a session with the phone in your pocket, answer Claude Code's questions with the options it gave, watch a terminal live, or open VS Code full screen. It talks straight to Noaam on your Mac.</p>
-  <p class="soon"><a href="https://testflight.apple.com/join/c5WV6Duc">In beta on TestFlight: join the beta →</a></p>
+  <div class="store">
+      <a class="badge" href="https://apps.apple.com/app/noaam/id6846743918"><img src="assets/app-store-badge.svg" width="120" height="40" alt="Download on the App Store"></a>
+      <details><summary class="beta">Beta <svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 4.5 6 8l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></summary><div class="menu"><a href="https://testflight.apple.com/join/c5WV6Duc">TestFlight beta<small>Each build as soon as it’s uploaded, before App Review.</small></a></div></details>
+    </div>
   <ul class="phones">
     <li><figure class="phone"><img src="assets/shots/phone-vscode.webp" width="1206" height="2622" data-css-width="200" alt="VS Code full screen on the iPhone: tidepool's src/chart.ts open in the editor, from VS Code running on the Mac."><figcaption><b>VS Code</b>The real VS Code from your Mac, full screen.</figcaption></figure></li>
     <li><figure class="phone"><img src="assets/shots/phone-inbox.webp" width="1206" height="2622" data-css-width="200" alt="The Inbox: two sessions need you, one is working, five are to read."><figcaption><b>Inbox</b>What needs you on top, then what's working and what finished.</figcaption></figure></li>
@@ -433,7 +450,11 @@ section.wide .also { margin-top: 36px; grid-template-columns: 1fr 1fr 1fr; }
   <h2>Keep your tools. Lose the mess.</h2>
   <div class="cta">
     <a class="button" href="/download">Download for macOS</a>
-    <span class="note">Free · macOS 14+ · Apple silicon · Signed and notarized by Apple · <a href="https://testflight.apple.com/join/c5WV6Duc">iPhone app in beta</a></span>
+    <div class="store">
+      <a class="badge" href="https://apps.apple.com/app/noaam/id6846743918"><img src="assets/app-store-badge.svg" width="120" height="40" alt="Download on the App Store"></a>
+      <details><summary class="beta">Beta <svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 4.5 6 8l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></summary><div class="menu"><a href="https://testflight.apple.com/join/c5WV6Duc">TestFlight beta<small>Each build as soon as it’s uploaded, before App Review.</small></a></div></details>
+    </div>
+    <span class="note">Free · macOS 14+ · Apple silicon · Signed and notarized by Apple</span>
   </div>
 </section>
 
@@ -463,7 +484,7 @@ section.wide .also { margin-top: 36px; grid-template-columns: 1fr 1fr 1fr; }
 
     <div class="q">
       <h3>Is there an iPhone app?</h3>
-      <p>Yes, in beta on TestFlight: <a href="https://testflight.apple.com/join/c5WV6Duc">join the beta</a>. It pairs with Noaam on your Mac: Settings › Phone › Pair a Phone shows a code to scan.</p>
+      <p>Yes, <a href="https://apps.apple.com/app/noaam/id6846743918">on the App Store</a>. It pairs with Noaam on your Mac: Settings › Phone › Pair a Phone shows a code to scan. Want builds sooner? The <a href="https://testflight.apple.com/join/c5WV6Duc">TestFlight beta</a> gets each build as soon as it’s uploaded, before App Review; the App Store gets the reviewed releases a little later.</p>
     </div>
 
     <div class="q">
@@ -512,6 +533,11 @@ section.wide .also { margin-top: 36px; grid-template-columns: 1fr 1fr 1fr; }
 <footer><span>Noaam · made by Conformal Link</span><span><a href="https://github.com/conformal-link/noaam-site/discussions">Feedback</a> · <a href="https://github.com/sponsors/conformal-link">Sponsor</a></span></footer>
 </div>
 <script src="/assets/download.js"></script>
+<script>
+// The Beta menu beside the App Store badge: close it on a click elsewhere or Escape.
+document.addEventListener('click', function (e) { document.querySelectorAll('.store details[open]').forEach(function (d) { if (!d.contains(e.target)) d.open = false; }); });
+document.addEventListener('keydown', function (e) { if (e.key === 'Escape') document.querySelectorAll('.store details[open]').forEach(function (d) { d.open = false; d.querySelector('summary').focus(); }); });
+</script>
 <script type="module" src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "da6b5d2f8db14a40b13554977038a275"}'></script>
 <script>
 // Each step shows its own frame of the run (data-shot, an index into the

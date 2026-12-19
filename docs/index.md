@@ -8,8 +8,8 @@ journal remembers what you worked on, for you and your agents to ask later.
 [Noaam on iPhone](#noaam-on-iphone) takes what needs you along when you
 leave the desk, and [your agents can run other agents](#agents-running-agents).
 
-Free for macOS 14 or later (Apple silicon). The iPhone app is in beta:
-[join it on TestFlight](https://testflight.apple.com/join/c5WV6Duc).
+Free for macOS 14 or later (Apple silicon). The iPhone app is
+[on the App Store](https://apps.apple.com/app/noaam/id6846743918).
 [Download the latest release](/download).
 
 
@@ -119,8 +119,10 @@ Profiles, naming, renaming and deleting a profile happen in the list itself.
 
 
 Noaam on iPhone shows the items, folders and Spaces of a Noaam on your
-Mac, what needs you first, and lets you answer from wherever you are. It's
-in beta: [join it on TestFlight](https://testflight.apple.com/join/c5WV6Duc).
+Mac, what needs you first, and lets you answer from wherever you are. Get
+it [on the App Store](https://apps.apple.com/app/noaam/id6846743918). The [TestFlight beta](https://testflight.apple.com/join/c5WV6Duc) gets each build as
+soon as it's uploaded, before App Review; the App Store gets the reviewed
+releases a little later.
 
 **Pairing.** On the Mac, Settings › Phone › **Allow paired phones**, then
 **Pair a Phone…** shows a code; scan it with Noaam on the iPhone (`noaam
