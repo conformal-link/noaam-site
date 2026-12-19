@@ -2,6 +2,20 @@
 
 What changed in each release of Noaam, newest first.
 
+## 0.1.30 — 2026-12-19 {#v0.1.30}
+
+- **iPhone: selecting text no longer switches items.** In an item, a sideways drag went to the next item in its Space or folder even when you were selecting text or moving the cursor in the message box. Now, while the keyboard is up, a sideways drag stays in the item, as do a drag that starts in the message box and one after you hold your finger still (selecting). Hide the keyboard and swipe to go to the item beside it.
+- **iPhone: a drag up or down only scrolls.** Pulling past the end or the top of a conversation went to the item below or above it in a tiled Space, and in a short conversation that happened on an ordinary scroll, even from the message box. To go to the item above or below, tap its icon in the header or pinch for the whole Space.
+- **iPhone: what you type is kept until you send it.** Text in an item's message box stays when you go back to the list, open another item or quit the app, as a draft in Messages does. The item's row says Draft, and its icon in the header has a pencil.
+- **iPhone: Copy on code blocks.** A command or code block in a reply has a copy button on its right; a tick shows it's copied.
+- **iPhone: a tap anywhere in the message box brings up the keyboard.** Before, only a tap on its line of text did.
+- **iPhone: no white strip under the message box.** The band under it, over the home indicator, is the box's own colour now.
+- **A Space can start from items in two folders.** Drop an item onto the edge of an item of another folder (two worktrees of one project, say) and they tile in a new Space, in the folder of the item you dropped it on, as two items of one folder already did. Rows in a Space that come from another folder name their folder ("Idle · beta").
+- **Settings › Tools › a tool › Terminal › Settle when it exits.** Exiting a session or terminal (`/exit`, `exit`, ⌃D) settles its item, as before; turn this off for a tool whose items should stay with Resume or Run again instead. It is on unless you turn it off.
+- **No × on tiles.** A tile's × only took the item out of the tiles, leaving it running, while ✓ beside it settles it: two ways to be done that meant different things. ✓ is the one now. To take an item out of the tiles, drag its tile bar onto its folder in the sidebar, or right-click it in the sidebar › Remove from Space.
+- **Settings › Tools: the − button works.** It took clicks only on its thin line, so most clicks missed it. It and the duplicate button take clicks on their whole square.
+- **⌃⌘\ and ⌃⌘⇧\ work on keyboards that type \ with ⌥.** On a German keyboard press ⌃⌘⌥⇧7 for Split Right and ⌃⌘⌥7 for Split Down (the keys that type \ and |); on Spanish ⌃⌘⌥º and ⌃⌘⌥1. Settings › Shortcuts no longer says ⌃⌘D.
+
 ## 0.1.29 — 2026-12-18 {#v0.1.29}
 
 - **iPhone: a reply no longer cuts the conversation short.** In 0.1.28, when a reply came in, the conversation could shrink to the newest message or two, so you couldn't scroll back up; going back and opening it again brought it back. The whole conversation now stays when replies come in.
