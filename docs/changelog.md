@@ -2,6 +2,11 @@
 
 What changed in each release of Noaam, newest first.
 
+## 0.1.32 — 2026-12-19 {#v0.1.32}
+
+- **The voice no longer opens by itself to read alerts.** The switch Settings › Voice › Alerts › "Also with no conversation open" is gone, along with what it did: when an item finished or needed you and no conversation was open, Noaam opened a paid voice connection just to say so, then closed it. Alerts are now said only during a conversation you started. If you had the switch on, there's nothing to do; it no longer has any effect.
+- **A Space with nothing left in it settles.** When the last open item in a Space is moved out, settled or removed, the Space settles too and leaves the sidebar with the rest of what's settled (Show Settled brings it back). It comes back when one of its items is resumed or an item is moved in. A Space you just made with New Space stays until you use it. A Space that was already empty settles the next time Noaam starts. Before, a Space emptied by dragging its items out stayed in the sidebar with "0 items".
+
 ## 0.1.31 — 2026-12-19 {#v0.1.31}
 
 - **iPhone: while text is selected, swiping doesn't switch items.** When the blue handles of a selection show (in a reply, your message, a terminal screen or the message box), a sideways drag moves the selection or does nothing; it never goes to another item. In 0.1.30, selecting in a reply or a screen still switched items. Tap anywhere outside the selection to end it, and swiping works again.
