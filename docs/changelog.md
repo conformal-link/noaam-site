@@ -2,6 +2,14 @@
 
 What changed in each release of Noaam, newest first.
 
+## 0.1.33 — 2026-12-19 {#v0.1.33}
+
+- **iPhone time counts in the journal.** With the journal on (Settings › Journal on the Mac), the iPhone app reports to the Mac it's paired with when it's in front, which item is on its screen, and when you tap, scroll or type, as the Mac records itself. These lines are marked as coming from the phone, so time on the iPhone counts toward time tracking and can be told apart from time at the Mac. Nothing is sent anywhere else, and with the journal off the Mac doesn't keep them. When the phone can't reach the Mac, it keeps them and sends them later with the times they happened. Update the iPhone app and the Mac app; older Macs ignore these lines.
+- **`noaam spans --from mac|phone` and `--by from`.** Count only the Mac or only the iPhone, or sum time per device: `noaam spans --ev item.focus --since today --gap 300 --by from`. `--gap` counts each device's time against its own input. With Settings › Overview › Teach your agents Noaam on, Noaam updates its skill at launch, so your agents learn this too.
+- **iPhone: the Space map is a glance.** The little map of a tiled Space that shows when you swipe to another item, or open one in a Space, now goes away after about a second instead of two: long enough to see where you landed, short enough not to sit over the item.
+- **iPhone: an agent's Screen at the phone's own size.** On the iPhone, an item's Screen tab used to show Claude Code, Codex or Agy laid out for the Mac's pane: rewrapped mid-phrase, or shrunk until it was hard to read. Now, while the phone shows the Screen and nobody is using that pane on the Mac (it's hidden, or the Mac has been untouched for a minute), the agent draws for the phone's screen. The pane on the Mac keeps its last picture, and your first touch on the Mac gives it its size back. Change when this happens in Settings › Phone › Terminal size on the phone (when this Mac is idle, the default; only when hidden here; or always the Mac's size). Per tool: Settings › Tools › a tool › Terminal › Phone-sized on the iPhone, on for Claude Code, Codex and Agy (tools saved before this release included) and off for shells, whose prompt can take a line with it when redrawn at a new width.
+- **iPhone: no empty band under the header.** Conversations and terminal screens now start right under the header; the room left by the status line removed in 0.1.31 is gone.
+
 ## 0.1.32 — 2026-12-19 {#v0.1.32}
 
 - **The voice no longer opens by itself to read alerts.** The switch Settings › Voice › Alerts › "Also with no conversation open" is gone, along with what it did: when an item finished or needed you and no conversation was open, Noaam opened a paid voice connection just to say so, then closed it. Alerts are now said only during a conversation you started. If you had the switch on, there's nothing to do; it no longer has any effect.
