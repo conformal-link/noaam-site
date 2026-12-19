@@ -2,6 +2,12 @@
 
 What changed in each release of Noaam, newest first.
 
+## 0.1.35 — 2026-12-19 {#v0.1.35}
+
+- **iPhone: the Screen scrolls again.** In 0.1.33 an item's Screen tab on the iPhone couldn't be scrolled at all. Now drag up or down on it to read back. In a shell you move through its history on the phone, up to its last 600 lines. Claude Code and Codex draw their whole screen and keep their history themselves, so for them the drag works like a mouse wheel over their pane on the Mac: they scroll back as they would there, and the pane on the Mac shows the same thing (Claude's "Jump to bottom", Codex's "Back to bottom", or a drag the other way brings it back). A flick keeps going, a tap stops it, and a sideways swipe still goes to the next item. Zoomed in on a screen at the Mac's size, a drag moves the picture first and scrolls once it reaches the top or bottom. Pagers that don't take the mouse (`less` without `--mouse`, `man`) don't scroll from the phone yet. Update both the iPhone app and the Mac app: an older Mac doesn't take the phone's scrolling, and agents then don't scroll.
+- **iPhone: no blank screenful at the top of a shell's history.** Opening a Screen used to push a screen of empty lines into its history; scrolling all the way up now ends at the oldest line.
+- **iPhone: a Screen that doesn't come up shows the text.** When the live screen doesn't come up within two seconds after a rotation or a change of size (not only the first time), the plain-text screen shows instead, and is read again while it waits.
+
 ## 0.1.34 — 2026-12-19 {#v0.1.34}
 
 - **`noaam start --space "<name>"` groups the sessions an agent starts.** An agent that starts several sessions (a review panel, one session per task) can put them all in one Space: the first `noaam start --space "Council · PR 14" …` makes a Space of that name in the session's folder, shown as a list under one sidebar row (not tiles), and every later start with the same name joins it. A Space's id works too. It replaces `--beside`, which can't be given with it. Starting sessions is allowed per tool in Settings › Tools › a tool › Remote control. With Settings › Overview › Teach your agents Noaam on, Noaam updates its skill at launch, so your agents learn this too.
