@@ -120,9 +120,8 @@ Profiles, naming, renaming and deleting a profile happen in the list itself.
 
 Noaam on iPhone shows the items, folders and Spaces of a Noaam on your
 Mac, what needs you first, and lets you answer from wherever you are. Get
-it [on the App Store](https://apps.apple.com/app/noaam/id6846743918). The [TestFlight beta](https://testflight.apple.com/join/c5WV6Duc) gets each build as
-soon as it's uploaded, before App Review; the App Store gets the reviewed
-releases a little later.
+it [on the App Store](https://apps.apple.com/app/noaam/id6846743918). To try new versions early, join the
+[TestFlight beta](https://testflight.apple.com/join/c5WV6Duc).
 
 **Pairing.** On the Mac, Settings › Phone › **Allow paired phones**, then
 **Pair a Phone…** shows a code; scan it with Noaam on the iPhone (`noaam
