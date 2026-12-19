@@ -2,6 +2,20 @@
 
 What changed in each release of Noaam, newest first.
 
+## 0.1.31 — 2026-12-19 {#v0.1.31}
+
+- **iPhone: while text is selected, swiping doesn't switch items.** When the blue handles of a selection show (in a reply, your message, a terminal screen or the message box), a sideways drag moves the selection or does nothing; it never goes to another item. In 0.1.30, selecting in a reply or a screen still switched items. Tap anywhere outside the selection to end it, and swiping works again.
+- **iPhone: swipe with the keyboard up.** 0.1.30 kept you in the item while the keyboard showed. Now a quick sideways swipe goes to the item beside it with the keyboard up too, unless text is selected or you're moving the cursor.
+- **iPhone: every item of a Space by swiping.** In a Space tiled in two directions, an item with no tile on its right was a dead end: the items below it couldn't be reached by swiping. Swiping now goes through the items in the order the header shows them.
+- **iPhone: what you send leaves the message box.** Sometimes the message showed in the conversation while its text stayed in the box. Two causes: an item opened from a notification or link while it was also open under Folders was shown twice, each with its own box, so the other one kept what you sent (both show the same text now); and the keyboard could put the text back just after the box was cleared, finishing a correction, prediction or dictation (what you just sent no longer comes back into the box).
+- **iPhone: drafts come back whole.** Quitting the app right after typing could bring the draft back cut short; drafts are saved as you type now.
+- **iPhone: a message that didn't go comes back to the box.** Sending clears the box at once; if the message then fails (the Mac refuses it, or there's no connection for a minute), its text goes back into the box, unless you've started typing something else, and the line under it says why, with Retry.
+- **iPhone: where you are in the Space.** As you open an item of a tiled Space or swipe to another, a small map of the Space shows a moment under the ⋯ button, its tile lit, as the Mac shows one after ⌃⌘ and an arrow.
+- **iPhone: no status line under the header.** The line with the item's status and folder under the item icons is gone; the icons' dots show each item's status.
+- **iPhone: a slanted swipe doesn't scroll.** A sideways swipe that went a little up or down also scrolled the conversation while the page moved; it holds still now.
+- **iPhone: a tap around the text in the message box puts the cursor at its end**, as in Messages; it went back to where it last was (iOS 18 and later).
+- **Shortcuts match as in any other Mac app** on every keyboard layout, as in 0.1.29: 0.1.30's remapping for other layouts is gone.
+
 ## 0.1.30 — 2026-12-19 {#v0.1.30}
 
 - **iPhone: selecting text no longer switches items.** In an item, a sideways drag went to the next item in its Space or folder even when you were selecting text or moving the cursor in the message box. Now, while the keyboard is up, a sideways drag stays in the item, as do a drag that starts in the message box and one after you hold your finger still (selecting). Hide the keyboard and swipe to go to the item beside it.
