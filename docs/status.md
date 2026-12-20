@@ -60,9 +60,34 @@ Where Noaam listens for a tool, and what it hears there means, is a
 - Shipped: `Noaam.app/Contents/Resources/status-presets/*.json` (Claude
   Code, Codex, a shell, an editor, generic).
 - Yours: `~/.config/noaam/status-presets/*.json`. A file here with the same
-  `id` as a shipped one replaces it. Settings › Tools › Status › **Edit
-  preset file** makes the copy and opens it; **More › New preset for this
-  tool** starts one for a tool with no preset.
+  `id` as a shipped one replaces it once you've changed something in it.
+  Settings › Tools › Status › **Edit preset file** makes the copy and opens
+  it; **More › New preset for this tool** starts one for a tool with no
+  preset. A copy still equal to a version Noaam shipped (only its `help`
+  line may differ) is one you never edited: the shipped preset stays in
+  effect, so a newer Noaam's fixes reach it, and Edit starts again from the
+  shipped one as it is now. Noaam knows every shipped version (the app's
+  `status-presets/shipped/`, written at build time from git history).
+
+**`fixes`** — in a shipped preset: values it once shipped that turned out
+broken, put right in your copy too, even one you edited. The rest of your
+copy stays yours, and so does any value you wrote yourself (it's never one
+of the broken ones). Settings › Tools › Status says what was fixed; Edit
+writes the fix into your file.
+```json
+"fixes": [
+  {"at": "status.adapters[claude.notify].rules",
+   "was": [[{"match": "waiting for your input", "emit": "ignore"},
+            {"match": "permission|needs your|approv", "emit": "needs-you"},
+            {"match": ".", "emit": "attention"}]],
+   "why": "A reply that mentioned a permission showed as a question with No and Yes."}
+]
+```
+`at` is a path into the preset (`name[id]` picks the element of a list
+with that `id`), `was` the broken values as shipped (`null`: missing, as
+for a source the preset lacked), `why` one sentence. The shipped value at
+`at` replaces a broken one. `scripts/preset-fixes.py` (in `scripts/test.sh`)
+checks them and lists preset changes on a branch that no fix covers.
 
 A tool uses the preset whose `commands` names the command it runs
 (`claude`, `codex`, `zsh`…), or the one picked by hand in Settings › Tools ›
@@ -134,15 +159,27 @@ while working, `✳ ` when idle.
 **`terminalProgress`** — the progress bar (OSC 9;4) some tools show in the
 title bar or tab: shown means working; removed means a turn ended. No
 fields: `{"id": "mytool.progress", "kind": "terminalProgress"}`.
+A tool that uses the bar for something else says what each bar state means
+in `states` (0 removed, 1 set, 2 error, 3 indeterminate, 4 paused); states
+it leaves out mean nothing. Agy shows a paused bar only while a permission
+prompt is open, and removes it once you answer:
+```json
+{"id": "agy.progress", "kind": "terminalProgress", "states": {"4": "needs-you", "0": "answered"}}
+```
 
 **`terminalNotify`** — rules over the text of desktop notifications the
 tool sends through the terminal (OSC 9, 777, 99).
 ```json
 {"id": "mytool.notify", "kind": "terminalNotify", "rules": [
-  {"match": "permission|approve", "emit": "needs-you"},
+  {"match": "^MyTool needs your permission", "emit": "needs-you"},
   {"match": ".", "emit": "attention"}
 ]}
 ```
+Anchor a needs-you rule to the tool's own wording (`^…`). Claude Code and
+Codex also send their whole reply as a notification when a turn ends, so a
+loose pattern (`permission|approve`) marks any reply that mentions a
+permission as a question, and the phone offers No and Yes for a prompt
+that isn't there.
 
 **`terminalBell`** — `{"id": "…", "kind": "terminalBell", "emit": "attention"}`
 (or `needs-you`, `ignore`).
@@ -177,7 +214,10 @@ so the hook is set up without touching the tool's own config.
  "skip": {"input.0": "Generate a title.*"}}
 ```
 `states` keys are event names, or `event:subtype`. Events naming a session
-other than the item's are ignored. `turn` (optional) is where the payload
+other than the item's are ignored. An item started here that doesn't know
+its session yet learns it from the first event, except a skipped one: a
+tool may run side requests in threads of its own (Codex names each new
+thread in a throwaway one), and `skip` is how a preset tells them apart. `turn` (optional) is where the payload
 names its turn or message: the journal keeps that id, never the payload's
 text, so a reader finds the turn in the tool's own transcript.
 
