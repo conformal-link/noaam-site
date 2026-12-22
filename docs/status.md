@@ -364,7 +364,10 @@ switched off.
 - **read**: where the transcript keeps the agent's replies: lines whose
   `match` paths have those values; the text at `text`. Paths are dotted;
   `name[]` walks an array, `name{}` takes a dictionary's keys; JSON's
-  true and false match `"true"` and `"false"`. Without `read` (a tool whose conversations
+  true and false match `"true"` and `"false"`. `also` lists other
+  `match` and `text` pairs that are replies too (Claude Code's updates
+  between tool calls, kept as `thinking`); `progress` takes `also` with
+  `match` and `texts`. Without `read` (a tool whose conversations
   aren't text Noaam can read), `noaam read` and `--wait` take the latest
   reply from Noaam's terminal: the screen's text (no escape codes) after
   the echo of the message Noaam sent, up to the input box (the first rule
