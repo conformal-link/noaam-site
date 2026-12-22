@@ -4,7 +4,7 @@ date: 2026-11-08 10:00:00 +0100
 title: How many hours my side project really gets
 seo_title: "How many hours my side project really gets, from an automatic journal on macOS"
 description: "A day job, a Mac app in the evenings, and two Noaam profiles that keep them apart. On Sunday he asked his Claude Code agent how much time the app really got."
-lede: Lukas told friends his app got fifteen hours a week. He'd never timed it, and on a Sunday morning he checked.
+lede: Lukas told friends his app got fifteen hours a week. He'd never timed it, and one Sunday he checked.
 keywords: ["side project time tracking", "automatic time tracking", "developer journal", "Claude Code", "macOS", "Noaam profiles", "Noaam"]
 image: /assets/blog/lukas-profiles.webp
 ---
@@ -30,10 +30,9 @@ web pages, so the on-call dashboard's login only exists in *work*.
   <figcaption>Settings › Profiles. He opens <em>work</em> at 8:45 and quits it when the work day ends.</figcaption>
 </figure>
 
-Each profile also keeps its own journal. That's what made his question
-answerable without any setup: he never started or stopped a timer, and
-the *personal* journal had been recording every evening anyway. Which
-item he was looking at, when he was typing, which app was in front. None
+Each profile also keeps its own journal, and *personal* had been recording
+every evening. It
+already knew which session he had open and when he'd been at the keyboard. None
 of the day job is in it.
 
 ## The number he'd been quoting
@@ -43,7 +42,7 @@ a plan built on it: streaks and reminders were done, and for 1.0 he
 wanted a widget and iCloud sync, out before Christmas. His own estimates
 were twenty hours for the widget and thirty for sync.
 
-On Sunday morning, in a Claude Code session in the `tally` folder, he
+On Sunday, in a Claude Code session in the `tally` folder, he
 asked:
 
 > How much time did Tally actually get this week? Count my time in Noaam
@@ -60,8 +59,8 @@ asked:
 Six and a half hours: four and a quarter in Noaam, the rest in Xcode.
 Seven and a half if he counts the landing page. By day it was an hour
 and forty minutes on Monday, an hour and a quarter on Tuesday, two on Wednesday, under an hour
-on Thursday, nothing for the app on Friday and nothing at all on
-Saturday. Most of it happened between nine and eleven at night.
+on Thursday, nothing for the app on Friday, nothing at all on
+Saturday, and an hour and ten minutes so far on Sunday. Most of it happened between nine and eleven at night.
 
 The agent was clear about what it couldn't prove. Window titles weren't
 being recorded, so it couldn't tell which project Xcode had open. It

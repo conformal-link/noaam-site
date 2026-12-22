@@ -3,8 +3,8 @@ layout: post
 date: 2026-12-13 18:00:00 +0100
 title: Answering Claude from the side of a football pitch
 seo_title: "Answering Claude Code from an iPhone, on the side of a football pitch"
-description: "Noaam's iPhone app, in beta, puts your coding agents on your phone. Ana answers Claude Code's questions between corner kicks, and one Claude Code session runs two other agents for her."
-lede: Ana's agents used to spend Saturday mornings waiting for her. Now they wait about a minute.
+description: "Ana answers Claude Code's questions on her iPhone during her son's football match, while one Claude Code session runs two other agents for her."
+lede: Ana's agents used to spend Saturday mornings waiting for an answer. Now she gives it from her phone, next to the pitch.
 keywords: ["Claude Code on iPhone", "Claude Code mobile", "remote control coding agents", "multi-agent", "AI coding agents", "Codex", "Agy", "iPhone app", "Noaam"]
 image: /assets/shots/phone-inbox.webp
 ---
@@ -15,7 +15,7 @@ static blog generator she maintains, and `tidepool`, the tide and surf
 forecast her surf club uses. Her son plays football from nine to twelve,
 and she spends most of that time on the side of the pitch.
 
-## The questions were the problem
+## Agents that stop to ask
 
 She starts agents before she leaves the house. For a while that worked
 badly. Claude Code is good at asking before it guesses: which RSS
@@ -30,7 +30,7 @@ picking option two was harder than it sounds.
 
 ## How it's set up
 
-Noaam on the Mac has a new page, **Settings › Phone**. She turned on
+On the Mac, in **Settings › Phone**, she turned on
 **Allow paired phones**, pressed **Pair a Phone…** and scanned the code
 with Noaam on her iPhone. At home the phone finds the Mac on the Wi-Fi by
 itself. At the pitch it goes through Tailscale, which she already had on
@@ -121,7 +121,7 @@ now runs on its own.
 
 The phone came with a redesign of the Mac app, and a few other things:
 
-- **A calmer window.** Navy in dark mode, ivory in light. Every row says
+- **New colours.** Navy in dark mode, ivory in light. Every row says
   its status in words, coral for what needs you, blue for working and amber
   for what's to read.
 - **No more dialogs.** Rename, New Space, Remove and quitting with a busy
@@ -138,6 +138,6 @@ The phone came with a redesign of the Mac app, and a few other things:
 - **0.1.3** makes VS Code on the phone load faster: about 16 MB the first
   time instead of 38, kept on the phone after that.
 
-The iPhone app is in beta: [join it on TestFlight](https://testflight.apple.com/join/c5WV6Duc). The Mac app
+The iPhone app is [on the App Store](https://apps.apple.com/app/noaam/id6846743918). The Mac app
 is [free to download](/download); the [changelog](/docs/changelog.html) has
 every change.

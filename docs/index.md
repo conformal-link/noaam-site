@@ -1,17 +1,13 @@
 # Guide
 
-Noaam keeps track of the coding agents, editors, terminals and pages you
-already use, filed under the repository, worktree or folder they belong to.
-A Claude Code session stays a Claude Code session and VS Code stays VS
-Code. Noaam keeps a pointer and brings the right one up. Its
-journal remembers what you worked on, for you and your agents to ask later.
-[Noaam on iPhone](#noaam-on-iphone) takes what needs you along when you
-leave the desk, and [your agents can run other agents](#agents-running-agents).
+Noaam lists your coding agents, editors, terminals and browser pages under
+the repository, worktree or folder they belong to, and opens the right one
+when you click it. It also keeps a journal of what you worked on, which you
+and your agents can query.
 
-Free for macOS 14 or later (Apple silicon). The iPhone app is
+It's free and needs macOS 14 or later on Apple silicon:
+[download the latest version](/download). The iPhone app is
 [on the App Store](https://apps.apple.com/app/noaam/id6846743918).
-[Download the latest release](/download).
-
 
 1. [Get started](#get-started)
 2. [See what needs you](#see-what-needs-you)
@@ -20,11 +16,11 @@ Free for macOS 14 or later (Apple silicon). The iPhone app is
 5. [Organize your work](#organize-your-work)
 6. [Know what you did](#the-journal)
 7. [Talk to it](#voice)
-8. [Reference](#reference)
+8. [Let it use other apps](#app-control)
+9. [Settings and shortcuts](#reference)
+{: .contents}
 
 ## Get started
-
-Install it, and the few words the rest of the Guide uses.
 
 ### Installing
 
@@ -37,21 +33,19 @@ those folders, only in the chosen repositories, or everywhere), which
 tools you use and whether to keep a [journal](#the-journal). The tools found
 on your Mac start ticked. Nothing is scanned or started until you finish.
 
-### The primitives
+### Words this guide uses
 
 | | |
 |---|---|
-| **Folder** | A real directory that matters, nested as on disk. Its kind is *Repository* (main checkout of a repository you show), *Worktree* (one of its linked worktrees) or *Directory* (anything else holding items). |
-| **Item** | One thing you work on inside a Folder: a Claude Code or Codex session, a VS Code workspace, a shell, a page. The real thing stays where its tool keeps it; Noaam keeps a pointer. |
+| **Folder** | A real directory, nested as on disk. Its kind is *Repository* (main checkout of a repository you show), *Worktree* (one of its linked worktrees) or *Directory* (anything else holding items). |
+| **Item** | One thing you work on inside a Folder: a Claude Code or Codex session, a VS Code workspace, a shell, a page. The session or file stays where its tool keeps it; Noaam only remembers where that is. |
 | **Tool** | A kind of Item: Claude Code, Codex, Agy, opencode, Pi, VS Code, Neovim, Ghostty, TextEdit, your browsers. Each says what its Items point to, how they can be shown and how existing ones are found. |
 | **Presentation** | How an Item is shown: an embedded terminal, an embedded web view, the tool's own app, or docked beside Noaam. |
-| **Discovery** | How a tool's existing Items are found, so the sidebar is complete without importing anything. |
+| **Discovery** | How Noaam finds the Items a tool already has, so you don't import anything. |
 | **Space** | A named group of related Items in a Folder, like a tab group: a session, its browser page, its editor. Shown as a list or as tiles side by side. |
 | **Settled** | Hidden from the sidebar. Nothing is deleted. |
 
 ## See what needs you
-
-What the sidebar shows, how Noaam knows a tool's status, and how it asks you things.
 
 ### The sidebar
 
@@ -118,9 +112,8 @@ Profiles, naming, renaming and deleting a profile happen in the list itself.
 ## Answer from your phone {#noaam-on-iphone}
 
 
-Noaam on iPhone shows the items, folders and Spaces of a Noaam on your
-Mac, what needs you first, and lets you answer from wherever you are. Get
-it [on the App Store](https://apps.apple.com/app/noaam/id6846743918). To try new versions early, join the
+The iPhone app shows the items, folders and Spaces from Noaam on your Mac,
+with what needs you at the top, and lets you answer from the phone. Get it [on the App Store](https://apps.apple.com/app/noaam/id6846743918). To try new versions early, join the
 [TestFlight beta](https://testflight.apple.com/join/c5WV6Duc).
 
 **Pairing.** On the Mac, Settings › Phone › **Allow paired phones**, then
@@ -235,13 +228,17 @@ models, so a new one works the day it comes out. To allow only some, add
 `"variables": {"model": {"values": ["opus", "sonnet"]}}` to the tool in
 `config.json`.
 
-Settings › Journal › **Install Skill** puts the skill that teaches agents
-these commands in `~/.claude/skills`, `~/.codex/skills` and
-`~/.agents/skills`, and Noaam updates those copies when it updates.
+To start several sessions as one group, give each `noaam start` the same
+`--space "<name>"`. The first makes the Space and the others join it. It
+can't be combined with `--beside`.
+
+**Teach your agents Noaam** in Settings › Overview puts the skill that
+explains these commands where Claude Code, Codex and Agy read their skills,
+and the `noaam` command in `~/.local/bin`. Noaam keeps both up to date. For
+another agent, set its folder in Settings › Tools › *the tool* › What it is
+› Skills folder.
 
 ## Organize your work
-
-Items, Spaces and profiles.
 
 ### Items
 
@@ -355,8 +352,8 @@ Settings › Profiles or App menu › Profile.
 ## Know what you did {#the-journal}
 
 
-Each profile keeps a journal: a file per day of what happened, so you and
-your agents can ask later what you worked on and for how long. It records:
+Each profile keeps a journal, one file per day, so you and your agents can
+look up what you worked on and for how long. It records:
 
 - which Items were shown and focused, and when
 - the app in front, and optionally its window's title (a page or a
@@ -379,8 +376,9 @@ compressed. Settings › Journal turns it off, sets how long it's kept
 #### Asking it
 
 The `noaam` command reads the journal, even with Noaam closed, and asks the
-running Noaam about its Items. Settings › Journal › Install links it as
-`~/.local/bin/noaam`; it's also on the path of Noaam's own terminals.
+running Noaam about its Items. It's on the path of Noaam's own terminals.
+Settings › Overview › **Teach your agents Noaam** also puts it in
+`~/.local/bin`, for your other terminals.
 
 ```
 noaam spans --ev item.focus --since monday --by repo --gap 300
@@ -390,9 +388,8 @@ sums the time each repository had focus this week, counting only time
 within five minutes of input. `noaam --help` lists every command, and
 `noaam events` explains every journal line.
 
-You rarely need to type it yourself. **Teach an Agent** (Settings ›
-Journal) opens a session of your coding agent that installs Noaam's skill.
-From then on, ask it in plain words: *"make me a timesheet of my hours
+You rarely need to type it yourself. With **Teach your agents Noaam** on,
+your agents know how to use it, so ask them in plain words: *"make me a timesheet of my hours
 this week, by project"*, *"what did I do yesterday?"*, *"write my standup"*.
 
 ## Talk to it {#voice}
@@ -430,9 +427,9 @@ While it works:
 - What you say while the agent is busy goes in right away.
 - If you were halfway through typing in the session, Noaam sets your draft
   aside (Claude Code's ⌃S stash) and puts it back after.
-- Settings › Voice › Alerts: the voice tells you when another item needs
-  you or finishes, with what it asked or said, also when no conversation is
-  open if you like.
+- With Settings › Voice › Alerts on, the voice tells you during a
+  conversation when another item needs you or finishes, and what it asked
+  or said. It says nothing when no conversation is open.
 
 Answering prompts and sending to items other than the assistant need
 Settings › Tools › *the tool* › Remote control, where each command is off
@@ -464,7 +461,25 @@ Limits: the session must run in Noaam's own terminal, not a docked
 window; only one profile gets ⌃⌥Space at a time; and Gemini Live is less
 tested than OpenAI Live.
 
-## Reference
+## Let it use other apps {#app-control}
+
+App control does what you say in whatever app is in front. Turn it on in
+Settings › App control, press ⌃Space and say something like "open Chrome,
+search for flights to Dubai, scroll down". It does each part as soon as
+you've said it, with a cursor of its own, so yours stays where it is.
+
+- Moving your mouse pauses it. Stop, or Esc twice, ends it.
+- Before it presses Send, Delete or Buy it waits three seconds, so you can
+  stop it.
+- Click your words at the top of the screen to type instead.
+- What it can't do goes to your voice assistant's session.
+
+It needs the OpenAI key from Settings › Voice and the Accessibility
+permission. OpenAI gets what you say and the text and buttons of the window
+it's working in, and bills your key. Settings › App control has a daily
+spending cap.
+
+## Settings and shortcuts {#reference}
 
 ### Settings
 
@@ -474,7 +489,7 @@ readable and hand-editable.
 | Page | What it holds |
 |---|---|
 | Profiles | every profile, Switch, Duplicate, Rename, Delete, New profile |
-| Overview | how Noaam works, the scan interval, every source a scan uses and what it found last time, which found items to keep |
+| Overview | Teach your agents Noaam, the scan interval, every source a scan uses and what it found last time, which found items to keep |
 | Repositories | where to look for repositories, and which ones show |
 | Sidebar | per folder kind its icon and when it stays visible, pinned folders, order, sidebar mode |
 | Tools | add ready-made tools from **+** (Claude Code, Codex, Agy, opencode, Pi, VS Code, Neovim, Terminal, TextEdit, browsers) or define your own: commands, how existing items are found, how they open, status, remote control, when hidden, keep terminal history, ask before quitting, whether items can move to another folder, icon |
@@ -484,7 +499,9 @@ readable and hand-editable.
 | Storage | every path, what it holds and its size on disk, Check storage |
 | Phone | let paired phones in, Pair a Phone…, the paired phones with New Code and Unpair, whether Tailscale is connected |
 | Voice | Talk to Noaam, the provider, its voice and API key, which item to talk to, spoken alerts, talking from paired phones |
-| Journal | keep a journal, how long, window titles, input sampling, the `noaam` command, Install Skill and Teach an Agent |
+| App control | the switch, what it needs, and a daily spending cap |
+| Remote machines | run agents and shells on another machine; early, and the `noaam-server` it needs can't be downloaded yet |
+| Journal | keep a journal, how long, window titles, input sampling |
 | Updates | Automatic, Notify only or Off, and Check Now; the same for every profile |
 
 Noaam checks for updates once a day. With Automatic it downloads them in
@@ -523,6 +540,7 @@ own shortcuts.
 | ⌃⌘O | Overview: every item in the shown item's Space (or its folder) as a card with a live look at its screen or page; type to narrow, arrows and Return to open, Escape to leave |
 | ⌃⌘S | sidebar always shown or auto-hide |
 | ⌃⌥Space | start or stop talking to Noaam |
+| ⌃Space | start or stop App control, when it's on |
 | ⌘, | Settings |
 | ⌘+, ⌘-, ⌘0 | zoom the terminal font or the page |
 | ⌘F, ⌘G | find in the terminal or page |

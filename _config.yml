@@ -1,6 +1,6 @@
 title: Noaam
 url: "https://noaam.dev"
-description: "Not Another Agent Manager. Your tools are fine; Noaam keeps track of them."
+description: "Noaam is a Mac app that keeps your coding agents, editors, terminals and pages in one sidebar, sorted by repo and worktree."
 markdown: kramdown
 kramdown:
   input: GFM

@@ -2,11 +2,10 @@
 
 # Noaam
 
-**Not Another Agent Manager.** Tired of agent managers? Me too. Noaam doesn't
-replace your tools or wrap your agents. It keeps track of the coding agents,
-editors, terminals and pages you already use, filed under the repo, worktree
-or folder they belong to, and remembers what you worked on: ask your agent
-for a timesheet, a standup or where you were yesterday.
+**Not Another Agent Manager.** Noaam is a Mac app that keeps your coding
+agents, editors, terminals and browser pages in one sidebar, sorted by repo
+and worktree. It shows which agent is waiting for you, and keeps a journal
+you can turn into a timesheet or a standup.
 
 Free for macOS 14 or later (Apple silicon).
 

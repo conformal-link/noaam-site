@@ -4,7 +4,7 @@ date: 2026-11-08 12:00:00 +0100
 title: Billing three clients when the agents work at the same time
 seo_title: "Time tracking for freelancers whose AI agents work while they're on a call"
 description: "A freelancer's Friday timesheet, built from Noaam's journal in ten minutes, with her hours and her Claude Code agents' hours in separate columns, per client, ready for Friday's invoices."
-lede: Marta runs agents for two clients while she's on a call for the third. One timer can't follow that, so she stopped using one.
+lede: Marta's agents work for two clients while she's on a call with a third. She used to run a timer per client, and now she asks for a timesheet on Friday.
 keywords: ["time tracking for developers", "freelancer timesheet", "AI coding agents", "Claude Code", "automatic time tracking", "Harvest", "macOS", "Noaam"]
 image: /assets/blog/marta-journal-settings.webp
 ---
@@ -47,12 +47,11 @@ anything.
 
 <figure>
   <a href="{{ '/assets/blog/marta-journal-settings.webp' | relative_url }}"><img src="{{ '/assets/blog/marta-journal-settings.webp' | relative_url }}" width="1920" height="630" alt="Noaam's Journal settings: Keep a journal on, kept forever, window titles of other apps on, input seen within 10 seconds." loading="lazy"></a>
-  <figcaption>Settings › Journal. Below this, Teach an Agent sets up a session that knows how to read it.</figcaption>
+  <figcaption>Settings › Journal.</figcaption>
 </figure>
 
-Once, from Settings › Journal, she pressed **Teach an Agent**. That opened
-a Claude Code session which installed Noaam's skill, so any session she
-starts afterwards knows how to read the journal. She keeps one session
+She turned on **Teach your agents Noaam** in Settings › Overview, so every
+session she starts knows how to read the journal. She keeps one session
 at the top of the `Clients` folder for questions like this.
 
 ## Friday, 16:30
@@ -91,7 +90,7 @@ been recorded that week, so the journal had no meeting name to go on.
 It was Quill's export call. She told it so:
 
 <figure>
-  <a href="{{ '/assets/blog/marta-harvest.webp' | relative_url }}"><img src="{{ '/assets/blog/marta-harvest.webp' | relative_url }}" width="1667" height="578" alt="Her correction, and the agent's reply: the same timesheet rounded to quarter hours with the Zoom call added to Quill." loading="lazy"></a>
+  <a href="{{ '/assets/blog/marta-harvest.webp' | relative_url }}"><img src="{{ '/assets/blog/marta-harvest.webp' | relative_url }}" width="1667" height="578" data-css-width="833" style="max-width:833px;margin-inline:auto" alt="Her correction, and the agent's reply: the same timesheet rounded to quarter hours with the Zoom call added to Quill." loading="lazy"></a>
   <figcaption>The version that goes into Harvest.</figcaption>
 </figure>
 

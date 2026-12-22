@@ -27,7 +27,7 @@ import sys
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 # The widest a content image is shown, in CSS pixels, per page kind.
-WIDE = {"index.html": 888, "_posts": 700, "docs": 760, "blog": 700}
+WIDE = {"index.html": 1160, "_posts": 950, "docs": 760, "blog": 950}
 IMAGE = {".png", ".webp", ".jpg", ".jpeg", ".gif"}
 
 

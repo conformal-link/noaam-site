@@ -1,7 +1,7 @@
 # Privacy
 
-Noaam collects nothing about you. There are no accounts, no analytics, no
-tracking and no Noaam servers holding your data.
+The Noaam apps have no accounts, no analytics and no tracking, and we don't
+run servers that hold your data.
 
 ## Noaam for Mac
 
@@ -21,10 +21,14 @@ Noaam connects to the internet only to:
   Google), with your own API key, under that provider's terms. When you talk
   from the iPhone, the phone sends your voice to your Mac over its encrypted
   link, and the Mac passes it on; the key stays on the Mac.
+- **run App control**, if you turn it on: what you say, and the text and
+  buttons of the window it's working in, go from your Mac to OpenAI with your
+  own API key. It's off until you turn it on in Settings › App control.
 
 The agents and tools Noaam opens (Claude Code, Codex, VS Code, browsers) are
 separate programs with their own privacy terms. Noaam doesn't send their
-content anywhere.
+content anywhere, except to OpenAI or Google when you use the voice or App
+control on them.
 
 ## Noaam for iPhone
 
@@ -37,10 +41,14 @@ It asks for:
 
 - **the camera**, only to scan the pairing code your Mac shows;
 - **the local network**, to reach your Mac;
-- **Face ID**, if you turn it on, so nobody else can drive your Mac from the
+- **Face ID**, unless you turn it off in the app, so nobody else can drive your Mac from the
   phone.
+
+## This website
+
+noaam.dev uses Cloudflare Web Analytics to count visits, and counts
+downloads together with the site or campaign that led to them.
 
 ## Contact
 
-Questions: open an issue at
-[github.com/conformal-link/noaam-site](https://github.com/conformal-link/noaam-site/issues).
+Questions: [start a discussion](https://github.com/conformal-link/noaam-site/discussions).

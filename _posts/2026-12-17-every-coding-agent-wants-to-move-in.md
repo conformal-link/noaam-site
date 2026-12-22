@@ -3,68 +3,63 @@ layout: post
 date: 2026-12-17 16:00:00 +0100
 title: Every coding agent wants to move in
 seo_title: "Every coding agent wants to move in: Claude Code, Codex and Agy side by side on Mac and iPhone"
-description: "AI coding tools keep shipping their own terminal, editor and chat box. Noaam 0.1 runs Claude Code, Codex and Agy in your own terminal, side by side with your editor, filed by repo and worktree, on your Mac and your iPhone."
-lede: Each one shows up with its own terminal, its own editor and a chat box, and asks you to work inside it. We kept our tools and built the part that was missing.
+description: "Noaam 0.1 runs Claude Code, Codex and Agy in your own terminal, side by side with your editor, filed by repo and worktree, on your Mac and your iPhone."
+lede: New AI coding tools bring their own terminal, editor and chat box and ask you to work in there. We wanted to keep ours, so we built Noaam to keep track of them.
 keywords: ["Claude Code", "Codex", "Agy", "AI coding agents", "agentic coding", "multi-agent orchestration", "parallel coding agents", "git worktrees", "terminal", "Claude Code on iPhone", "agent manager", "macOS", "Noaam"]
 image: /assets/blog/rw-loop.webp
 ---
 
-Open a new AI coding tool and count what comes in the box. A terminal. An
-editor, often a fork of one you already use. A diff viewer, a browser pane,
-a task board, and a chat window on top of all of it. Each piece is a fair
-attempt at something you already own, and the whole thing would like to be
-the app you spend your day in.
+Most new AI coding tools come with a terminal, an editor (often a fork of
+the one you already use), a diff viewer, a browser pane, a task board and a
+chat window. They want to be the app you spend your day in.
 
-We've tried a lot of them. A week in, we're always back in our own
-terminal and our own editor, the ones we've spent years setting up, and the
-new tool has become one more window to keep track of.
+We've tried a lot of them. After a week we're back in our own terminal and
+editor, which we've spent years setting up, and the new tool is one more
+window to keep track of.
 
-## Three ways to move in
+## What we tried
 
-**The AI IDE.** Fork an editor, glue a chat panel to it, call it a
-workflow. It's a decent editor right up until you want an agent it doesn't
-ship with.
+**AI editors.** Fork an editor, glue a chat panel to it, call it a workflow. It's
+a decent editor right up until you want an agent it doesn't ship with.
 
-**The wrapper.** A web UI that runs your coding CLI behind the curtain and
-redraws its chat in a window of its own. Every new feature of the CLI
-reaches you whenever the wrapper gets around to supporting it.
+**Web UIs around a CLI.** They run your coding CLI in the background and
+redraw its chat in their own window. When the CLI gets a new feature, you
+wait for the wrapper to support it.
 
-**The vendor remote.** Your agent's maker lets you check on it from your
-phone. That's great until your work is split across Claude Code, Codex and
-Agy, and finding the one that's waiting for you takes three apps.
+**The vendor's own phone app.** It shows that vendor's agent. If you use
+Claude Code, Codex and Agy, you check three apps to find the one that's
+waiting for you.
 
-## What was actually broken
+## What we needed
 
-The tools were fine. Claude Code is good, Codex is good, Agy is good. VS
-Code, Neovim and Ghostty are good. What broke was keeping track of them.
+We like Claude Code, Codex and Agy, and we like VS Code, Neovim and
+Ghostty. We just couldn't keep track of them all.
 
 By lunch a repo has sessions from two or three agents, a worktree with a
 review running in it, an editor, a terminal tailing logs and a handful of
 browser tabs. Nothing on the Mac knows which of them belong together, or
-which one has been sitting on a permission prompt for twenty minutes.
+that one has been sitting on a permission prompt for twenty minutes.
 
-Noaam is that missing layer, and it stays out of the rest. Your agents run
-in their own CLIs, on your Mac, on your own subscriptions. There's no
-account and no telemetry, and everything Noaam knows sits in small JSON
-files in `~/.config/noaam`. Delete it and your sessions, worktrees and
-files are exactly where they were.
+Noaam keeps track of that. Your agents still run in their own CLIs, on your
+Mac and on your own subscriptions. You don't need an account, there's no
+telemetry, and what Noaam knows is in small JSON files in `~/.config/noaam`.
+If you delete it, your sessions, worktrees and files are where they were.
 
 ## What's in 0.1
 
-We shipped Noaam 0.1 over the last few days, twenty-eight releases of it
-between 0.1.0 and 0.1.27. Here's what came out of it.
+We shipped twenty-eight releases of Noaam 0.1 over the last few days, from
+0.1.0 to 0.1.27. 
 
-### Everything side by side, live
+### Everything side by side
 
 Every agent session, terminal, editor and web page is filed under the
 folder, repository or worktree it belongs to. Put the ones that go
 together in a Space and they sit side by side as tiles: Claude Code on the
-left, the page it's building on the right, VS Code below. Each tile is the
-real tool, running.
+left, the page it's building on the right, VS Code below.
 
 <figure>
   <a href="{{ '/assets/shots/hero.webp' | relative_url }}"><img src="{{ '/assets/shots/hero.webp' | relative_url }}" width="2400" height="1572" alt="Noaam on the Mac: a Space with Claude Code adding a tooltip to Tidepool's tide chart, the live page and VS Code." loading="lazy"></a>
-  <figcaption>One task, one Space. Every tile is the real app.</figcaption>
+  <figcaption>A Space for one task, with Claude Code, the page and VS Code.</figcaption>
 </figure>
 
 <kbd>⌃⌘\</kbd> splits right and <kbd>⌃⌘⇧\</kbd> splits down, with a new
@@ -96,12 +91,11 @@ remembers it so the item resumes it next time. Pipes, redirects and
 everything else run in the terminal as usual. It works in zsh, and each
 tool has its switch under Settings › Tools › Take over a terminal.
 
-### Agents from different vendors, running each other
+### Agents that run agents from other vendors
 
-Multi-agent, as the vendors sell it, means more copies of their own agent.
-In Noaam, any agent in a Noaam terminal can start other agents next to it,
-send them work and wait for their answer through the `noaam` command, and
-it doesn't care who made them.
+Any agent in a Noaam terminal can start other agents next to it,
+send them work and wait for their answer through the `noaam` command,
+whoever made them.
 
 We gave Agy, Google's Antigravity CLI, one sentence: read the design doc
 and run a build-and-review loop, Claude Code on Opus builds it, Codex
@@ -109,7 +103,7 @@ reviews the diff, three rounds at most. Agy opened Opus in a tile beside
 itself, handed it the design and waited. Eight minutes later Opus was done,
 and Agy opened Codex below it. Codex approved the diff in round one, Agy
 ran the tests itself, 36 of 36 passing, and told us what changed in each
-file. Nobody touched the mouse.
+file.
 
 <figure>
   <a href="{{ '/assets/blog/rw-loop.webp' | relative_url }}"><img src="{{ '/assets/blog/rw-loop.webp' | relative_url }}" width="2400" height="1350" alt="Three tiles: Agy top left with its summary of the loop, Claude Code on Opus on the right with what it built, Codex below Agy with its review and verdict." loading="lazy"></a>
@@ -151,9 +145,9 @@ Noaam starts it on the Mac and delivers the message once it's ready.
 The phone talks straight to Noaam on your Mac, over your Wi-Fi at home and
 over Tailscale when you're out, encrypted, with its own key. Answering,
 sending and starting are each off until you allow them on the Mac. The
-iPhone app is in beta: [join it on TestFlight](https://testflight.apple.com/join/c5WV6Duc).
+iPhone app is [on the App Store](https://apps.apple.com/app/noaam/id6846743918).
 
-### Talk to all of them
+### Voice
 
 Press <kbd>⌃⌥Space</kbd> and you're talking to one of your Claude Code or
 Codex sessions, and that session can reach all the others. "What are my

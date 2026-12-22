@@ -1,4 +1,6 @@
-# Noaam on iPhone
+# Set up Noaam on your iPhone
+
+Get the app [on the App Store](https://apps.apple.com/app/noaam/id6846743918), then pair it with your Mac.
 
 ## Pair
 
@@ -10,8 +12,8 @@ Each Noaam profile pairs on its own.
 ## Away from home
 
 At home the phone finds the Mac on your Wi‑Fi. Anywhere else it reaches the
-Mac through [Tailscale](https://tailscale.com), a free private network
-between your own devices.
+Mac through [Tailscale](https://tailscale.com), which connects your own
+devices over a private network.
 
 1. **Mac:** install [Tailscale](https://tailscale.com/download/mac) and sign
    in. Settings › Phone shows **Away from home** green once it's connected.
