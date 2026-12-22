@@ -413,6 +413,60 @@ switched off.
   ]
   ```
 
+## Sync: a tool's files on remote machines
+
+```json
+"sync": {
+  "roots": [
+    {"id": "projects", "from": "{claudeHome}/projects", "to": "{claudeHome}/projects",
+     "include": ["*/*.jsonl", "*/*/**"], "exclude": ["*/memory/**"], "history": ["**/*.jsonl"]}
+  ]
+}
+```
+
+Which of the tool's files on a paired machine belong on this Mac, and where
+they go. `from` is a folder on the remote machine and `to` one on this Mac;
+`{claudeHome}` is the tool's `CLAUDE_CONFIG_DIR` on each machine (on the
+remote one, as `noaam host tool <id> <tool> --env` names it), else `~/.claude`
+there; `{codexHome}` likewise, and `{home}`. Patterns are relative to `from`,
+`/` between folders: `*` and `?` within one name, `**` any number of folders.
+A file is taken when an `include` matches and no `exclude` does; the first
+root that takes it decides. `history` files only grow (a transcript): a copy
+is appended to, never replaced. A remote session's transcript is named by
+where it lands here, so the record shows the Mac's path (`noaam items`'
+`transcript`) and the remote one (`hostTranscript`), and this Mac's own scan
+does not take that copy for a local session. Noaam copies the files as they
+grow (#59) over a second connection to each paired machine; a file already
+on this Mac that the sync didn't write is never changed (Settings › Remote
+machines reports it; `noaam host adopt <id>` takes over one that is the
+start of the host's), and every file the manifest names is left out of this
+Mac's own scan. A file that isn't a `history` and is replaced or rewritten
+on the host is copied whole beside its copy, then renamed over it.
+The shipped Claude Code preset has one root, its projects folder without the
+memory files. A tool's own `sync` in `config.json` replaces the preset's
+(Settings › Tools › the tool › Remote machines).
+
+## Status on remote machines
+
+A paired machine's terminals write their status lines on the machine,
+into its server's inbox: the recorder's title, progress, notification,
+bell and job reports by the same rules as on this Mac (the item's
+`terminalTitle`, `terminalProgress`, `terminalNotify`, `terminalBell` and
+`foregroundJob` adapters travel with its launch), and `noaam-status` lines.
+Noaam reads them from there over the machine's link (#58) and applies them
+to that machine's items only, each journaled with `"from": "<machine id>"`
+and its position there (`pos`). Its time is the machine's clock shifted by
+the difference between the two clocks.
+
+The adapters that read files on this Mac stay local: a remote item never
+reads a `jsonFile` here, and the Claude Code preset's `claude.sessionFile`
+(`{claudeHome}/sessions/*.json`, which names a process by its pid) is not
+read for a remote Claude Code item. A remote Claude Code item's status comes
+from the title, progress and notification rules its machine's recorder
+applies. Whether its process runs is the machine's answer (its server's
+`sessions`), never a pid asked of this Mac; while the machine can't be
+reached the last status stays.
+
 ## Variables: values each item carries
 
 ```json
