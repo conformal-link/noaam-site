@@ -121,9 +121,19 @@ thing it heard, so you see your edit take.
 
 These three can also be set per tool in Settings, over the preset.
 
-Every source: `{"id": "<unique name>", "kind": "<kind>", "enabled": true, "tier": …, …}`.
-`tier` lowers how much it counts, never raises: `authoritative` (the tool's
-own word), `signal`, `heuristic` (a guess). Each kind has a default.
+Every source has these, and what its kind needs:
+```json
+{"id": "<unique name>", "kind": "command", "enabled": true, "tier": 1}
+```
+`tier` is a number, how much its word counts: `2` the tool's own word, `1` a
+signal that usually means it, `0` a guess. Leave it out for the kind's own:
+2 for `jsonFile`, `hookEvents`, `command` and `stream`, 0 for
+`foregroundJob`, 1 for the rest. It can lower that, never raise it.
+
+A preset file with a value Noaam can't read isn't used, and Settings › Tools
+› a tool › Status says what is wrong with it. The same `status` block written
+into a tool in `config.json` costs only that block: the tool goes on with
+its preset, and its page in Settings names the value.
 
 ### The words
 
@@ -205,7 +215,7 @@ ignores files where a field's whole value matches a pattern. Placeholders:
 **`hookEvents`** — the tool tells Noaam itself. Its hook or notify setting
 runs `noaam-status hook <id>` with the tool's JSON (last argument or stdin);
 `arguments` are added to the tool's command line each time Noaam starts it,
-so the hook is set up without touching the tool's own config.
+and `environment` (`{"NAME": "value"}`) to its environment, so the hook is set up without touching the tool's own config.
 ```json
 {"id": "mytool.hooks", "kind": "hookEvents",
  "arguments": ["--on-event", "{noaamStatus} hook mytool.hooks"],
@@ -238,9 +248,30 @@ reports about a session (mid-turn or not, when its last turn ended).
 {"id": "mytool.script", "kind": "command", "run": "python3 {home}/.config/noaam/status-presets/mytool-status.py", "every": 5}
 ```
 Any command line, run in your login shell (bash, Python, anything on your
-PATH). It gets this tool's items in `NOAAM_ITEMS`
-(`[{"item": "…", "session": "…", "folder": "…"}]`) and prints one JSON
-object per line, or an array:
+PATH). It gets this tool's items in `NOAAM_ITEMS`, a JSON array, new on
+every run:
+```json
+[{"item": "…", "folder": "/full/path", "session": "…"},
+ {"item": "…", "folder": "/full/path", "file": "/full/path/Stool.blend", "pid": 4711, "window": 982}]
+```
+| | |
+|---|---|
+| `item`, `folder` | Always there. |
+| `session` | A session's id. |
+| `file` | The file, for a tool whose items point to one. |
+| `url` | The page, for a tool whose items point to one: where it last was, after any links followed in it. |
+| `pid`, `window` | The process and the window server's id of its open window, also while its app is too busy to answer. Two windows of one app share a `pid`; `window` tells them apart. |
+
+Compare files with something like Python's `os.path.samefile`, not as text: an
+accent or a link can be written in two ways.
+
+What an item doesn't have is missing, not empty. `pid` and `window` are only
+there while a window Noaam opened or docked for the item is open: not before,
+not after, and never for a terminal or a web view. Items on a remote machine
+aren't listed. macOS limits what a script can be given to 1 MB, so when the
+list passes 700 KB (thousands of items) `file` and `url` are left out.
+
+It prints one JSON object per line, or an array:
 ```json
 {"id": "<session>", "state": "working", "message": "…", "at": 1700000000}
 {"item": "<item>", "state": "needs-you", "message": "approve?"}
@@ -250,7 +281,10 @@ again is not a new event. Exit code and stderr show in Settings.
 
 **`stream`** — the same, but started once and left running; it prints a
 line the moment something happens (a log tail, an event stream). Restarted
-with a growing pause if it exits.
+with a growing pause if it exits. It gets `NOAAM_ITEMS` once, when it starts:
+usually as Noaam starts, before any window is open, so without `pid` and
+`window`, and without items made later. If you need those, use `command`; or
+report by session, which needs no list.
 `{"id": "mytool.events", "kind": "stream", "run": "mytool events --json"}`
 
 **`decisions`** — what the item's own window shows, for an app with no
