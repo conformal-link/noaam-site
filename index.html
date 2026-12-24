@@ -6,10 +6,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Noaam: Not Another Agent Manager</title>
-<meta name="description" content="Noaam is a free Mac app that keeps your coding agents, editors, terminals and browser pages in one sidebar, sorted by repo and worktree. It shows which agent is waiting for you and remembers what you worked on. There's an iPhone app too.">
+<meta name="description" content="Noaam is a free Mac app that keeps your coding agents, editors, terminals and browser pages in one sidebar, grouped by what you're working on. It shows which agent is waiting for you and remembers what you worked on. There's an iPhone app too.">
 <link rel="canonical" href="https://noaam.dev/">
 <meta property="og:title" content="Noaam: Not Another Agent Manager">
-<meta property="og:description" content="Tired of agent managers? Me too. Noaam keeps your coding agents, editors, terminals and pages in one sidebar, sorted by repo and worktree. Free for Mac, with an iPhone app.">
+<meta property="og:description" content="Tired of agent managers? Me too. Noaam keeps your coding agents, editors, terminals and pages in one sidebar, grouped by what you're working on. Free for Mac, with an iPhone app.">
 <meta property="og:url" content="https://noaam.dev/">
 <meta property="og:image" content="https://noaam.dev/assets/og.png">
 <meta property="og:type" content="website">
@@ -27,7 +27,7 @@
 
 <section class="tile hero" id="top"><div class="body">
   <h1><span>Tired of agent managers?</span> <span>Me too.</span></h1>
-  <div class="words"><p>I kept hunting through a pile of Claude Code sessions for the one that had been waiting for me since breakfast. So I made Noaam, a free Mac app that puts your sessions, editors, terminals and browser tabs in one sidebar, grouped by repo and worktree. It tells you which agent needs you.</p></div>
+  <div class="words"><p>I work with a lot of agents, in a lot of tools. Every time I restarted my Mac the whole setup was gone, and macOS has nothing for working this way. So I made Noaam. It keeps my sessions, editors, terminals and pages the way I organized them, through a restart and on whatever machine they run. And I keep using my own apps.</p></div>
   <div class="get-row"><a class="button" href="/download"><svg class="i" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 2v8M4.8 7 8 10.2 11.2 7M2.5 13.5h11"/></svg>Download for Mac</a><a class="store" href="https://apps.apple.com/app/noaam/id6846743918"><img src="/assets/app-store-badge.svg" width="132" height="44" alt="Download on the App Store"></a></div>
   <p class="fine">Needs macOS 14 or later and Apple silicon. New iPhone versions are on <a href="https://testflight.apple.com/join/c5WV6Duc">TestFlight</a> first.</p>
   <div class="shots"><figure class="shot window"><img src="/assets/shots/hero.webp" width="2400" height="1572" data-css-width="1044" fetchpriority="high" alt="Noaam on the Mac. The sidebar lists sessions under their repos and worktrees, and one in quill is marked as needing permission. On the right, Claude Code, the Tidepool page it changed and VS Code sit side by side."></figure>
@@ -35,25 +35,54 @@
     </div>
 </div></section>
 
-<section class="tile"><div class="body">
-    <h2>By lunch I've lost track of everything I started</h2>
-    <div class="words"><p>I work in a repo, a worktree, some random folder. By lunch that folder has eleven agent sessions on it, three browser tabs and an editor window, and nothing on my machine knows they belong together. Which session is waiting on me? Which tab was for which task? Where the heck was I yesterday?</p><p>My tools are fine. I built Noaam because I kept losing them.</p></div>
-</div></section>
+<section class="tile" id="why">
+  <div class="head" aria-hidden="true"><span class="glyph"><svg class="i" viewBox="0 0 16 16" aria-hidden="true"><path d="M13.500 8a5.500 5.500 0 1 1-1.700-4M13.500 1.800v2.700h-2.700"/></svg></span><b>Why</b><span class="st">To read</span><span class="at"></span></div>
+  <div class="body">
+    <h2>I didn't want my whole computer inside a terminal</h2>
+    <div class="words"><p>Claude Code did so well in the terminal that now everything has to go in there. People are building an editor, a browser and a file manager all over again, and they're worse than the ones I have. I wasn't going to write an operating system either. I needed one layer that lasts, under the apps I already use.</p><p>It turned out to be good for more than restarts. Noaam is close enough to my apps to see what's going on in them, so I can ask it how many hours a client took, or talk to a tool that has no voice mode. It keeps up with agents on my other computers too.</p></div>
+  </div>
+</section>
 
 <section class="tile" id="sidebar">
-  <div class="head" aria-hidden="true"><span class="glyph"><svg class="i" viewBox="0 0 16 16" aria-hidden="true"><rect x="1.5" y="2.5" width="13" height="11" rx="2"/><path d="M6 2.5v11M3.3 5.5h1M3.3 8h1"/></svg></span><b>Sidebar</b><span class="st">To read</span><span class="at">~/Projects</span></div>
+  <div class="head" aria-hidden="true"><span class="glyph"><svg class="i" viewBox="0 0 16 16" aria-hidden="true"><rect x="1.5" y="2.5" width="13" height="11" rx="2"/><path d="M6 2.5v11M3.3 5.5h1M3.3 8h1"/></svg></span><b>Sidebar</b><span class="st">To read</span><span class="at">by task</span></div>
   <div class="body">
 <div class="filed"><div>
-    <h2>Every session is under the folder it ran in</h2>
-    <div class="words"><p>Noaam finds your Claude Code, Codex, Agy and opencode sessions by itself and lists them under their repo or worktree, together with the terminals, editors and pages you opened there. Each row says what its tool is doing:</p></div>
+    <h2>Organized my way, wherever it runs</h2>
+    <div class="words"><p>I give each job a Space, with its sessions, terminal, page and editor. To see everything in one repo, I switch to folders. Noaam finds my Claude Code, Codex, Agy and opencode sessions by itself.</p><p>Each row says what its tool is doing:</p></div>
 <ul class="marks">
         <li class="need"><i></i><span><b>Needs you.</b> It's stuck on a question or a permission prompt.</span></li>
         <li class="read"><i></i><span><b>To read.</b> It finished while you were looking at something else.</span></li>
         <li class="work"><i></i><span><b>Working.</b> The agent is still running.</span></li>
       </ul>
-      <p>Right-click a folder to make a new worktree there. When you're done with something, <kbd>⌃⌘K</kbd> settles it, which hides it and deletes nothing.</p></div>
-    <figure class="shot"><img src="/assets/shots/sidebar-tree.webp" width="520" height="1572" data-css-width="260" alt="The sidebar as a tree of repos and worktrees with their sessions. The RSS feed session in quill needs permission." loading="lazy"><figcaption>As folders, the way they are on disk</figcaption></figure>
-    <figure class="shot"><img src="/assets/shots/sidebar-recent.webp" width="520" height="1572" data-css-width="260" alt="The same sidebar as one list with the newest activity first." loading="lazy"><figcaption>Or as one list, newest first</figcaption></figure></div>
+      <p>Right-click a folder to make a new worktree there. When you're done with something, <kbd>⌃⌘K</kbd> settles it, which hides it.</p></div>
+    <figure class="shot"><img src="/assets/shots/sidebar-spaces.webp" width="520" height="1572" data-css-width="260" alt="The sidebar by task. The Spaces Dark mode, Work offline and Reports in EUR each hold sessions and terminals from the folders named under them." loading="lazy"><figcaption>By task, whatever folder it ran in</figcaption></figure>
+    <figure class="shot"><img src="/assets/shots/sidebar-tree.webp" width="520" height="1572" data-css-width="260" alt="The sidebar as a tree of repos and worktrees with their sessions. The RSS feed session in quill needs permission." loading="lazy"><figcaption>Or by folder, the way it is on disk</figcaption></figure></div>
+  </div>
+</section>
+
+<section class="tile" id="palette">
+  <div class="head" aria-hidden="true"><span class="glyph"><svg class="i" viewBox="0 0 16 16" aria-hidden="true"><circle cx="7" cy="7" r="4.5"/><path d="M10.400 10.400l3.600 3.600"/></svg></span><b>Command palette</b><span class="st">To read</span><span class="at">⌃⌘P</span></div>
+  <div class="body">
+    <h2>Which session was that in?</h2>
+    <div class="words"><p>Sometimes all I remember is something the agent said. I press <kbd>⌃⌘P</kbd> and type a few words of it, and Noaam shows me the sessions and the line in each, even the ones I put away weeks ago.</p><p>It also goes to any session, folder or Space by name, starts a new session wherever I say, and runs every command in the menus. With nothing typed, <kbd>⌃⌘P</kbd> <kbd>↩</kbd> takes me back to where I just was.</p></div>
+<figure class="shot full"><img src="/assets/shots/palette.webp" width="2400" height="1572" data-css-width="1160" alt="The command palette open over Noaam with “service worker” typed. It lists seven sessions that mention it, each with the line it was said in. Five of them had been put away." loading="lazy"></figure>
+    <p class="more"><a href="/docs/#command-palette">Everything it finds</a></p>
+  </div>
+</section>
+
+<section class="tile" id="remote">
+  <div class="head" aria-hidden="true"><span class="glyph"><svg class="i" viewBox="0 0 16 16" aria-hidden="true"><rect x="2" y="2.5" width="12" height="4.6" rx="1.4"/><rect x="2" y="8.9" width="12" height="4.6" rx="1.4"/><path d="M4.6 4.8h.1M4.6 11.2h.1"/></svg></span><b>Remote machines</b><span class="st">To read</span><span class="at">devbox · connected</span></div>
+  <div class="body">
+    <h2>Close the laptop, the agents keep working</h2>
+    <div class="words"><p>At some point my laptop couldn't run all the agents I wanted. Now I give Noaam the same <code>you@machine</code> I give ssh. It sets itself up there, and Claude Code, Codex and shells on that machine show in the sidebar next to the ones on my Mac.</p><p>When I close the laptop halfway through a turn, the agent carries on. When I open it again I can see what finished and what's waiting for me.</p></div>
+<figure class="shot full"><img src="/assets/shots/remote.webp" width="2400" height="1572" data-css-width="1160" alt="The sidebar with the Mac’s projects on top and a Linux machine called devbox, connected, with its own folders below. A shell on devbox has just run the quill tests: 41 passed." loading="lazy"></figure>
+    <ul class="facts">
+      <li><b>It comes back</b>If the machine restarts, sessions reopen with their conversation and wait for you.</li>
+      <li><b>Files and pictures</b>Drop them on a session and it works, wherever the session is running.</li>
+      <li><b>Dev servers</b>⌘-click a <code>localhost</code> link and the page opens on your Mac.</li>
+      <li><b>What it needs</b>Linux and an ssh login. No root, and no open ports.</li>
+    </ul>
+    <p class="more"><a href="/docs/remote.html">How to add a machine</a></p>
   </div>
 </section>
 
@@ -61,7 +90,7 @@
   <div class="head" aria-hidden="true"><span class="glyph"><svg class="i" viewBox="0 0 16 16" aria-hidden="true"><rect x="1.5" y="2.5" width="13" height="11" rx="2"/><path d="M8.5 2.5v11M8.5 8h6"/></svg></span><b>Spaces</b><span class="st">To read</span><span class="at">3 tiles · ~/Projects/tidepool-dark-mode</span></div>
   <div class="body">
     <h2>I keep the agent next to the code it's changing</h2>
-    <div class="words"><p>Drag a session, the page it's building and your editor next to each other and Noaam saves them as a Space. VS Code runs in a tile of its own, and the terminals use Ghostty's engine with your theme. If you'd rather have something in its own app, <kbd>⌃⌘E</kbd> opens it there.</p></div>
+    <div class="words"><p>Drag a session, the page it's building and your editor next to each other. Noaam remembers the layout. VS Code runs in a tile of its own, and the terminals use Ghostty's engine with your theme. If you'd rather have something in its own app, <kbd>⌃⌘E</kbd> opens it there.</p></div>
 <figure class="shot full"><img src="/assets/shots/real-apps.webp" width="2400" height="1572" data-css-width="1160" alt="A Space with VS Code as the large tile, the Claude Code session that made the change at the top right and the Tidepool page below it." loading="lazy"></figure>
     <div class="side-by">
       <div>
@@ -74,11 +103,26 @@
   </div>
 </section>
 
+<section class="tile" id="apps">
+  <div class="head" aria-hidden="true"><span class="glyph"><svg class="i" viewBox="0 0 16 16" aria-hidden="true"><path d="M5.500 1.800v3M10.500 1.800v3M3.500 4.800h9v2.700a4.500 4.500 0 0 1-9 0zM8 12v2.500"/></svg></span><b>Your apps</b><span class="st">To read</span><span class="at">noaam ask</span></div>
+  <div class="body">
+    <h2>My agent can use the apps I already have</h2>
+    <div class="words"><p>There are decades of good software on my Mac, and none of it was made with agents in mind. Noaam gives those apps a way to work with one. Think of MCP, for the apps on my screen: the agent sees what I'm looking at, knows what it can do there, and works in the same window as me.</p><p>Once an app is connected, every agent I use can work with it. The app doesn't have to change, and nobody has to build it again.</p></div>
+    <ul class="facts">
+      <li><b>VS Code</b>I select some code and ask “what does this do?”</li>
+      <li><b>Finder</b>“Rename this one.”</li>
+      <li><b>Numbers</b>“Add these up.”</li>
+      <li><b>Skim</b>“Show me where it says that”, and my PDF goes to the page.</li>
+    </ul>
+    <p class="more"><a href="/docs/#connect-your-apps">Connect your own app</a></p>
+  </div>
+</section>
+
 <section class="tile" id="agents">
   <div class="head" aria-hidden="true"><span class="glyph"><svg class="i" viewBox="0 0 16 16" aria-hidden="true"><circle cx="4" cy="3.5" r="1.7"/><circle cx="4" cy="12.5" r="1.7"/><circle cx="12" cy="5.5" r="1.7"/><path d="M4 5.2v5.6M12 7.2c0 2.6-8 1.4-8 3.6"/></svg></span><b>Agents</b><span class="st">To read</span><span class="at">3 tiles · ~/Projects/tidepool-best-window</span></div>
   <div class="body">
     <h2>Let one agent run the others</h2>
-    <div class="words"><p>Any agent in a Noaam terminal can start another one, send it work and wait for the answer, whichever company made it. In this run Agy, Google's Antigravity CLI, got Claude Code to build a feature and Codex to review it.</p></div>
+    <div class="words"><p>Any agent in a Noaam terminal can start another one, send it work and wait for the answer, whichever company made it. In this run it's Agy, Google's Antigravity CLI, that's in charge.</p></div>
 <div class="loop" data-loop>
       <ol>
         <li><button type="button" aria-pressed="true" data-focus="0.505,0.31,1.7"><b>What I asked Agy</b>“Read design/best-window.md and run a build-and-review loop for it: Claude Code on Opus builds it, Codex reviews the diff, three rounds at most.”</button></li>
@@ -103,8 +147,8 @@
     <h2>Answer your agents from your phone</h2>
     <div class="words"><p>The iPhone app shows what's waiting for you first. When Claude Code asks a question you get the options it wrote, and you tap one. You can also type a reply, start a new session, or watch a terminal live.</p></div>
 <ul class="phones">
-      <li><figure class="phone"><img src="/assets/shots/phone-inbox.webp" width="1206" height="2622" data-css-width="263" alt="The Inbox on the iPhone. Two sessions need an answer, one is working and five are to read." loading="lazy"><figcaption><b>Inbox</b>The sessions from Noaam on your Mac, with the ones that need you on top.</figcaption></figure></li>
-      <li><figure class="phone"><img src="/assets/shots/phone-reply.webp" width="1206" height="2622" data-css-width="263" alt="A conversation with a session on the phone, with a spoken question and Claude's answer." loading="lazy"><figcaption><b>Conversation</b>Type, or press Talk and put the phone in your pocket.</figcaption></figure></li>
+      <li><figure class="phone"><img src="/assets/shots/phone-inbox.webp" width="1206" height="2622" data-css-width="263" alt="The Inbox on the iPhone. Two sessions need an answer, one is working and five are to read." loading="lazy"><figcaption><b>Inbox</b>The same sessions as on your Mac.</figcaption></figure></li>
+      <li><figure class="phone"><img src="/assets/shots/phone-reply.webp" width="1206" height="2622" data-css-width="263" alt="A conversation with a session on the phone, with a spoken question and Claude's answer." loading="lazy"><figcaption><b>Conversation</b>What the agent said, and a box to answer it.</figcaption></figure></li>
       <li><figure class="phone"><img src="/assets/shots/phone-terminal.webp" width="1206" height="2622" data-css-width="263" alt="A terminal on the phone with passing tests and a build." loading="lazy"><figcaption><b>Terminal</b>The live screen from your Mac, and a box to run a command.</figcaption></figure></li>
       <li><figure class="phone"><img src="/assets/shots/phone-vscode.webp" width="1206" height="2622" data-css-width="263" alt="VS Code full screen on the phone, with src/chart.ts open." loading="lazy"><figcaption><b>VS Code</b>The one running on your Mac, full screen.</figcaption></figure></li>
     </ul>
@@ -121,7 +165,7 @@
   <div class="head" aria-hidden="true"><span class="glyph"><svg class="i" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6.2"/><path d="M8 4.5V8l2.4 1.6"/></svg></span><b>Journal</b><span class="st">To read</span><span class="at">October 2026</span></div>
   <div class="body">
     <h2>How many hours did I spend on this client?</h2>
-    <div class="words"><p>Leaving VS Code open all afternoon doesn't mean I spent four hours on that client. Noaam records which window I was looking at and when I was active, and it tracks what my agents were doing separately. On Friday I ask Claude Code for a timesheet. It can read the journal even with Noaam closed.</p></div>
+    <div class="words"><p>Freelancers have to report their hours, and so do plenty of people with a job. Leaving VS Code open all afternoon doesn't mean I spent four hours on that client. Noaam records which window I was looking at and when I was active. On Friday I ask Claude Code for a timesheet. It can read the journal even with Noaam closed.</p></div>
 <p class="ask">can you create a page with time track of my hours for the month, as a calendar? the clients and projects I book time on are in projects.json</p>
     <figure class="shot"><img src="/assets/shots/timesheet-month.webp" width="1800" height="1240" data-css-width="900" style="max-width:900px" alt="The timesheet Claude Code made from that request: a calendar of October with the hours per day, coloured by project." loading="lazy"></figure>
     <ul class="facts">
@@ -135,7 +179,7 @@
   <div class="head" aria-hidden="true"><span class="glyph"><svg class="i" viewBox="0 0 16 16" aria-hidden="true"><rect x="5.8" y="1.5" width="4.4" height="8" rx="2.2"/><path d="M3.3 7.8a4.7 4.7 0 0 0 9.4 0M8 12.5v2"/></svg></span><b>Voice</b><span class="st">To read</span><span class="at">⌃⌥Space</span></div>
   <div class="body">
     <h2>Ask out loud what your agents are doing</h2>
-    <div class="words"><p>Press <kbd>⌃⌥Space</kbd> and ask. You're talking to one Claude Code or Codex session of your choice, and it can check on the others. Say “tell ledgerline yes” and it answers the permission prompt over there. “Ask quill to run its tests” goes to quill as a message.</p><p>Voice is optional and uses your own OpenAI or Gemini key.</p></div>
+    <div class="words"><p>Some of my tools have no voice mode, or not a good one, so I talk to Noaam and it passes things on.</p><p>Press <kbd>⌃⌥Space</kbd> and ask. You're talking to one Claude Code or Codex session of your choice, and it can check on the others. Say “tell ledgerline yes” and it answers the permission prompt over there. “Ask quill to run its tests” goes to quill as a message.</p><p>Voice is optional and uses your own OpenAI or Gemini key.</p></div>
 <figure class="shot full"><video src="/assets/shots/voice.mp4?v=2" poster="/assets/shots/voice-poster.webp" width="1920" height="1280" data-css-width="960" style="max-width:960px" controls playsinline preload="metadata" aria-label="A captioned conversation with Noaam: asking what the sessions are up to, hearing that ledgerline is waiting for permission, telling it yes, and hearing that its tests passed."></video><figcaption>The waits between the lines are sped up.</figcaption></figure>
     <p class="more"><a href="/blog/answering-agents-while-cooking/">Answering two agents while cooking dinner</a></p>
 
@@ -152,7 +196,7 @@
       <div><h3>Pick a model per session</h3><p>Start one with <code>--set model=opus</code> and it's still on Opus every time it resumes.</p></div>
       <div><h3>Search the sidebar</h3><p><kbd>⌃⌘F</kbd> finds things the way fzf does.</p></div>
       <div><h3>Shell scrollback survives a reboot</h3><p>A shell still has its old output after a quit, a crash or a restart. Claude Code and Codex print theirs again when they resume.</p></div>
-      <div><h3>Hidden sessions sleep</h3><p>Sessions you aren't looking at unload once they're quiet, and resume when you open them.</p></div>
+      <div><h3>Idle sessions don't eat my memory</h3><p>Noaam closes the ones I haven't looked at in a while and resumes them when I open them.</p></div>
     </div>
     <h3 style="margin-top:44px">Tools it knows</h3>
     <ul class="tools" style="margin-top:12px"><li>Claude Code</li><li>Codex</li><li>Agy</li><li>opencode</li><li>Pi</li><li>VS Code</li><li>Neovim</li><li>Zed</li><li>Ghostty</li><li>Zen</li><li>Chrome</li><li>Safari</li><li><a href="/docs/status.html">Add your own</a></li></ul>
@@ -163,14 +207,14 @@
   <div class="head" aria-hidden="true"><span class="glyph"><svg class="i" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6.2"/><path d="M6.2 6.3a1.9 1.9 0 1 1 2.6 1.8c-.6.3-.8.6-.8 1.2M8 11.4v.1"/></svg></span><b>Questions</b><span class="st">To read</span><span class="at"></span></div>
   <div class="body">
     <h2>Questions</h2>
-    <div class="qa"><div class=wide><h3>Why build another agent manager?</h3><p>Half of them want to replace my tools with a new terminal, a new multiplexer or an editor with a chat box glued to the side. I'm not learning your AI slop terminal multiplexer. I already have an editor and a terminal I like.</p>
+    <div class="qa"><div class=wide><h3>Why build another agent manager?</h3><p>Half of them want to replace my tools with a new terminal, a new multiplexer or an editor with a chat box glued to the side. I'm not learning your AI slop terminal multiplexer.</p>
       <p>The other half wrap my agents. It's yet another web UI that reinvents the chat window and shells out to my coding CLI behind the curtain, and every new feature reaches me whenever some solo vibe coder gets around to supporting it. I want the real thing, today's version.</p></div>
-<div><h3>Does it send my code anywhere?</h3><p>Your agents talk to whoever they already talk to, and Noaam has no account and no telemetry. Two features do use an outside service, and both are off until you turn them on. Voice sends your audio to OpenAI or Google while a conversation is open. App control, which clicks and types in other apps for you, sends OpenAI what you say and the text in the window it's working in. The <a href="/docs/privacy.html">privacy page</a> has the details.</p></div>
+<div><h3>Does it send my code anywhere?</h3><p>Your agents talk to whoever they already talk to, and Noaam has no account and no telemetry. If you let agents ask what you've selected, they get that text too, including unsaved code in VS Code. Voice and App control use an outside service, and both are off until you turn them on. Voice sends your audio to OpenAI or Google while a conversation is open. App control, which clicks and types in other apps for you, sends OpenAI what you say and the text in the window it's working in. The <a href="/docs/privacy.html">privacy page</a> has the details.</p></div>
 <div><h3>Do I need an API key?</h3><p>Only for voice and App control. Your agents run in their own CLIs, on the subscriptions you already pay for.</p></div>
-<div><h3>What does the journal record?</h3><p>Which items you looked at and when, the app in front, whether you were typing or clicking (not the keystrokes, it's not a keylogger :)), when the screen locked, commits and branch switches, and when each agent's turns started and ended. You can add window titles of other apps if you want them.</p></div>
-<div><h3>What happens if I uninstall it?</h3><p>Your sessions, worktrees and files stay where they were. Noaam's own notes are JSON files in <code>~/.config/noaam</code>, which you can delete too.</p></div>
-<div><h3>What does it ask macOS for?</h3><p>Accessibility, when you first dock another app's window or use App control. Automation, to open something in your terminal app. The microphone, once you talk to it.</p></div>
-<div><h3>Linux? Windows? Android?</h3><p>Not yet. Maybe if enough people <a href="https://github.com/sponsors/conformal-link">buy me a coffee</a>.</p></div>
+<div><h3>What does the journal record?</h3><p>Which items you looked at and when, the messages you send through Noaam, the app in front, whether you were typing or clicking (not the keystrokes, it's not a keylogger :)), when the screen locked, commits and branch switches, and when each agent's turns started and ended. You can add window titles of other apps if you want them.</p></div>
+<div><h3>What happens if I uninstall it?</h3><p>Your sessions, worktrees and files stay where they were. Noaam keeps its own files in <code>~/.config/noaam</code> and <code>~/Library/Application Support/Noaam</code>, which you can delete too. If you added a Linux machine, <a href="/docs/remote.html#stopping-and-removing">remove its server</a> first.</p></div>
+<div><h3>What does it ask macOS for?</h3><p>Accessibility, when you first dock another app's window or use App control. Automation, to open something in your terminal app or control Finder or Numbers. The microphone, once you talk to it.</p></div>
+<div><h3>Linux? Windows? Android?</h3><p>Noaam needs a Mac. Your agents can <a href="/docs/remote.html">run on a Linux machine</a>. Windows and Android, not yet. Maybe if enough people <a href="https://github.com/sponsors/conformal-link">buy me a coffee</a>.</p></div>
 <div><h3>How much is it?</h3><p>Free. If it saves you time, <a href="https://github.com/sponsors/conformal-link">sponsor me</a>.</p></div>
 </div>
   </div>
