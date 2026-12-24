@@ -1,6 +1,6 @@
 title: Noaam
 url: "https://noaam.dev"
-description: "Noaam connects your coding agents to the apps, files and machines you already have, and remembers the work. Free for Mac and iPhone."
+description: "Noaam is a Mac app that keeps your coding agents, editors, terminals and pages in one sidebar, sorted by repo and worktree."
 markdown: kramdown
 kramdown:
   input: GFM

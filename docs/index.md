@@ -3,7 +3,7 @@
 Noaam is the layer between your agents and the apps, files and machines you
 work with. It keeps everything for one job together, lets agents work with each
 other and with your apps, and remembers what was done. This guide shows how to
-use each part. The [vision](/vision/) says where it's going.
+use each part.
 
 It's free and needs macOS 14 or later on Apple silicon:
 [download the latest version](/download). The iPhone app is
