@@ -27,6 +27,7 @@
 {% endif %}
   <div class="group">DOCS</div>
   <ul>
+    <li><a class="row" href="/vision/"{% if page.url == "/vision/" %} aria-current="page"{% endif %}><span class="glyph"><svg class="i" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6"/><path d="M10.6 5.4L9.200 9.200 5.400 10.600 6.800 6.800z"/></svg></span><span><span class="t">Vision</span></span></a></li>
     <li><a class="row" href="/docs/"{% if page.url == "/docs/" %} aria-current="page"{% endif %}><span class="glyph"><svg class="i" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 3.8C6.500 2.700 4.500 2.500 2 2.700v9.800c2.500-.2 4.500 0 6 1.100 1.500-1.100 3.500-1.300 6-1.100V2.700c-2.500-.2-4.500 0-6 1.100zM8 3.800v9.800"/></svg></span><span><span class="t">Guide</span></span></a></li>
   </ul>
   {% if page.url == "/docs/" %}<ul class="toc" id="toc"></ul>{% endif %}

@@ -1,0 +1,56 @@
+---
+layout: null
+permalink: /vision/
+---
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Vision · Noaam</title>
+<meta name="description" content="My tools are fine. What's missing is what carries the work between them, and that's what Noaam is for.">
+<link rel="canonical" href="https://noaam.dev/vision/">
+<meta property="og:title" content="Everyone is barking at the wrong layer">
+<meta property="og:description" content="My tools are fine. What's missing is what carries the work between them, and that's what Noaam is for.">
+<meta property="og:url" content="https://noaam.dev/vision/">
+<meta property="og:image" content="https://noaam.dev/assets/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/png" href="/assets/favicon.png">
+<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+<meta name="theme-color" content="#131829">
+<link rel="stylesheet" href="/assets/site.css">
+</head>
+<body>
+{% include top.html %}
+<main class="main"><div class="page wide"><article class="post prose">
+<h1>Everyone is barking at the wrong layer</h1>
+<p>My tools are fine. Still, most of what gets built for agents is another tool: a new editor, a new terminal, one more chat window around somebody else's agent. Every one of them wants to be the place where I spend my day, and none of them knows what happens in the others.</p>
+<p>Physicists used to think that light needed something to travel through, so they filled all of space with it and called it the aether. They were wrong about light. I think apps do need one. Today the thing that carries information between my editor, my browser and a spreadsheet is me, with copy and paste.</p>
+<p>I'm building Noaam to be that medium. Agents get their context through it, and they also do the work through it, in the apps that are already on my screen.</p>
+
+<h2>Why an MCP server per app isn't enough</h2>
+<p>You could say the answer is to write an MCP server for every app. I'd like every app to have one, and that may well be how most of them connect. But each server knows its own app and nothing else. It can't tell you that this PDF, that spreadsheet and those three sessions are the same job.</p>
+<p>Noaam holds that part. It keeps the work organized in a way that's useful to me and to the agents, and we both look at the same thing. An agent sees what belongs to the job and where it stands, so it can get going. I see it too, and I can open anything that's in progress. Most days it's an agent that keeps it tidy.</p>
+<p>I leave the orchestrating to the agents. The latest models are good at running each other. They just need a place to do it where they can reach everything, and where I can walk in.</p>
+
+<h2>What I hadn't expected</h2>
+<p>I built it to keep my own setup alive, and then it kept solving other things.</p>
+<p>Noaam already knew which app I was in, so it could fill in my timesheet. It kept track of the work separately from the computer doing it, so I could move agents to a server and still find them where I'd filed them. It could already pass messages to my tools, so I could talk to the ones without a voice mode. Now I'm working on letting any agent operate my apps, and most of what that needs was there too.</p>
+<p>People start whole companies for each of these. I think they all need the same medium.</p>
+
+<h2>Why do I have to explain this again?</h2>
+<p>AI is very smart and has as much experience as an intern on the first day. We haven't figured out memory yet. My agent asks about things we settled last week, because last week was a different conversation, maybe with a different agent.</p>
+<p>Saving every conversation doesn't fix that. An agent needs to know which decisions still stand, what replaced the others, and why. You can only work that out if you can see all the work, across all the tools, for a long time. Noaam can, and I want every agent that starts in it to begin with that experience, whoever made it.</p>
+
+<h2>I still have to know what I'm building</h2>
+<p>I'm responsible for more code now than I could ever read. A good CTO is in the same position, and still knows how it all fits together. When production is down and everyone is in the war room, "let me ask the AI" is not going to help much.</p>
+<p>That's why the agents work in the apps I know. I can check anything halfway through, and take over if I have to.</p>
+
+<h2>The models will keep changing</h2>
+<p>The best agent this month won't be the best one next year, and I want to switch without starting over. What's worth keeping is the history of the work: what was made, what was decided, and how it got there. It should belong to the person who did the work and stay on their own machines.</p>
+<p>Programmers got agents first, so I started with us. Accountants, designers and lawyers are next, and nobody should ask them to give up their apps either.</p>
+<p><a href="/download">Download Noaam for Mac</a></p>
+</article></div></main>
+{% include foot.html %}
+</body>
+</html>
