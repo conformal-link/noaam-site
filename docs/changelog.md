@@ -2,6 +2,15 @@
 
 What changed in each release of Noaam, newest first.
 
+## 0.1.41 — 2026-12-25 {#v0.1.41}
+
+- **iPhone: your Spaces, whatever folder they are in.** The Folders tab is now Browse, with a Folders | Spaces switch at the top. Spaces has a row for each one, in the Mac's order: what is going on in it and how many items. What needs you sits right under its Space with its question; one tap opens it. When the question is below the screen, "Needs you ↓" beside the title goes there. What is in no Space is under Other items at the end, with closed sessions behind one row. The first time, the phone opens on the view your Mac's sidebar is on; after that it keeps your choice, for each Mac and profile. It needs this version on the iPhone and on the Mac; with an older Mac app you have Folders as before.
+- **iPhone: work inside a Space.** Tap a Space in Browse › Spaces, or in its folder: what needs you comes first, then what is to read, what is working and the rest, each with its folder. Items side by side on the Mac are one row, and a tap opens the one that needs you. Swiping left and right goes through all of the Space's items in the Mac's order, those side by side too, which it used to skip. The pencil beside the name starts an item in that Space, in its home folder, also when the Space is empty. Nothing to turn on; it needs this version on the Mac as well, and with an older one the phone works as before.
+- **Pairing an iPhone by scanning the code with the Camera app no longer says "This code is expired or used".** It could say so although the pairing had worked, and connect only half a minute later. Nothing to turn on.
+- **`noaam spaces` prints your Spaces as JSON.** In a terminal: every open Space in the Mac's order, with its items and splits, also those in a settled folder and the empty ones. An older iPhone app keeps working as it did with this Mac app.
+- **A phone gets a third less when it connects or something changes.** The Mac no longer sends it details no phone app reads, so what you click on the Mac doesn't have it fetch everything again. The sidebar also sorts long lists faster. Nothing to turn on (phones are paired in Settings › Phone).
+- **`noaam start --space` with the id of a Space that is gone says so.** It used to make a new Space named after the id.
+
 ## 0.1.40 — 2026-12-24 {#v0.1.40}
 
 - **Numbers, Pages, Keynote, Preview and TextEdit are ready-made tools.** Settings › Tools › + adds them, those that are installed on your Mac. Their items are files: a spreadsheet, a letter, a PDF opens docked beside your agent, and you can ask about "these cells" or "the paragraph I selected". What an app can't tell your agent is said under the tool's selection command. macOS asks once whether Noaam may control Numbers, and once for Keynote; the others need no permission but Accessibility, which docking has already. TextEdit for text files is a second preset beside the note one; a TextEdit note tool you already have can now tell what you selected too.
