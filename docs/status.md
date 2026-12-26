@@ -118,6 +118,21 @@ thing it heard, so you see your edit take.
   you were looking: `soft` (hollow ring), `flag`, `skip`.
 - `staleAfterSeconds`: how long to believe "working" from a source with no
   process behind it.
+- `background`: which processes are work the tool left running, for a tool
+  that never says `background` itself. Whatever it started after its first
+  `after` seconds (10) counts, and before that whatever has a terminal of its
+  own. With `detached`, for a tool whose own helpers share its terminal
+  (Codex), what has another terminal or none counts, and nothing else. The
+  programs in `ignore` don't count, nor their process group or anything they
+  started: helpers it keeps for itself. While something counts, the item isn't
+  unloaded, however long it is hidden; `noaam item` names it.
+  `{"after": 10, "ignore": ["mytool-helper"], "detached": false}`. For a tool
+  whose jobs run in a server and not under its window, `command` prints what a
+  session (`$NOAAM_SESSION`) left running there, one command a line; it is run when
+  a turn has ended, and every 15 seconds while something runs (Codex's is
+  `codex-jobs.pl`, in `{presets}`, Noaam's own folder of presets). A tool with a
+  source that can say `background` (Claude Code's status file does) is taken at
+  its word.
 
 These three can also be set per tool in Settings, over the preset.
 
@@ -143,6 +158,8 @@ What a source may say about an item:
 |---|---|
 | `working` | mid-turn |
 | `idle` | between turns |
+| `background` | idle, but work it started goes on (a build, a long run). Shows as idle; the item isn't unloaded while hidden, and `message` says what runs |
+| `sleeping` | idle, but it wakes itself later (a wake-up it asked for, a loop, a job at set times). Shows as idle; the item isn't unloaded while hidden until that time has passed, `until` says when and `message` what for |
 | `ended` | a turn finished: something to read if you were elsewhere |
 | `ended:quiet` | stopped (an interrupt): nothing to read |
 | `needs-you` | a question or permission prompt; stays until answered |
@@ -231,13 +248,36 @@ thread in a throwaway one), and `skip` is how a preset tells them apart. `turn` 
 names its turn or message: the journal keeps that id, never the payload's
 text, so a reader finds the turn in the tool's own transcript.
 
+**`sleeping` in a status file or a hook** takes its times from `fields`:
+`until` where the times are, `message` what each is for, `untilClosed` whether
+that one ends with the tool's process (`true`) or comes back when its session
+is resumed. A path may walk a list with `[]`. Each such record says all that is
+planned: one where `until` finds nothing says that nothing is, and an element of
+a list without its time counts as a wake-up at an unknown time. Leave out `untilClosed` and
+all end with the process. Claude Code gives its Stop hook what it has planned:
+```json
+{"id": "claude.wakeups", "kind": "hookEvents", "tier": 1,
+ "fields": {"event": "hook_event_name", "session": "session_id", "until": "session_crons[].next_fire_at",
+            "untilClosed": "session_crons[].loop", "message": "session_crons[].prompt"},
+ "states": {"Stop": "sleeping"},
+ "arguments": ["--settings", "{\"hooks\": …\"'{noaamStatus}' hook claude.wakeups --keep hook_event_name,session_id,session_crons\"…}"]}
+```
+Half a minute after a time has passed without a new word, the item no longer
+waits for it, and its usual time to unload starts. Your own hooks run as well. `--keep`
+passes on only these members of the payload: Noaam's inbox keeps every line, and
+this one also holds the whole reply.
+Claude Code uses only the last `--settings` on its command line: with one of
+your own in the tool's arguments, put this hook into that file.
+
 **`transcriptId`** (next to `adapters`, optional) — where each JSON line of
 the tool's transcript keeps its id (Claude Code `uuid`, Codex
 `payload.turn_id`). At each turn's start and end the journal records the
 latest one, so a reader can go straight to that point in the transcript. `{noaamStatus}` is Noaam's helper; from
 inside any Noaam terminal a script can also just run
-`noaam-status needs-you "approve?"` (also `working`, `idle`, `ended`,
-`attention`).
+`noaam-status needs-you "approve?"` (also `working`, `idle`,
+`background`, `ended`, `attention`), and
+`noaam-status sleeping "check the build" 1700000000` for a tool that wakes
+itself then (the time can be left out).
 
 **`discovery`** — whatever the tool's Finding existing items source
 reports about a session (mid-turn or not, when its last turn ended).
@@ -276,7 +316,8 @@ It prints one JSON object per line, or an array:
 {"id": "<session>", "state": "working", "message": "…", "at": 1700000000}
 {"item": "<item>", "state": "needs-you", "message": "approve?"}
 ```
-`at` is epoch seconds, milliseconds or ISO 8601. Printing the same line
+`at` is epoch seconds, milliseconds or ISO 8601; with `sleeping`, `until` is
+the same, or a list of them. Printing the same line
 again is not a new event. Exit code and stderr show in Settings.
 
 **`stream`** — the same, but started once and left running; it prints a
